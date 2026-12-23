@@ -1,7 +1,8 @@
 // A bento of films: two portraits, a stack of landscapes, two portraits.
 // They all play, muted, while the section is on screen.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { lite } from "../phone";
+import { Look, type Seen } from "./Look";
 import { Swipe } from "./Swipe";
 
 type FilmT = { id: string; name: string; what: string; cell: string };
@@ -16,7 +17,7 @@ const FILMS: FilmT[] = [
 ];
 
 export function Videos() {
-  const grid = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLDivElement>(null), [big, setBig] = useState<Seen | null>(null);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver((list) => {
@@ -42,10 +43,12 @@ export function Videos() {
           <figure key={f.id} className={`film film--${f.cell}`} style={{ ["--d" as string]: i % 4 }} data-rise>
             <video src={lite(`/videos/${f.id}.mp4`)} poster={lite(`/videos/${f.id}.jpg`)} muted loop playsInline preload="none" />
             <figcaption><strong>{f.name}</strong><span>{f.what}</span></figcaption>
+            <button type="button" className="hit" aria-label={`Watch ${f.name} bigger`} onClick={() => setBig({ name: f.name, note: f.what, ratio: f.cell[0] === "p" ? 9 / 16 : 16 / 9, video: `/videos/${f.id}.mp4`, poster: `/videos/${f.id}.jpg` })} />
           </figure>
         ))}
       </div>
       <Swipe row={grid} />
+      <Look of={big} done={() => setBig(null)} />
     </section>
   );
 }

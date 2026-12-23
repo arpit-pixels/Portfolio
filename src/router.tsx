@@ -10,8 +10,10 @@ const idOf = (path: string) => /^\/work\/([\w-]+)/.exec(path)?.[1] ?? "";
 async function load(id: string) {
   if (!id || cache.has(id)) return;
   const f = files[`./work/pages/${id}.tsx`];
-  if (f) cache.set(id, (await f()).default);
+  // a tab left open while the site was updated asks for files that are gone: `show` then loads the page afresh
+  if (f) await f().then((m) => { cache.set(id, m.default); }, () => {});
 }
+const lost = (id: string) => !!id && !cache.has(id) && `./work/pages/${id}.tsx` in files;
 
 const Ctx = createContext<(to: string) => void>(() => {});
 let homeY = 0;
@@ -24,12 +26,15 @@ export function Router({ home: Home }: { home: Page }) {
     load(first).then(() => setId(cache.has(first) ? first : ""));
     const back = () => show(location.pathname, "", true);
     window.addEventListener("popstate", back);
-    return () => window.removeEventListener("popstate", back);
+    // every page is a few KB: fetch them all once it is quiet, so a click never waits
+    const all = setTimeout(() => { Object.keys(files).forEach((f) => load(f.slice(13, -4))); }, 4000);
+    return () => { window.removeEventListener("popstate", back); clearTimeout(all); };
   }, []);
 
   async function show(path: string, hash: string, back = false) {
     const next = idOf(path);
     await load(next);
+    if (lost(next)) { location.reload(); return; }
     const set = () => {
       flushSync(() => setId(cache.has(next) ? next : ""));
       const el = hash ? document.querySelector<HTMLElement>(hash) : null;
@@ -37,9 +42,13 @@ export function Router({ home: Home }: { home: Page }) {
     };
     if (document.startViewTransition) document.startViewTransition(set); else set();
   }
-  const go = (to: string) => {
+  const go = async (to: string) => {
     const u = new URL(to, location.href);
     if (u.pathname === location.pathname) { document.querySelector(u.hash || "body")?.scrollIntoView({ behavior: "smooth" }); return; }
+    const next = idOf(u.pathname);
+    await load(next);
+    if (lost(next)) { location.href = u.href; return; }
+    if (u.pathname === location.pathname) return;   // a second click while the first was loading
     if (!idOf(location.pathname)) homeY = window.scrollY;
     history.pushState(null, "", u.pathname + u.hash);
     show(u.pathname, u.hash);

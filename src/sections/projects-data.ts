@@ -5,7 +5,7 @@ export type Project = {
   kind: string;
   year: string;
   line: string;
-  size: "hero" | "tall" | "half" | "small";
+  size: "hero" | "tall" | "half" | "third" | "small";
   video?: string;
   image?: string;
   fan?: string[];   // upright posters, held like cards
@@ -38,14 +38,19 @@ export const PROJECTS: Project[] = [
     video: "/hero/bluestacksai.mp4", image: "/hero/bluestacksai.jpg", href: "https://bluestacks.ai",
   },
   {
-    id: "onblue-dark", name: "onBlue Dark", kind: "Landing page", year: "2026", size: "half",
+    id: "onblue-dark", name: "onBlue Dark", kind: "Landing page", year: "2026", size: "third",
     line: "Two hands, one human and one machine, drawn in particles. The work economy for digital and physical AI.",
     video: "/hero/blueai.mp4", image: "/hero/blueai.jpg",
   },
   {
-    id: "hoichoi", name: "Hoichoi", kind: "Conversion study, redesign", year: "2026", size: "half",
+    id: "hoichoi", name: "Hoichoi", kind: "Conversion study, redesign", year: "2026", size: "third",
     line: "Why a loved Bengali streaming product leaks at the paywall, with a connected demo and a narrated film.",
     video: "/hero/hoichoi.mp4", image: "/hero/hoichoi.jpg", href: "https://hoichoi-beta.vercel.app/plans/",
+  },
+  {
+    id: "utsav", name: "Utsav Kamboj", kind: "Website, media kit", year: "2026", size: "third",
+    line: "An architect's media kit, built as a place: she turns to you, a floor plan rises into a house.",
+    video: "/hero/utsav.mp4", image: "/hero/utsav.jpg", href: "https://utsavkamboj.pages.dev",
   },
   {
     id: "designer-agent", agent: true, name: "Designer Agent", kind: "AI agent", year: "2025", size: "small",

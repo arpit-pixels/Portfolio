@@ -219,3 +219,25 @@
 @media (prefers-reduced-motion: reduce) { .cast-row { animation: none; } }
 /* these change size as they fly: the graphics chip scales the picture it has, instead of the browser painting a new one every frame */
 .gate, .slam p, .shot, .poster, .phones img, .typed img, .gates-film { will-change: transform; }
+/* Utsav Kamboj: the house, then the shutters */
+.build { background: #0d1424; }
+.build-art { position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78vh); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
+.build-art img { width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.build .big { position: absolute; left: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad))); bottom: 9vh; margin: 0; z-index: 2; }
+.build-b { opacity: 0; }
+.shutter-row { display: flex; justify-content: center; gap: clamp(2rem, 6vw, 7rem); perspective: 1600px; margin-top: -9vh; }
+.shutter { position: relative; width: min(15vw, 28vh); aspect-ratio: 336 / 582; transform-style: preserve-3d; }
+.shutter span { position: absolute; inset: 0; overflow: hidden; border-radius: 0.25rem; }
+.shutter img { width: 100%; height: 100%; object-fit: cover; }
+.shutter i { position: absolute; top: 0; bottom: 0; width: 50%; background: url(/shots/utsav/leaf.webp) 0 0 / 200% 100%; left: 0; transform-origin: 0 50%; }
+.shutter i + i { left: 50%; background-position: 100% 0; transform-origin: 100% 50%; }
+.shutter b { position: absolute; left: 0; right: 0; top: calc(100% + 1rem); text-align: center; font: 550 clamp(1.5rem, 2.4vw, 2.25rem)/1 var(--font); letter-spacing: -0.03em; color: var(--accent); }
+.shutters .big { position: absolute; left: 0; right: 0; bottom: 8vh; margin: 0; text-align: center; }
+.shutters .pin-stage { display: grid; place-items: center; }
+@media (max-width: 760px) and (orientation: portrait) {
+  .build-art { width: auto; height: 42svh; height: min(42svh, 82vw); top: 44%; transform: translate(-64.5%, -50%); }
+  .build .big { right: var(--pad); bottom: calc(var(--under) + 2rem); }
+  .shutter-row { display: grid; grid-template-columns: auto auto; gap: 3.5rem 3.5rem; margin-top: -4rem; } .shutter { width: min(24vw, 15svh); } .shutter b { top: calc(100% + 0.625rem); }
+  .shutters .big { left: var(--pad); right: var(--pad); bottom: calc(var(--under) + 1rem); }
+}
+@media (max-height: 500px) and (orientation: landscape) { .shutter-row { margin-top: 0; } .shutter { width: 26vh; } .shutters .big { bottom: 0.5rem; font-size: 1.5rem; } }

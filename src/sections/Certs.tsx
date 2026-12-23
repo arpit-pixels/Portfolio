@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { Look, type Seen } from "./Look";
 import { Swipe } from "./Swipe";
 
 const CERTS = [
@@ -12,7 +13,7 @@ const EDU = [
 ];
 
 export function Certs() {
-  const row = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null), [big, setBig] = useState<Seen | null>(null);
   return (
     <section className="sec certs" id="certificates">
       <div className="wrap">
@@ -20,8 +21,9 @@ export function Certs() {
           <h2 className="sec-title" data-rise>Papers on the <span className="tone">wall.</span></h2>
           <p className="sec-note" data-rise>A computer science base, then design thinking on top. It is why I talk to engineers in their own language.</p>
         </div>
-        <figure className="cert cert--award" tabIndex={0} data-rise>
-          <div className="cert-paper"><img src="/certs/ceo-award.webp" alt="CEO Appreciation Award, presented to Arpit Yadav by Rosen Sharma, CEO, now.gg" loading="lazy" width={1400} height={933} /></div>
+        <figure className="cert cert--award" data-rise>
+          <div className="cert-paper"><img src="/certs/ceo-award.webp" alt="CEO Appreciation Award, presented to Arpit Yadav by Rosen Sharma, CEO, now.gg" loading="lazy" width={1400} height={933} />
+            <button type="button" className="hit" aria-label="See the CEO Appreciation Award bigger" onClick={() => setBig({ name: "CEO Appreciation Award", note: "Signed by Rosen Sharma, CEO, now.gg", img: "/certs/ceo-award.webp" })} /></div>
           <figcaption>
             <strong>CEO Appreciation Award</strong>
             <span>For “exceptional creativity, dedication, and remarkable contribution to creating a fantastic website design.” Signed by Rosen Sharma, CEO, now.gg.</span>
@@ -29,8 +31,9 @@ export function Certs() {
         </figure>
         <div className="cert-fan" ref={row}>
           {CERTS.map((c, i) => (
-            <figure key={c.img} className={`cert cert--${i}`} style={{ ["--d" as string]: i }} tabIndex={0} data-rise>
-              <div className="cert-paper"><img src={c.img} alt={`${c.course} certificate`} loading="lazy" style={{ aspectRatio: c.ratio }} /></div>
+            <figure key={c.img} className={`cert cert--${i}`} style={{ ["--d" as string]: i }} data-rise>
+              <div className="cert-paper"><img src={c.img} alt={`${c.course} certificate`} loading="lazy" style={{ aspectRatio: c.ratio }} />
+                <button type="button" className="hit" aria-label={`See ${c.course} bigger`} onClick={() => setBig({ name: c.course, note: c.label, img: c.img })} /></div>
               <figcaption>
                 <strong>{c.course}</strong>
                 <span>{c.label}. {c.meta}</span>
@@ -39,6 +42,7 @@ export function Certs() {
           ))}
         </div>
         <Swipe row={row} />
+        <Look of={big} done={() => setBig(null)} />
         <div className="edu">
           {EDU.map((e, i) => (
             <div key={e.title} className="edu-row" style={{ ["--d" as string]: i }} data-rise>

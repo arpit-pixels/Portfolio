@@ -39,7 +39,7 @@
 }
 .cert-paper img { width: 100%; border-radius: 0.25rem; }
 .cert--0 { --tilt: -3deg; } .cert--1 { --tilt: 1.5deg; margin-top: 1.5rem; } .cert--2 { --tilt: 3.5deg; }
-.cert:hover .cert-paper, .cert:focus-visible .cert-paper { transform: rotate(0deg) scale(1.04) translateY(-0.5rem); }
+.cert:hover .cert-paper, .cert-paper:focus-within { transform: rotate(0deg) scale(1.04) translateY(-0.5rem); }
 .cert--award { --tilt: -1.5deg; display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .cert--award .cert-paper { box-shadow: 0 2.5rem 5rem -2rem rgba(0, 0, 0, 0.9), 0 0 7rem -2rem rgb(var(--accent-rgb) / 0.4); }
 .cert--award img { height: auto; }

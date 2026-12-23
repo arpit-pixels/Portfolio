@@ -1,5 +1,6 @@
 // "Resume" anywhere on the site opens the same choice: two sheets on a table.
 import { useRef } from "react";
+import { Close } from "./Look";
 
 const SHEETS = [
   { href: "/arpit-yadav-resume-volt.pdf", img: "/img/resume-volt.webp", name: "The dark one", note: "Five pages, for people" },
@@ -14,15 +15,18 @@ export function Resume({ className, children = "Resume" }: { className?: string;
       <dialog ref={box} className="cv" aria-label="Choose a resume" onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) box.current?.close(); }}>
         <div className="cv-in">
           {SHEETS.map((s) => (
-            <a key={s.href} href={s.href} target="_blank" rel="noreferrer">
-              <img src={s.img} alt="" width={620} height={877} loading="lazy" />
-              <strong>{s.name}</strong><span>{s.note}</span>
-            </a>
+            <div key={s.href} className="cv-one">
+              <a className="cv-open" href={s.href} target="_blank" rel="noreferrer">
+                <img src={s.img} alt="" width={620} height={877} loading="lazy" />
+                <strong>{s.name}</strong><span>{s.note}</span>
+              </a>
+              <a className="cv-get" href={s.href} download aria-label={`Download ${s.name}`} title="Download">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 2.5v7.5M4.8 7 8 10.2 11.2 7M3 13.5h10" /></svg>
+              </a>
+            </div>
           ))}
         </div>
-        <button type="button" className="cv-x" aria-label="Close">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
-        </button>
+        <Close />
       </dialog>
     </>
   );
