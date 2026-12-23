@@ -7,9 +7,9 @@ export type ThemeId = "volt" | "temple" | "rain" | "xmas";
 export type Theme = { id: ThemeId; name: string; photo: string; bg: string; accent: string; light?: [string, string]; wash?: string; halo?: string };
 export const THEMES: Theme[] = [
   { id: "volt", name: "Arpit", photo: "/img/me-real.webp", bg: "#0b0b0a", accent: "#c6f432", halo: "rgba(255, 255, 255, 0.2)" },
-  { id: "temple", name: "Ocarina of Time", photo: "/themes/me-temple.webp", bg: "#040f0c", accent: "#f0c85a", light: ["#ffd45e", "#7dffc0"], wash: "rgba(0, 48, 30, 0.14)", halo: "rgba(170, 255, 190, 0.5)" },
-  { id: "rain", name: "Batman", photo: "/themes/me-rain.webp", bg: "#0a0708", accent: "#ff3b3f", light: ["#ff1f2b", "#ff5a4d"], wash: "rgba(60, 0, 8, 0.2)", halo: "rgba(255, 50, 56, 0.6)" },
-  { id: "xmas", name: "Happy Christmas", photo: "/themes/me-xmas.webp", bg: "#0a1428", accent: "#ffc95c", light: ["#ffb04a", "#a9ccff"], wash: "rgba(10, 24, 66, 0.12)", halo: "rgba(255, 226, 170, 0.55)" },
+  { id: "temple", name: "Ocarina of Time", photo: "/themes/me-temple.webp", bg: "#040f0c", accent: "#f0c85a", light: ["#ffd45e", "#7dffc0"], wash: "rgba(0, 48, 30, 0.14)", halo: "rgba(170, 255, 190, 0.2)" },
+  { id: "rain", name: "Batman", photo: "/themes/me-rain.webp", bg: "#0a0708", accent: "#ff3b3f", light: ["#ff1f2b", "#ff5a4d"], wash: "rgba(60, 0, 8, 0.2)", halo: "rgba(255, 50, 56, 0.24)" },
+  { id: "xmas", name: "Happy Christmas", photo: "/themes/me-xmas.webp", bg: "#0a1428", accent: "#ffc95c", light: ["#ffb04a", "#a9ccff"], wash: "rgba(10, 24, 66, 0.12)", halo: "rgba(255, 226, 170, 0.22)" },
 ];
 const KEY = "theme", root = document.documentElement;
 const find = (id?: string) => THEMES.find((t) => t.id === id) ?? THEMES[0];
