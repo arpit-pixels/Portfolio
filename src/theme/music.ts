@@ -62,6 +62,8 @@ const go = () => { write(KEY, "on"); set({ want: true }); if (open().state === "
 const stop = () => { write(KEY, "off"); turn++; set({ want: false, on: false }); if (!ctx) return; hush(0.25); setTimeout(() => { if (!s.want) void ctx!.suspend(); }, 350); };
 /** a press while it only waits for its first touch starts it; it never switches off what nobody has heard */
 export const toggleMusic = () => { if (s.on) stop(); else go(); };
+/** in with the music: the door's own button */
+export const loud = () => { if (!s.on) go(); };
 /** in without a sound: the same as switching it off */
 export const quiet = () => stop();
 /** is the browser holding the sound back until it is touched? Known a moment after loading. */
@@ -74,8 +76,10 @@ export const setVolume = (v: number) => {
 };
 
 const at = { signal: gone.signal };
+// while the door stands, only its two buttons decide
+const door = () => document.documentElement.classList.contains("is-waiting");
 // the first real touch of the page starts it, unless that touch is on the sound itself
-const wake = (e: Event) => { if (s.want && !s.on && !(e.target as Element | null)?.closest?.(".snd, .cat, .enter-quiet")) void open().resume(); };
+const wake = (e: Event) => { if (s.want && !s.on && !door() && !(e.target as Element | null)?.closest?.(".snd, .cat")) void open().resume(); };
 ["pointerdown", "pointerup", "click", "keydown"].forEach((w) => addEventListener(w, wake, { capture: true, ...at }));
 if (s.want) {
   open();
@@ -84,7 +88,7 @@ if (s.want) {
   if (document.readyState === "complete") get(); else addEventListener("load", get, { once: true, ...at });
 }
 onTheme(() => { if (s.on) void start(theme().id); });
-const back = () => { if (ctx && s.want) void (document.hidden ? ctx.suspend() : ctx.resume()); };
+const back = () => { if (ctx && s.want && !door()) void (document.hidden ? ctx.suspend() : ctx.resume()); };
 document.addEventListener("visibilitychange", back, at);
 addEventListener("focus", () => { if (s.on) back(); }, at);
 
