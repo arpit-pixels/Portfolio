@@ -1,0 +1,13 @@
+/* over the page and under the header, and never in the way of a click */
+.visitor { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; contain: strict; }
+.visitor > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.visitor img, .visitor canvas { display: block; max-width: none; }
+.vis-cat { transform-origin: 50% 100%; } .vis-cat img { width: 100%; height: auto; }
+.vis-ball { border-radius: 50%; background: radial-gradient(circle at 36% 30%, #ffffff 30%, #dbe7f8 62%, #9db4da); }
+/* a line from far above the screen, him at the end of it; --paw is where his raised paw is across the picture */
+.visitor > .vis-arm { left: 50%; width: 0; transform-origin: 0 0; --paw: 67.6%; }
+.vis-rope { position: absolute; left: -1px; top: 0; width: 2px; background: #2c2829; box-shadow: 0 0 0 0.5px rgba(255, 120, 110, 0.35); }
+.vis-bat { position: absolute; left: 0; width: auto; transform-origin: var(--paw) 0; }
+/* the glimpse: lightning, and him hanging in it */
+.visitor > .vis-flash { inset: 0; opacity: 0; background: radial-gradient(90% 90% at 74% 24%, #ffd9d4, #ff3b3f 45%, rgba(60, 0, 8, 0.4)); }
+.visitor > .vis-hang { width: 0; --paw: 67.6%; opacity: 0; } .vis-hang .vis-bat { transform: translateX(calc(var(--paw) * -1)); }

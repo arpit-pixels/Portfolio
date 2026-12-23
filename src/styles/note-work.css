@@ -1,0 +1,116 @@
+/* ---- the CEO's note: a sentence filled by the scroll ---- */
+.note { position: relative; height: 320vh; }
+.note-stage { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: clip; }
+.note-body { display: flex; flex-direction: column; align-items: center; text-align: center; transform: translateY(var(--rest, 0)); transition: transform 0.9s var(--ease); }
+.note-body.is-read { transform: none; }
+.note-line {
+  position: relative;
+  font: 500 clamp(1.75rem, min(4.4vw, 6.5vh), 6rem)/1.1 var(--display);
+  letter-spacing: var(--tr-tight);
+  max-width: min(16.5em, 100%);
+}
+.note-mark { display: inline-block; width: 0; position: relative; left: -0.5em; color: var(--accent); font-size: 1.2em; line-height: 0; opacity: 0.9; }
+.note-w { color: rgba(242, 242, 236, 0.13); transition: color 0.25s var(--ease); }
+.note-w.is-on { color: var(--ink-1); }
+.note-w.is-accent.is-on { color: var(--accent); }
+.note-sign {
+  display: flex; align-items: center; gap: 0.875rem; margin-top: 1.75rem; text-align: left;
+  opacity: 0; transform: translateY(0.75rem); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.note-sign.is-in { opacity: 1; transform: none; }
+.note-sign strong { display: block; font-weight: 550; letter-spacing: -0.01em; }
+.note-sign em { display: block; font-style: normal; color: var(--ink-3); font-size: max(0.875rem, 12.5px); }
+.note-avatar, .voice-avatar {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); font: 600 max(1.0625rem, 13.5px)/1 var(--font);
+}
+/* the proof comes up under his name once the note has been read: the award, and the mail itself */
+.note-proof { display: flex; align-items: center; justify-content: center; margin-top: 1.75rem; }
+.note-award, .note-mail {
+  flex: none; opacity: 0; transition: opacity 0.6s var(--ease) 0.15s, transform 0.9s var(--ease) 0.15s;
+  box-shadow: 0 2rem 4rem -1.5rem rgba(0, 0, 0, 0.9), 0 0 5rem -1rem rgb(var(--accent-rgb) / 0.35);
+}
+.note-award { width: min(30rem, 40vh, 72vw); padding: 0.375rem; border-radius: 0.625rem; background: #f7f7f4; transform: translateY(5rem) rotate(4deg) scale(0.92); }
+.note-award img { width: 100%; height: auto; border-radius: 0.3rem; }
+.note-mail { width: min(60rem, 82vh, 56vw); margin-left: -2.5rem; overflow: hidden; border: 1px solid var(--line-2); border-radius: 0.875rem; background: #181a1b; transform: translateY(7rem) rotate(-3deg) scale(0.92); transition-delay: 0.4s; }
+.note-mail img { display: block; width: 100%; height: auto; }
+.is-in .note-award { opacity: 1; transform: rotate(-3deg); }
+.is-in .note-mail { opacity: 1; transform: rotate(1.5deg); }
+@media (max-width: 900px) {
+  .note-proof { flex-direction: column; }
+  .note-award { width: min(16rem, 30vh, 64vw); }
+  .note-mail { width: 90vw; margin: -1.5rem 0 0; }
+}
+.note-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); }
+.note-bar i { display: block; height: 100%; background: var(--accent); transform-origin: left; }
+@media (max-width: 900px) { .note-mark { position: static; display: block; width: auto; line-height: 1; margin-bottom: 0.1em; } }
+@media (prefers-reduced-motion: reduce) { .note { height: auto; } .note-stage { position: static; height: auto; padding: 6rem 0; } .note-body { transform: none; } }
+
+/* ---- the work: a bento. The picture is never dimmed and never written on:
+   it sits whole in its own frame, the words sit under it on plain ground ---- */
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0.875rem; }
+.tile {
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  padding: 0.5rem;
+  border: 1px solid var(--line); border-radius: var(--r-xl);
+  background: var(--surface);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), border-color 0.3s var(--ease);
+  transition-delay: calc(var(--d, 0) * 70ms), calc(var(--d, 0) * 70ms), 0s;
+}
+.tile--hero { grid-column: span 8; }
+.tile--tall { grid-column: span 4; }
+.tile--half { grid-column: span 6; }
+.tile--small { grid-column: span 3; }
+.tile:hover { border-color: rgb(var(--accent-rgb) / 0.45); }
+/* the volt light under the pointer */
+.tile::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s var(--ease);
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / 0.14), rgb(var(--accent-rgb) / 0) 65%);
+}
+.tile:hover::before { opacity: 1; }
+
+.tile-media { position: relative; flex: none; aspect-ratio: 16 / 10; overflow: hidden; border-radius: calc(var(--r-xl) - 0.5rem); background: var(--surface-2); }
+.tile--tall .tile-media { flex: 1 1 0; aspect-ratio: auto; min-height: 18rem; }
+.tile-media > video, .tile-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--at, top center); transition: transform 1.2s var(--ease); }
+.tile:hover .tile-media > video, .tile:hover .tile-media > img { transform: scale(1.03); }
+
+/* upright posters are held like a hand of cards, and open on hover */
+.tile-fan { position: absolute; inset: 0; }
+.tile-fan img {
+  position: absolute; left: 50%; top: 13%; height: 92%; width: auto; aspect-ratio: 9 / 14; object-fit: cover; object-position: top;
+  border-radius: 0.625rem; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0.75rem 1.75rem rgba(0, 0, 0, 0.45);
+  transform-origin: 50% 130%;
+  transform: translateX(calc(-50% + var(--k) * 2.6rem)) rotate(calc(var(--k) * 6deg));
+  transition: transform 0.7s var(--ease);
+}
+.tile:hover .tile-fan img { transform: translateX(calc(-50% + var(--k) * 3.4rem)) translateY(-3%) rotate(calc(var(--k) * 8deg)); }
+
+.tile-text { position: relative; flex: none; padding: 1.125rem 0.875rem 0.875rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.tile--small .tile-text { flex: 1; }
+.tile-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.tile-go {
+  flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent);
+  transform: scale(0.6) rotate(-45deg); opacity: 0; transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+.tile--small .tile-go { position: absolute; right: 0.5rem; top: -1.5rem; }
+.tile-go svg { width: 0.875rem; height: 0.875rem; }
+.tile:hover .tile-go { transform: none; opacity: 1; }
+.tile-name { font: 500 clamp(1.625rem, 2.3vw, 2rem)/1.1 var(--display); letter-spacing: -0.03em; }
+.tile--small .tile-name { font-size: 1.1875rem; line-height: 1.2; letter-spacing: -0.02em; }
+.tile-line { color: var(--ink-2); font-size: max(0.9375rem, 13px); line-height: 1.5; max-width: 36rem; }
+.tile-meta { color: var(--ink-3); font-size: max(0.8125rem, 12px); margin-top: auto; }
+.tile-stat { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.25rem; }
+.tile-stat b { font: 600 1.5rem/1 var(--font); letter-spacing: -0.03em; color: var(--accent); }
+.tile-stat span { color: var(--ink-3); font-size: max(0.8125rem, 12px); }
+
+@media (max-width: 1100px) {
+  .tile--hero, .tile--tall { grid-column: span 12; }
+  .tile--tall .tile-media { flex: none; aspect-ratio: 16 / 10; }
+  .tile--small { grid-column: span 6; }
+}
+@media (max-width: 760px) {
+  .bento { grid-template-columns: 1fr; }
+  .tile--hero, .tile--tall, .tile--half, .tile--small { grid-column: auto; }
+  .tile--tall .tile-media { min-height: 0; }
+}

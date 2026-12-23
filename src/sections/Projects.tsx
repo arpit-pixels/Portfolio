@@ -1,0 +1,76 @@
+import { useEffect, useRef, useState } from "react";
+import { PROJECTS, type Project } from "./projects-data";
+import { Arrow, Go } from "../router";
+import { lite } from "../phone";
+import { Swipe } from "./Swipe";
+
+
+function Tile({ p, i }: { p: Project; i: number }) {
+    const vid = useRef<HTMLVideoElement>(null);
+
+  // films play only while their tile is on screen
+  useEffect(() => {
+    const v = vid.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.25 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+
+  // the volt light follows the pointer across the tile
+  const onMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+
+  const media = p.video || p.image || p.fan;
+  const body = (
+    <>
+      {media && (
+        <div className="tile-media" style={{ ["--at" as string]: p.at }}>
+          {p.fan
+            ? <div className="tile-fan">{p.fan.map((f, k) => <img key={f} src={f} alt="" loading="lazy" style={{ ["--k" as string]: k - (p.fan!.length - 1) / 2 }} />)}</div>
+            : p.video
+            ? <video ref={vid} src={lite(p.video)} poster={p.image && lite(p.image)} muted loop playsInline preload="none" />
+            : <img src={lite(p.image!)} alt="" loading="lazy" />}
+        </div>
+      )}
+      <div className="tile-text">
+        <div className="tile-top">
+          <h3 className="tile-name">{p.name}</h3>
+          <span className="tile-go" aria-hidden="true"><Arrow /></span>
+        </div>
+        <p className="tile-line">{p.line}</p>
+        <p className="tile-meta">{p.kind}{p.year ? `, ${p.year}` : ""}</p>
+        {p.stat && <p className="tile-stat"><b>{p.stat[0]}</b><span>{p.stat[1]}</span></p>}
+      </div>
+    </>
+  );
+  const cls = `tile tile--${p.size}`;
+  const style = { ["--d" as string]: i % 4 };
+  return <Go className={cls} style={style} to={`/work/${p.id}`} onPointerMove={onMove} data-kind={p.agent ? "agents" : "products"} data-rise>{body}</Go>;
+}
+
+// on a phone the grid is one row to swipe, products or agents at a time; wider screens show all of it
+const KINDS = [["products", "Products"], ["agents", "AI agents"]];
+
+export function Projects() {
+  const row = useRef<HTMLDivElement>(null), [kind, setKind] = useState("products");
+  const pick = (k: string) => { setKind(k); row.current?.scrollTo({ left: 0, behavior: "instant" }); };
+  return (
+    <section className="sec work" id="work">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 className="sec-title" data-rise>Everything I have <span className="tone">shipped.</span></h2>
+          <p className="sec-note" data-rise>Products, websites, agents and the systems that make videos while I sleep. Step into any of them.</p>
+        </div>
+        <div className="kinds" role="group" aria-label="Show">{KINDS.map(([k, n]) => <button key={k} type="button" aria-pressed={k === kind} onClick={() => pick(k)}>{n}</button>)}</div>
+        <div className="bento" ref={row} data-show={kind}>
+          {PROJECTS.map((p, i) => <Tile key={p.id} p={p} i={i} />)}
+        </div>
+      </div>
+      <Swipe row={row} on={kind} />
+    </section>
+  );
+}

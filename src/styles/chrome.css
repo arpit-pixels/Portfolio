@@ -1,0 +1,91 @@
+/* header, closing card, footer */
+.hdr { position: fixed; inset: 0 0 auto; z-index: 50; transition: background 0.3s var(--ease), border-color 0.3s var(--ease); border-bottom: 1px solid transparent; }
+.hdr.is-solid { background: rgb(var(--bg-rgb) / 0.92); border-bottom-color: var(--line); }   /* a fill, not a backdrop blur */
+.hdr-in { height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+.hdr-logo { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 max(1.0625rem, 13.5px)/1 var(--font); letter-spacing: -0.02em; }
+.hdr-logo svg { width: 1.25rem; height: 1.25rem; color: var(--accent); transition: transform 0.6s var(--ease); }
+.hdr-logo:hover svg { transform: rotate(90deg); }
+.hdr-nav { display: flex; gap: 0.25rem; }
+.hdr-nav a { padding: 0.5rem 0.875rem; border-radius: var(--r-pill); font-size: max(0.9375rem, 13px); color: var(--ink-2); transition: color 0.2s, background 0.2s; }
+.hdr-nav a:hover { color: var(--ink-1); background: rgba(255, 255, 255, 0.06); }
+.hdr-cta { height: 2.5rem; padding: 0 1rem; font-size: max(0.875rem, 12.5px); }
+@media (max-width: 760px) { .hdr-nav { display: none; } .hdr-in { height: 4rem; } }
+
+/* closing: one ink card with the volt rim, lit where the pointer is */
+.closing { padding-top: clamp(3rem, 7vw, 6rem); }
+.closing-card {
+  position: relative; overflow: hidden;
+  padding: clamp(2.5rem, 7vw, 6rem) clamp(1.5rem, 6vw, 5rem);
+  border: 1px solid var(--line); border-radius: var(--r-xl);
+  background:
+    radial-gradient(36rem circle at var(--mx, 50%) var(--my, 0%), rgb(var(--accent-rgb) / 0.13), rgb(var(--accent-rgb) / 0) 60%),
+    var(--surface);
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+}
+.closing-rim { position: absolute; top: 0; left: 12%; right: 12%; height: 1px; background: var(--rim); }
+.closing-title { font: 500 clamp(2rem, 5.2vw, 4.5rem)/1.02 var(--display); letter-spacing: var(--tr-display); max-width: 20ch; }
+.closing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.5rem; }
+@media (max-width: 560px) { .closing-actions .btn { width: 100%; font-size: max(0.875rem, 12.5px); } }
+
+.foot { position: relative; padding-top: 2.5rem; overflow: clip; border-top: 1px solid var(--line); }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; color: var(--ink-3); font-size: max(0.875rem, 12.5px); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.foot-links a, .foot-links > button { transition: color 0.2s; }
+.foot-links a:hover, .foot-links > button:hover { color: var(--accent); }
+.foot-word {
+  margin: 2rem 0 -0.16em;
+  font: 600 clamp(4rem, 17.4vw, 22rem)/0.8 var(--font);
+  letter-spacing: -0.06em; white-space: nowrap; text-align: center;
+  color: var(--surface-2);
+  background: linear-gradient(180deg, #2a2a26 0%, var(--bg) 92%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  user-select: none; pointer-events: none;
+}
+
+/* the night desk: a tiny picture shown at whole-pixel size, and its tools */
+.night { display: flex; flex-direction: column; align-items: center; margin-top: clamp(1rem, 3vw, 3rem); padding-bottom: 3.5rem; overflow: clip; }
+.night canvas { flex: none; max-width: none; image-rendering: pixelated; touch-action: manipulation; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.night-bar { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; margin-top: 1.5rem; }
+.night-say { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0 1rem; text-align: center; text-wrap: balance; color: var(--ink-1); font: 500 max(1.125rem, 15px)/1.35 var(--font); }
+.night-tools { position: relative; display: flex; gap: 0.75rem; }
+.night-tools button, .night-hire {
+  --edge: 0.25rem;   /* corners cut by one pixel, like the picture */
+  clip-path: polygon(var(--edge) 0, calc(100% - var(--edge)) 0, calc(100% - var(--edge)) var(--edge), 100% var(--edge), 100% calc(100% - var(--edge)), calc(100% - var(--edge)) calc(100% - var(--edge)), calc(100% - var(--edge)) 100%, var(--edge) 100%, var(--edge) calc(100% - var(--edge)), 0 calc(100% - var(--edge)), 0 var(--edge), var(--edge) var(--edge));
+  display: flex; align-items: center; gap: 0.875rem; min-height: 4rem; padding: 0 1.5rem; background: color-mix(in srgb, var(--surface-2) 84%, #fff); color: var(--ink-1);
+  font: 600 max(1.0625rem, 14px)/1 var(--font); white-space: nowrap; touch-action: manipulation; user-select: none; box-shadow: inset 0 calc(var(--edge) * -1.5) 0 rgb(var(--bg-rgb) / 0.55);
+}
+.night-tools svg { height: 1.875rem; color: var(--tint); }
+.night-praise { --tint: #ff5d73; } .night-spill { --tint: #e0a06a; } .night-shout { --tint: #ff8a4d; } .night-paper { --tint: #f2f2ec; } .night-lamp { --tint: #8d8d86; } .night-lamp[aria-pressed="true"] { --tint: #ffb02e; }
+.night-tools button:hover { background: color-mix(in srgb, var(--surface-2) 72%, #fff); }
+.night-tools button:active { padding-top: var(--edge); box-shadow: none; }
+.night-tools button:focus-visible { outline-offset: -3px; }
+.night-hire { min-height: 3.5rem; background: var(--accent); color: var(--on-accent); }
+/* until the first press they hop one after another */
+@media (prefers-reduced-motion: no-preference) {
+  .night-tools.is-calling button { animation: night-hop 2.8s infinite; }
+  .night-tools.is-calling button:nth-child(2) { animation-delay: 0.14s; } .night-tools.is-calling button:nth-child(3) { animation-delay: 0.28s; } .night-tools.is-calling button:nth-child(4) { animation-delay: 0.42s; } .night-tools.is-calling button:nth-child(5) { animation-delay: 0.56s; }
+}
+@keyframes night-hop { 0%, 16%, 100% { transform: none; } 6% { transform: translateY(-0.75rem); } 11% { transform: translateY(0.125rem); } }
+@media (max-width: 759px) {
+  .night-view { display: flex; justify-content: flex-end; width: calc(100% - 2 * var(--pad)); overflow: hidden; border-radius: 0.5rem; } .night canvas { margin-inline: auto; }
+  .night-bar, .night-tools { width: 100%; }
+  .night-tools { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; padding: 0 var(--pad); }
+  .night-tools button { grid-column: span 2; flex-direction: column; justify-content: center; gap: 0.625rem; min-height: 5rem; padding: 0 0.25rem; }
+  .night-tools button:nth-child(n + 4) { grid-column: span 3; }
+}
+
+/* choosing a resume: two sheets on a dark table */
+.cv { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 8, 7, 0.97); color: var(--ink-1); overflow: auto; }
+.cv::backdrop { background: none; }
+.cv-in { min-height: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(1.25rem, 6vw, 6rem); padding: 4.5rem var(--pad) 2rem; }
+.cv-in a { display: block; text-align: center; width: min(26rem, 42vw, 50vh); }
+.cv-in img { display: block; width: 100%; height: auto; margin-bottom: 1.5rem; border-radius: 0.375rem; box-shadow: 0 0 0 1px var(--line-2), 0 2.5rem 5rem -1.5rem #000; transform: rotate(-3deg); transition: transform 0.5s var(--ease); }
+.cv-in a:nth-child(2) img { transform: rotate(2.5deg); }
+.cv-in a:hover img, .cv-in a:focus-visible img { transform: translateY(-0.75rem); }
+.cv-in strong { display: block; font: 550 1.125rem/1.3 var(--font); }
+.cv-in a:hover strong { color: var(--accent); }
+.cv-in span { color: var(--ink-3); font-size: max(0.875rem, 12.5px); line-height: 1.4; }
+.cv-x { position: fixed; top: 1.25rem; right: 1.25rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-2); }
+.cv-x svg { width: 1rem; height: 1rem; }

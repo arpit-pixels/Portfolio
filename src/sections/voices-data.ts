@@ -1,0 +1,7 @@
+export const QUOTES = [
+  { big: "Architects agentic workflows that actually ship.", hit: "actually ship.", q: "Built our designer agent from scratch, wired it into our token system. It now generates production-ready screens autonomously.", name: "Ashish Pathak", role: "Product Manager, wsup.ai", rel: "Project owner" },
+  { big: "One of the most creative minds I've encountered.", hit: "most creative minds", q: "Consistently brings out-of-the-box ideas, challenging the status quo and inspiring the team to think differently.", name: "Taroon Tyagi", role: "Principal Product Designer", rel: "Managed Arpit directly" },
+  { big: "Bridges design and engineering like no one else.", hit: "design and engineering", q: "Data-backed, opinionated, and always pushing for better. The systems thinking behind his work impressed everyone.", name: "Arastu Kumar", role: "Associate Product Manager, wsup.ai", rel: "Managed Arpit directly" },
+  { big: "A knack for understanding user behavior.", hit: "user behavior.", q: "His passion for user-centered design, attention to detail, and collaborative spirit was invaluable to our team.", name: "Rishi Kumar", role: "Lead Product Designer, Airtap.ai", rel: "Senior colleague" },
+  { big: "A rare mix of creativity and character.", hit: "creativity and character.", q: "His unique ability to blend humor, energy, and deep thinking, whether in a brainstorming session or lifting team spirit during a tough sprint.", name: "Rohan Arneja", role: "AI x Product Design Leader", rel: "Senior colleague" },
+];

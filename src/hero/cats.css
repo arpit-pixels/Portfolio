@@ -1,0 +1,29 @@
+/* the same box as .hero-me, one step behind it, so his body hides whatever has not come out yet */
+.hero-cats { position: absolute; left: 50%; bottom: 0; z-index: 1; height: min(70%, 30.75rem); aspect-ratio: 920 / 1060; transform: translateX(-50%); pointer-events: none; }
+.hero-me { pointer-events: none; }
+.cat { position: absolute; left: 0; top: 0; width: 50%; aspect-ratio: 1; container-type: inline-size; visibility: hidden; transform-origin: 50% 100%; will-change: transform; }
+.can-start .cat { pointer-events: auto; cursor: pointer; }   /* only the "Music?" one is a button */
+.cat img { display: block; width: 100%; height: 100%; max-width: none; }
+/* the raised paw always points away from him */
+.cat[data-side="l"]:is(.cat--1, .cat--3) img { transform: scaleX(-1); }
+.cat-says {
+  position: absolute; bottom: 88%; padding: 0.5rem 0.75rem; border-radius: 0.875rem; background: var(--accent); color: var(--on-accent);
+  font: 600 max(1.0625rem, 13px)/1 var(--font); white-space: nowrap; opacity: 0; scale: 0.6; transition: opacity 0.12s, scale 0.25s var(--ease);
+}
+.says .cat-says { opacity: 1; scale: 1; }
+.cat[data-side="l"] .cat-says { right: 62%; border-bottom-right-radius: 0.1875rem; transform-origin: 100% 100%; }
+.cat[data-side="r"] .cat-says { left: 66%; border-bottom-left-radius: 0.1875rem; transform-origin: 0 100%; }
+.cats--xmas .cat--1[data-side="l"] img { transform: none; } .cats--xmas .cat--1[data-side="r"] img { transform: scaleX(-1); }   /* this one is left-pawed */
+/* written on the card the cat is holding */
+.cat-sign { position: absolute; display: grid; place-items: center; color: #14140f; font: 800 11.5cqw/1 var(--font); letter-spacing: -0.03em; white-space: nowrap; }
+.cats--volt .cat-sign { left: 24.5%; width: 51%; top: 54.5%; height: 35.5%; }
+.cats--temple .cat-sign { left: 24%; width: 53%; top: 58%; height: 36%; color: #3f2a0c; font: 500 11.5cqw/1 var(--display); letter-spacing: 0; }
+.cats--rain .cat-sign { left: 25.5%; width: 49%; top: 59.5%; height: 34%; color: #c3121d; font: 800 12.5cqw/1 var(--display); letter-spacing: 0; text-transform: uppercase; }
+.cats--xmas .cat-sign { left: 24%; width: 53%; top: 52%; height: 37%; color: #b3231c; font: 600 10.5cqw/1 var(--display); }
+@media (max-width: 760px) {
+  .hero-cats { height: min(60%, 23rem); }
+  .cat[data-side] .cat-says { left: 50%; right: auto; bottom: 94%; translate: -50% 0; border-radius: 0.875rem; transform-origin: 50% 100%; }
+  .cat[data-side="l"] .cat-says.cat-says { left: auto; right: 16%; translate: none; }   /* clear of his face */
+  .cats--xmas .cat[data-side="l"] .cat-says.cat-says { right: 42%; }   /* and of the bobble on his hat */
+  .cat .cat-says { font-size: 15px; }
+}

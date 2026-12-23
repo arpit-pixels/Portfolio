@@ -1,0 +1,89 @@
+/* The hero is one screen: the drum of windows behind, the photo standing in
+   front of it at the bottom centre, the words under the photo. */
+.hero {
+  position: relative;
+  min-height: max(100svh, 44rem);
+  display: flex; flex-direction: column;
+  overflow: clip;
+  isolation: isolate;
+}
+.hero-stage { position: relative; flex: 1 1 auto; min-height: 22rem; }
+
+/* the drum takes the whole stage and runs a little under the words */
+.hero-ring { position: absolute; inset: 4rem 0 -2.5rem; }
+.hero-ring canvas { width: 100%; height: 100%; }
+.hero-ring[data-fallback] { background: url("/hero/onblue.jpg") center / min(56vw, 60rem) auto no-repeat; opacity: 0.6; }
+
+/* the screen edges swallow the side windows (plain gradients, no mask) */
+.hero-edge { position: absolute; top: 0; bottom: 0; width: 18vw; z-index: 1; pointer-events: none; }
+.hero-edge--l { left: 0; background: linear-gradient(90deg, rgb(var(--bg-rgb) / 0.7) 0%, rgb(var(--bg-rgb) / 0.46) 18%, rgb(var(--bg-rgb) / 0.25) 40%, rgb(var(--bg-rgb) / 0.1) 64%, rgb(var(--bg-rgb) / 0.03) 84%, rgb(var(--bg-rgb) / 0) 100%); }
+.hero-edge--r { right: 0; background: linear-gradient(270deg, rgb(var(--bg-rgb) / 0.7) 0%, rgb(var(--bg-rgb) / 0.46) 18%, rgb(var(--bg-rgb) / 0.25) 40%, rgb(var(--bg-rgb) / 0.1) 64%, rgb(var(--bg-rgb) / 0.03) 84%, rgb(var(--bg-rgb) / 0) 100%); }
+
+.hero-me {
+  position: absolute; left: 50%; bottom: 0; z-index: 2;
+  height: min(70%, 30.75rem); width: auto; aspect-ratio: 920 / 1060; max-width: none;   /* the canvas carries 60px of air round the figure */
+  transform: translateX(-50%);
+  filter: none;
+  animation: hero-me-in 1.2s var(--ease) both 0.15s;
+  user-select: none; -webkit-user-drag: none;
+}
+@keyframes hero-me-in { from { opacity: 0; transform: translateX(-50%) translateY(2.5rem); } }
+
+/* depth: a pool of shade on the window right behind the figure, so the rim of
+   light round him (drawn in the canvas) has something dark to stand against */
+.hero-spot {
+  position: absolute; left: 50%; bottom: -6%; z-index: 1;
+  width: min(64rem, 78vw); height: min(96%, 40rem);
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 34% 50% at 50% 62%, rgb(var(--bg-rgb) / 0.5) 0%, rgb(var(--bg-rgb) / 0.34) 40%, rgb(var(--bg-rgb) / 0.12) 70%, rgb(var(--bg-rgb) / 0) 100%);
+  pointer-events: none;
+}
+
+/* the halftone behind him: the photo's box, and room round it for the dots (the same numbers are in Wave.tsx) */
+.hero-wave { max-width: none; position: absolute; left: 50%; bottom: 0; z-index: 1; height: calc(min(70%, 30.75rem) * 1.2); aspect-ratio: 1472 / 1272; transform: translateX(-50%); pointer-events: none; }
+
+/* the ground the drum sinks into, so the words sit on clean dark. It lies behind
+   the photo and is sized like it, so a tall screen never buries him. The curves
+   are eased, not straight ramps: no visible start, bend or end. */
+.hero-floor, .hero-foot { position: absolute; left: 0; right: 0; bottom: -2.75rem; pointer-events: none; }   /* reaches past the drum's canvas */
+.hero-floor {
+  z-index: 1; height: calc(min(66%, 30rem) + 2.75rem);
+  background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0.000) 0%, rgb(var(--bg-rgb) / 0.003) 6%, rgb(var(--bg-rgb) / 0.023) 12%, rgb(var(--bg-rgb) / 0.069) 18%, rgb(var(--bg-rgb) / 0.145) 23%, rgb(var(--bg-rgb) / 0.246) 29%, rgb(var(--bg-rgb) / 0.368) 35%, rgb(var(--bg-rgb) / 0.500) 41%, rgb(var(--bg-rgb) / 0.632) 47%, rgb(var(--bg-rgb) / 0.754) 53%, rgb(var(--bg-rgb) / 0.855) 59%, rgb(var(--bg-rgb) / 0.931) 64%, rgb(var(--bg-rgb) / 0.977) 70%, rgb(var(--bg-rgb) / 0.997) 76%, rgb(var(--bg-rgb) / 1.000) 82%);
+}
+/* only the hem of his shirt melts away, just above the words */
+.hero-foot {
+  z-index: 3; height: calc(min(30%, 12rem) + 2.75rem);
+  background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0.000) 0%, rgb(var(--bg-rgb) / 0.003) 5%, rgb(var(--bg-rgb) / 0.023) 9%, rgb(var(--bg-rgb) / 0.069) 14%, rgb(var(--bg-rgb) / 0.145) 19%, rgb(var(--bg-rgb) / 0.246) 24%, rgb(var(--bg-rgb) / 0.368) 28%, rgb(var(--bg-rgb) / 0.500) 33%, rgb(var(--bg-rgb) / 0.632) 38%, rgb(var(--bg-rgb) / 0.754) 42%, rgb(var(--bg-rgb) / 0.855) 47%, rgb(var(--bg-rgb) / 0.931) 52%, rgb(var(--bg-rgb) / 0.977) 57%, rgb(var(--bg-rgb) / 0.997) 61%, rgb(var(--bg-rgb) / 1.000) 66%);
+}
+
+.hero-copy {
+  position: relative; z-index: 4;
+  margin-top: -3.25rem;
+  padding-bottom: clamp(2rem, 5.5vh, 4rem);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.hero-h1 {
+  font: 500 clamp(2.375rem, 5.6vw, 5rem)/0.98 var(--display);
+  letter-spacing: var(--tr-big);
+}
+.hero-line { display: block; animation: hero-up 1s var(--ease) both; }
+.hero-line:nth-child(1) { animation-delay: 0.45s; }
+.hero-line:nth-child(2) { animation-delay: 0.58s; }
+.hero-lede {
+  margin-top: 1.25rem; max-width: 44rem;
+  font-size: clamp(max(1rem, 13px), 1.3vw, 1.1875rem); line-height: 1.5; color: var(--ink-3);
+  animation: hero-up 1s var(--ease) both 0.72s;
+}
+.hero-actions { display: flex; gap: 0.75rem; margin-top: 1.75rem; animation: hero-up 1s var(--ease) both 0.84s; }
+@keyframes hero-up { from { opacity: 0; transform: translateY(1.25rem); } }
+
+@media (max-width: 700px) {
+  .hero-ring { inset: 4rem 0 18%; }
+  .hero-me { height: min(60%, 23rem); } .hero-wave { height: calc(min(60%, 23rem) * 1.2); }
+  .hero-copy { margin-top: -3.5rem; }
+  .hero-actions { width: 100%; }
+  .hero-actions .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-me, .hero-line, .hero-lede, .hero-actions { animation: none; }
+}

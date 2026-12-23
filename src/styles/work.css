@@ -1,0 +1,36 @@
+/* the shared parts of every project page */
+.work-page { overflow-x: clip; }
+.fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.big { font: 500 clamp(2.5rem, 7vw, 6.75rem)/0.98 var(--display); letter-spacing: var(--tr-big); margin: 0; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; }
+
+.pin { position: relative; }
+.pin-stage { position: sticky; top: 0; height: 100vh; overflow: clip; }
+
+.open { position: relative; height: 100svh; min-height: 36rem; overflow: clip; touch-action: pan-y; }
+.open-copy { position: absolute; left: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad))); bottom: clamp(2rem, 7vh, 4.5rem); z-index: 5; pointer-events: none; }
+.open-copy h1 { font: 500 clamp(2.75rem, 8vw, 7.75rem)/0.94 var(--display); letter-spacing: -0.05em; }
+.open-copy p { margin-top: 1.25rem; color: var(--ink-2); font-size: clamp(max(1rem, 13px), 1.4vw, 1.25rem); }
+.open::after { content: ""; position: absolute; inset: 45% 0 0; z-index: 4; pointer-events: none; background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0), rgb(var(--bg-rgb) / 0.55) 45%, var(--bg)); }
+
+.say .pin-stage { display: grid; place-items: center; padding: 0 var(--pad); }
+.say p { max-width: 62vw; text-align: center; font: 500 clamp(2.25rem, 6vw, 6rem)/1.02 var(--display); letter-spacing: var(--tr-big); text-wrap: balance; }
+.say p { position: relative; z-index: 4; }
+.say [data-drift] { position: absolute; top: 0; width: min(16rem, 17vw); object-fit: cover; border-radius: 1rem; box-shadow: 0 1rem 2.5rem -0.5rem #000; will-change: transform; }
+.say-film { will-change: transform; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.say--film .pin-stage::after { content: ""; position: absolute; inset: 0; z-index: 3; background: rgb(var(--bg-rgb) / 0.72); }
+.say .volt { color: var(--accent); }
+
+.fly [data-fly] { will-change: transform; position: absolute; left: 50%; top: 50%; visibility: hidden; object-fit: cover; border-radius: 1rem; background: var(--surface); box-shadow: 0 1.5rem 3rem -1rem rgba(0, 0, 0, 0.9); }
+.fly-title { position: absolute; left: 50%; top: 50%; z-index: 6000; width: min(16ch, 92vw); text-align: center; pointer-events: none; }
+
+.end { min-height: 34vh; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding-top: 4rem; padding-bottom: 4rem; }
+.end .btn-volt { margin-left: auto; } .end .btn + .btn { margin-left: -0.75rem; }
+.end p { max-width: 40rem; color: var(--ink-3); font-size: max(1.0625rem, 13.5px); }
+.door { position: relative; display: grid; place-items: center; height: 72vh; margin: 0 0.875rem 0.875rem; overflow: hidden; border-radius: var(--r-xl); background: var(--surface); text-align: center; }
+.door img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0.2; transform: scale(1.06); transition: transform 1.4s var(--ease), opacity 0.6s var(--ease); }
+.door:hover img { transform: scale(1); opacity: 0.45; }
+.door span { position: relative; display: grid; gap: 0.75rem; text-shadow: 0 0 2.5rem rgb(var(--bg-rgb) / 0.9); }
+.door em { font-style: normal; color: var(--accent); font-size: 1.25rem; order: 2; }
+.tile { text-decoration: none; }
+@media (max-width: 700px) { .say p { max-width: 88vw; } .say:not(.say--film) p { text-shadow: 0 0 1.5rem #000, 0 0 0.5rem #000; } .open-copy h1 { font-size: clamp(2.5rem, 13vw, 4rem); } }

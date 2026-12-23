@@ -1,0 +1,97 @@
+// One loop per theme, at a steady tempo, so the page always knows which beat it is on.
+// Music is on until its visitor switches it off, and off until they switch it on again; both are
+// remembered, and so is the volume (30% of whatever the computer is set to, at first). Browsers keep
+// a new page silent until a click, tap or key, so the site opens on a door (Enter.tsx) and the click on it starts the music.
+// Only one of it ever plays: a second copy of this file, or a second tab, silences the first.
+import { useSyncExternalStore } from "react";
+import { onTheme, theme, type ThemeId } from "./theme";
+
+// beats a minute and bars in the loop. Each file has PRE seconds of itself before and after the loop (tools/music/loops.py)
+const TRACK: Record<ThemeId, [bpm: number, bars: number]> = { volt: [112, 24], temple: [96, 18], rain: [92, 32], xmas: [120, 24] };
+const PRE = 0.2, KEY = "sound", VOL = "volume";
+type Voice = { id: ThemeId; src: AudioBufferSourceNode; gain: GainNode; t0: number };
+/** want: they have not switched it off. on: it can be heard. */
+export type Sounding = { want: boolean; on: boolean; volume: number };
+const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+const write = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* private window */ } };
+
+const saved = Number(read(VOL));
+let s: Sounding = { want: read(KEY) !== "off", on: false, volume: saved > 0 && saved <= 1 ? saved : 0.3 };
+let ctx: AudioContext | undefined, out: GainNode, ear: AnalyserNode, bins: Uint8Array<ArrayBuffer>, now: Voice | undefined, turn = 0;
+const heard = new Set<() => void>(), kept = new Map<ThemeId, Promise<AudioBuffer>>();
+const set = (n: Partial<Sounding>) => { s = { ...s, ...n }; heard.forEach((f) => f()); };
+
+const gone = new AbortController(), page = window as Window & { __music?: () => void };
+page.__music?.();
+page.__music = () => { gone.abort(); s = { ...s, want: false, on: false }; turn++; void ctx?.close(); tabs?.close(); };
+const tabs = "BroadcastChannel" in window ? new BroadcastChannel("music") : undefined;
+if (tabs) tabs.onmessage = () => { if (ctx?.state === "running") void ctx.suspend(); };
+
+const open = () => {
+  if (ctx) return ctx;
+  ctx = new AudioContext(); out = ctx.createGain(); out.gain.value = s.volume; out.connect(ctx.destination);
+  ear = ctx.createAnalyser(); ear.fftSize = 512; ear.smoothingTimeConstant = 0.6; bins = new Uint8Array(ear.frequencyBinCount);
+  ctx.onstatechange = () => { if (ctx!.state !== "running") return; if (!s.want || document.hidden) void ctx!.suspend(); else { tabs?.postMessage(1); play(); } };
+  return ctx;
+};
+const load = (id: ThemeId) => {
+  let b = kept.get(id);
+  if (!b) {
+    b = fetch(`/music/${id}.mp3`).then((r) => { if (!r.ok) throw new Error("music " + r.status); return r.arrayBuffer(); }).then((a) => open().decodeAudioData(a));
+    b.catch(() => kept.delete(id)); kept.set(id, b);
+  }
+  return b;
+};
+const fade = (v: Voice, to: number, sec: number) => { const g = v.gain.gain, t = ctx!.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(to, t + sec); };
+const hush = (sec: number) => { if (!now) return; fade(now, 0, sec); now.src.stop(ctx!.currentTime + sec + 0.05); now = undefined; };
+
+async function start(id: ThemeId) {
+  const mine = ++turn;
+  try {
+    const buf = await load(id);
+    if (mine !== turn || !s.on) return;
+    hush(0.9);
+    const src = ctx!.createBufferSource(), gain = ctx!.createGain(), [bpm, bars] = TRACK[id], t0 = ctx!.currentTime + 0.08;
+    src.buffer = buf; src.loop = true; src.loopStart = PRE; src.loopEnd = PRE + (bars * 240) / bpm;
+    gain.gain.value = 0; src.connect(gain); gain.connect(out); gain.connect(ear); src.start(t0, PRE);
+    now = { id, src, gain, t0 }; fade(now, 1, 0.35);
+  } catch { if (mine === turn) set({ on: false }); }
+}
+const play = () => { if (s.on || !s.want) return; set({ on: true }); void start(theme().id); };
+const go = () => { write(KEY, "on"); set({ want: true }); if (open().state === "running") play(); else void ctx!.resume(); };
+const stop = () => { write(KEY, "off"); turn++; set({ want: false, on: false }); if (!ctx) return; hush(0.25); setTimeout(() => { if (!s.want) void ctx!.suspend(); }, 350); };
+/** a press while it only waits for its first touch starts it; it never switches off what nobody has heard */
+export const toggleMusic = () => { if (s.on) stop(); else go(); };
+/** in without a sound: the same as switching it off */
+export const quiet = () => stop();
+/** is the browser holding the sound back until it is touched? Known a moment after loading. */
+export const held = () => s.want && !s.on;
+export const setVolume = (v: number) => {
+  if (v <= 0) { stop(); return; }
+  write(VOL, String(v)); set({ volume: v }); open();
+  out.gain.setTargetAtTime(v, ctx!.currentTime, 0.03);
+  if (!s.on) go();
+};
+
+const at = { signal: gone.signal };
+// the first real touch of the page starts it, unless that touch is on the sound itself
+const wake = (e: Event) => { if (s.want && !s.on && !(e.target as Element | null)?.closest?.(".snd, .cat, .enter-quiet")) void open().resume(); };
+["pointerdown", "pointerup", "click", "keydown"].forEach((w) => addEventListener(w, wake, { capture: true, ...at }));
+if (s.want) {
+  open();
+  // fetched once the page itself is in, so it can start the moment it may
+  const get = () => setTimeout(() => { if (s.want) void load(theme().id).catch(() => {}); }, 800);
+  if (document.readyState === "complete") get(); else addEventListener("load", get, { once: true, ...at });
+}
+onTheme(() => { if (s.on) void start(theme().id); });
+const back = () => { if (ctx && s.want) void (document.hidden ? ctx.suspend() : ctx.resume()); };
+document.addEventListener("visibilitychange", back, at);
+addEventListener("focus", () => { if (s.on) back(); }, at);
+
+export const useSound = () => useSyncExternalStore((f) => { heard.add(f); return () => heard.delete(f); }, () => s);
+export const useMusic = () => useSound().on;
+export const switchedOff = () => !s.want;
+/** the beat being heard right now, counted from the start of the track, or -1 while nothing plays */
+export const beat = () => (now && ctx ? Math.max(-1, ((ctx.currentTime - now.t0 - (ctx.outputLatency || 0)) * TRACK[now.id][0]) / 60) : -1);
+/** what is sounding, low notes first, 0 to 255 each; the volume does not change it */
+export const spectrum = () => { if (now && ctx) ear.getByteFrequencyData(bins); return now ? bins : undefined; };

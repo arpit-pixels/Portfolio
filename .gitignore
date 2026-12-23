@@ -1,44 +1,6 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
 node_modules
 dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Personal / dev-time artifacts
-mobile-audit/
-_case-study-backups.md
-cv-update.md
-# jhunt browser automation scripts (live here for Port/node_modules playwright access)
-gd-*.mjs
-gmail-*.mjs
-jd-*.mjs
-li-*.mjs
-make-cover*.mjs
-real-*.mjs
-open-mobile.mjs
-cv-build/
-audit/
-competitor-research/
-home-mobile.png
-da-mobile.png
-ra-mobile.png
-*-mobile-full.png
+.wrangler
+assets-src
+tools
+cv

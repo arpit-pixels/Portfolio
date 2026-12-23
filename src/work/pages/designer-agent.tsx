@@ -1,0 +1,61 @@
+// Designer Agent: you are the art director. Click what is wrong; the agent
+// fixes it, writes the rule down, and never does it again.
+import { useState } from "react";
+import { Shell } from "../Shell";
+import { End, Fly, Open, Pin, Say, rnd, say, seg } from "../kit";
+import { PHONE } from "../../phone";
+
+const FLAWS = [
+  { id: "colour", rule: "Never a colour that is not a token." },
+  { id: "title", rule: "Body text never shouts over the title." },
+  { id: "pad", rule: "Card padding is 24. Every side." },
+  { id: "button", rule: "One primary button per card." },
+];
+const CAST: [string, string][] = [["c5", "Duke"], ["c1", "Luna"], ["c3", "Kai"], ["c7", "Rei"], ["c9", "Nova"], ["c10", "Finn"], ["c14", "Mika"], ["c16", "Ash"]];
+function Card({ ok, mini, who = 0, hit }: { ok: string[]; mini?: boolean; who?: number; hit?: (id: string) => void }) {
+  const c = (id: string) => (ok.includes(id) ? "" : ` bad-${id}`);
+  const on = (id: string) => (hit && !ok.includes(id) ? { onClick: () => hit(id), role: "button", tabIndex: 0, onKeyDown: (e: React.KeyboardEvent) => { if (e.key === "Enter") hit(id); }, "data-hot": "" } : {});
+  return (
+    <div className={"ui" + (mini ? " ui--mini" : "") + c("pad")} aria-label={mini ? undefined : "A card with design mistakes"}>
+      <div className={"ui-pic" + c("pad")} {...on("pad")}><img src={`/shots/wsup/${CAST[who][0]}.webp`} alt="" /></div>
+      <h3 className={c("title")} {...on("title")}>{CAST[who][1]}</h3>
+      <p className={c("title")} {...on("title")}>Brooding. Mysterious. Never late.</p>
+      <div className="ui-row"><b className={c("colour")} {...on("colour")}>Chat</b><b className={"two" + c("button")} {...on("button")}>Follow</b></div>
+    </div>
+  );
+}
+function Teach() {
+  const [ok, setOk] = useState<string[]>([]);
+  const done = ok.length === FLAWS.length;
+  return (
+    <div className={"teach" + (done ? " is-done" : "")}>
+      <Card ok={ok} hit={(id) => setOk((o) => (o.includes(id) ? o : [...o, id]))} />
+      <div className="teach-file" aria-live="polite">
+        <strong>taste.md</strong>
+        {ok.map((id, i) => <p key={id}><i>{i + 1}</i>{FLAWS.find((f) => f.id === id)!.rule}</p>)}
+        {!done && <p className="wait">Waiting for your eye</p>}
+      </div>
+      {done && <div className="teach-more" aria-hidden="true">{[...Array(8)].map((_, i) => <div key={i} style={{ animationDelay: `${i * 90}ms` }}><Card ok={FLAWS.map((f) => f.id)} mini who={i} /></div>)}</div>}
+    </div>
+  );
+}
+
+export default function Page() {
+  return (
+    <Shell>
+      <Open className="teach-open" title={<>Teach it <span className="tone">taste.</span></>} hint="Four things are wrong with this card. Click them."><Teach /></Open>
+      <Pin h={320} className="marks" draw={(p, st) => {
+        const left = Math.round(22 - 16 * seg(p, 0.15, 0.75));
+        st.querySelectorAll<HTMLElement>(".mark").forEach((m, i) => { m.style.transform = `translate(-50%,-50%) scale(${i < left ? 1 : 0})`; });
+        say(st.querySelector(".marks-n")!, String(left));
+      }}>
+        <img src={PHONE ? "/m/shots/wsup/profile.webp" : "/shots/wsup/profile-desktop.webp"} alt="" />
+        {[...Array(22)].map((_, i) => <i key={i} className="mark" style={{ left: `${14 + rnd(i) * 72}%`, top: `${18 + rnd(i + 40) * 64}%` }} />)}
+        <p className="big"><b className="marks-n">22</b> corrections</p>
+      </Pin>
+      <Fly title="Then it had a rulebook." items={["style-guide", "style-guide-components", "style-guide-typography", "style-guide-icons"].map((n) => ({ src: `/shots/agent/${n}.webp`, w: 44, r: "1600 / 900" }))} h={320} />
+      <Say imgs={["c1", "c3", "c7", "c9", "c5", "c14", "c10", "c16"].map((n) => `/shots/wsup/${n}.webp`)}>{"12 times faster. The taste is still *mine.*"}</Say>
+      <End id="designer-agent" role="Architecture, knowledge files, prompts and every correction, 2026. Built with Claude Code and the Figma MCP." link={["See what it built", "https://github.com/arpityadav-bst/wsup-screen-library"]} />
+    </Shell>
+  );
+}

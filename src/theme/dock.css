@@ -1,0 +1,97 @@
+/* top right: four worlds and the sound, five circles of one size on one line. The world you are in wears a ring. */
+.hdr-play { position: relative; z-index: 2; --d: 2.625rem; }
+.dock, .themes { display: flex; align-items: center; gap: 1rem; }
+.theme { position: relative; flex: none; width: var(--d); height: var(--d); }
+.theme-disc { position: absolute; inset: 0; border-radius: 50%; background: #24241f; transition: box-shadow 0.25s; }
+/* every circle wears a ring of one size, the speaker too, so all five measure the same; the world you are in lights its own */
+.theme-disc, .sound, .sound.is-on { box-shadow: 0 0 0 0.125rem var(--bg), 0 0 0 0.25rem var(--line-2); }
+.theme--volt .theme-disc { background: radial-gradient(circle at 50% 18%, #8f9a6a, #525c36 46%, #1d2212); }
+.theme--temple .theme-disc { background: radial-gradient(circle at 50% 45%, #fff0a0 20%, #f2c12e 48%, #4fae3a 78%, #14682f); }   /* his gold and green light, kept inside */
+.theme--rain .theme-disc { background: radial-gradient(circle at 50% 30%, #ff4a35, #c01518 48%, #3d0508); }
+.theme--xmas .theme-disc { background: radial-gradient(circle at 50% 18%, #8fb2dc, #3d649c 46%, #142649); }
+/* open at the top, round at the bottom: the head stands a little out of the circle, the shoulders stay in */
+.theme-head { position: absolute; left: 0; right: 0; bottom: 0; height: 150%; overflow: hidden; border-radius: 0 0 calc(var(--d) / 2) calc(var(--d) / 2); }
+.theme-head img { position: absolute; left: 50%; bottom: 0; width: 138%; height: auto; max-width: none; transform: translateX(-50%); transform-origin: 50% 100%; transition: transform 0.35s var(--ease); }
+.theme[aria-pressed="true"] .theme-disc { box-shadow: 0 0 0 0.125rem var(--bg), 0 0 0 0.3125rem var(--accent); }
+.theme:focus-visible { outline: none; } .theme:focus-visible .theme-disc { box-shadow: 0 0 0 0.125rem var(--bg), 0 0 0 0.25rem var(--ink-1); }
+
+/* sound: a lit button while music is wanted, a dark one while it is off */
+.snd { position: relative; flex: none; }
+.sound { display: grid; place-items: center; width: var(--d); height: var(--d); border-radius: 50%; background: var(--surface-2); color: var(--ink-1); transition: background-color 0.2s, color 0.2s; }
+.sound.is-on { background: var(--accent); color: var(--on-accent); }
+.sound svg { width: 68%; height: 68%; }
+.sound:focus-visible { outline: 0.125rem solid var(--ink-1); outline-offset: 0.1875rem; }
+
+.vol, .theme-name { position: absolute; z-index: 1; top: calc(100% + 0.875rem); background: var(--surface-2); color: var(--ink-1); font: 500 max(0.8125rem, 12px)/1 var(--font); white-space: nowrap; opacity: 0; transition: opacity 0.2s, visibility 0.2s; }
+.theme-name { left: 50%; transform: translateX(-50%); padding: 0.375rem 0.625rem; border-radius: 0.375rem; pointer-events: none; }
+.vol { right: 0; display: grid; grid-template-columns: 9rem 2.5rem; align-items: center; gap: 0.625rem 0.75rem; padding: 0.75rem 0.875rem; border-radius: 0.75rem; box-shadow: inset 0 0 0 1px var(--line-2); visibility: hidden; font-variant-numeric: tabular-nums; }
+.vol::before { content: ""; position: absolute; inset: -0.9375rem 0 auto; height: 0.9375rem; }   /* so the pointer can travel from the button to it */
+.vol span { text-align: right; } .vol p { grid-column: 1 / -1; color: var(--ink-3); }
+.vol input { appearance: none; width: 100%; height: 1.5rem; margin: 0; background: none; cursor: pointer; }
+.vol input::-webkit-slider-runnable-track { height: 0.3125rem; border-radius: 1rem; background: linear-gradient(90deg, var(--accent) var(--v), var(--line-2) var(--v)); }
+.vol input::-moz-range-track { height: 0.3125rem; border-radius: 1rem; background: linear-gradient(90deg, var(--accent) var(--v), var(--line-2) var(--v)); }
+.vol input::-webkit-slider-thumb { appearance: none; width: 1.125rem; height: 1.125rem; margin-top: -0.40625rem; border-radius: 50%; background: var(--ink-1); }
+.vol input::-moz-range-thumb { width: 1.125rem; height: 1.125rem; border: 0; border-radius: 50%; background: var(--ink-1); }
+.vol input:focus-visible { outline: 0.125rem solid var(--accent); outline-offset: 0.125rem; border-radius: 0.375rem; }
+.theme:focus-visible .theme-name { opacity: 1; }
+.snd.is-open .vol, .snd:has(:focus-visible) .vol { opacity: 1; visibility: visible; }
+@media (hover: hover) { .theme:hover .theme-name { opacity: 1; } .theme:hover .theme-head img { transform: translateX(-50%) scale(1.1); } .snd:hover .vol { opacity: 1; visibility: visible; } }
+
+@media (min-width: 1400px) { .hdr-play { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; } }
+@media (max-width: 1399px) {
+  /* less room: your world and the sound sit side by side; a press on your world drops the others under it */
+  .hdr-play { --d: 2.5rem; margin-left: -0.75rem; }
+  .dock { gap: 0.75rem; }
+  .themes { position: relative; width: var(--d); height: var(--d); }
+  .theme[aria-pressed="true"] { position: absolute; inset: 0; z-index: 1; }
+  .theme:not([aria-pressed="true"]) { position: absolute; left: 0; top: 0; opacity: 0; visibility: hidden; transition: top 0.35s var(--ease), opacity 0.2s, visibility 0.35s; }
+  .is-open .theme:not([aria-pressed="true"]) { opacity: 1; visibility: visible; top: calc(var(--n) * (var(--d) + 1rem) + 0.625rem); }
+  .themes::before { content: ""; position: absolute; left: -0.5rem; right: -0.5rem; top: calc(var(--d) + 0.625rem); height: 0; border-radius: 1.75rem; background: rgb(var(--bg-rgb) / 0.94); box-shadow: inset 0 0 0 1px var(--line-2); opacity: 0; transition: height 0.35s var(--ease), opacity 0.2s; }
+  .themes.is-open::before { height: calc(3 * (var(--d) + 1rem) + 0.625rem); opacity: 1; }
+  .theme-name { top: 50%; left: auto; right: calc(100% + 1rem); transform: translateY(-50%); }
+  .is-open .theme:not([aria-pressed="true"]) .theme-name { opacity: 1; }
+  .theme[aria-pressed="true"] .theme-name { display: none; }
+}
+@media (max-width: 760px) { .hdr-cta { margin-left: auto; } .hdr-in { gap: 1rem; } .hdr-play { margin-left: 0; --d: 2.375rem; } .dock { gap: 0.625rem; } }
+@media (max-width: 420px) { .hdr-cta { padding: 0 0.75rem; } .hdr-in { gap: 0.75rem; } }
+
+/* the door: it comes a moment late, so nothing flashes where the browser lets sound play at once */
+.enter { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; background: radial-gradient(ellipse 55% 70% at 74% 100%, rgb(var(--accent-rgb) / 0.2), rgb(var(--accent-rgb) / 0) 100%) var(--bg); color: var(--ink-1); cursor: pointer; }
+/* he fades into the ground at the foot of the screen; the words and buttons stay above that */
+.enter::after { content: ""; position: fixed; inset: auto 0 0; height: var(--fade, 22vh); background: linear-gradient(rgb(var(--bg-rgb) / 0), var(--bg)); pointer-events: none; }
+.enter::backdrop { background: var(--bg); }
+.enter .btn-volt:focus-visible { outline: none; }
+/* sized by the window, so it fills a laptop and a 4K screen alike */
+.enter-in { --e: max(1rem, min(1.12vw, 2vh)); min-height: 100%; max-width: calc(var(--e) * 78); margin: 0 auto; padding: 0 max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left)); display: grid; grid-template-columns: 1.1fr 1fr; gap: calc(var(--e) * 3); animation: enter-in 0.7s var(--ease) 0.35s backwards; }
+.enter-say { position: relative; z-index: 2; align-self: center; padding: 3rem 0; }
+.enter h2 { white-space: nowrap; font: 500 min(calc(var(--e) * 6), 7.2vw)/1 var(--display); letter-spacing: var(--tr-big); }
+.enter p { max-width: 25em; margin-top: 1.1em; font-size: calc(var(--e) * 1.375); line-height: 1.45; color: var(--ink-2); text-wrap: balance; } .enter p strong { font-weight: 500; color: var(--ink-1); }
+/* each as wide as its words, one equal gap between them */
+.enter dl { display: grid; grid-template-columns: repeat(3, max-content); gap: calc(var(--e) * 2.25); margin: calc(var(--e) * 2.5) 0 0; }
+.enter dt { font: 500 calc(var(--e) * 1.75)/1.1 var(--display); white-space: nowrap; } .enter dd { margin: 0.5em 0 0; font-size: max(calc(var(--e) * 0.9375), 13px); line-height: 1.4; color: var(--ink-2); white-space: pre-line; }
+.enter-go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: calc(var(--e) * 3); }
+.enter-go .btn { min-height: 2.75rem; height: auto; padding: 0.9em 1.5em; font-size: calc(var(--e) * 1.0625); }
+.enter-me { position: relative; align-self: end; justify-self: center; height: calc(var(--e) * 42); max-height: 86dvh; aspect-ratio: 920 / 1060; }
+.enter-me img { position: absolute; inset: auto 0 0; width: 100%; height: auto; }
+@keyframes enter-in { from { opacity: 0; transform: translateY(1.25rem); } }
+html.is-waiting { overflow: hidden; } .is-waiting .hero * { animation-play-state: paused; }   /* the hero makes its entrance when he does */
+/* a phone, or a tablet held upright: words, buttons, and him under them in whatever room is left */
+@media (max-width: 1100px) and (orientation: portrait) {
+  .enter { --fade: 12vh; background: radial-gradient(ellipse 90% 40% at 50% 100%, rgb(var(--accent-rgb) / 0.2), rgb(var(--accent-rgb) / 0) 100%) var(--bg); }
+  .enter-in { --e: clamp(1rem, 0.5rem + 2vw, 1.75rem); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(6rem, 1fr); gap: var(--e); height: 100%; }
+  .enter-say { padding: min(2.75rem, 5vh) 0 0; }
+  .enter h2 { font-size: calc(var(--e) * 3); } .enter p { max-width: 30em; margin-top: min(1rem, 2vh); font-size: calc(var(--e) * 1.0625); line-height: 1.4; }
+  .enter dl { gap: min(calc(var(--e) * 1.75), 5.5vw); margin-top: min(1.75rem, 3vh); } .enter dt { font-size: min(calc(var(--e) * 1.25), 5.4vw); } .enter dd { margin-top: 0.375rem; font-size: calc(var(--e) * 0.875); line-height: 1.35; }
+  .enter-go { flex-wrap: nowrap; margin-top: min(1.75rem, 3vh); } .enter-go .btn { flex: 1; min-height: 3rem; padding-inline: 0.5rem; font-size: calc(var(--e) * 0.9375); white-space: nowrap; }
+  .enter-me { height: 100%; max-height: calc(var(--e) * 34); max-width: 100%; }
+}
+@media (max-width: 340px) and (orientation: portrait) { .enter p { font-size: 0.9375rem; line-height: 1.35; } }
+/* a phone on its side: side by side, everything on one screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  .enter-in { --e: 1rem; grid-template-columns: 1.7fr 1fr; gap: 1rem; height: 100%; }
+  .enter-say { padding: 0.75rem 0; }
+  .enter h2 { font-size: min(2.75rem, 12vh); } .enter p { max-width: 32em; margin-top: 2vh; font-size: 0.9375rem; line-height: 1.35; }
+  .enter dl { gap: 1.75rem; margin-top: 3.5vh; } .enter dt { font-size: 1.0625rem; } .enter dd { margin-top: 0.125rem; font-size: 13px; line-height: 1.3; }
+  .enter-go { flex-wrap: nowrap; margin-top: 4vh; } .enter-go .btn { padding: 0 1.125rem; white-space: nowrap; font-size: 0.9375rem; }
+  .enter-me { height: 92vh; }
+}

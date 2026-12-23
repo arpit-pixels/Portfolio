@@ -1,0 +1,83 @@
+/* Three more worlds. Each is a palette, a lettering and a few ornaments; the weather
+   is drawn in World.tsx and the pictures are in public/themes. All of it original. */
+/* the faces are resized here so a heading takes about the room Geist does */
+@font-face { font-family: "Carved"; src: url("../../node_modules/@fontsource/cinzel/files/cinzel-latin-500-normal.woff2") format("woff2"); font-display: swap; size-adjust: 80%; }
+@font-face { font-family: "Tall"; src: url("../../node_modules/@fontsource/big-shoulders-display/files/big-shoulders-display-latin-800-normal.woff2") format("woff2"); font-display: swap; size-adjust: 114%; }
+/* Fraunces, cut down to the one cut used here (soft, wonky, 500 to 600): 30 KB, not 121, and quicker to draw */
+@font-face { font-family: "Storybook"; src: url("./fonts/storybook.woff2") format("woff2"); font-weight: 500 600; font-display: swap; size-adjust: 94%; }
+
+[data-theme="temple"] {
+  --bg-rgb: 4 15 12; --bg: #040f0c; --surface: #0b1d17; --surface-2: #122a21;
+  --line: rgba(178, 240, 200, 0.12); --line-2: rgba(178, 240, 200, 0.24);
+  --ink-1: #f4f3dc; --ink-2: #ccd9c2; --ink-3: #98ad9c; --ink-4: #627a6b;
+  --accent-rgb: 240 200 90; --accent: #f0c85a; --accent-hi: #ffe08a; --accent-deep: #b9862a; --on-accent: #1a1503;
+  --display: "Carved", serif; --tr-display: -0.01em; --tr-big: -0.015em; --tr-tight: 0;
+  --tone-img: linear-gradient(180deg, #fff6d2 12%, #f3cd63 48%, #6fbf73 92%);
+}
+[data-theme="rain"] {
+  --bg-rgb: 10 7 8; --bg: #0a0708; --surface: #151011; --surface-2: #1f1719;
+  --line: rgba(255, 190, 190, 0.1); --line-2: rgba(255, 190, 190, 0.2);
+  --ink-1: #f5f0ef; --ink-2: #d6cccb; --ink-3: #a89b9b; --ink-4: #736768;
+  --accent-rgb: 255 59 63; --accent: #ff3b3f; --accent-hi: #ff6163; --accent-deep: #b50f1b; --on-accent: #0a0708;
+  --display: "Tall", sans-serif; --tr-display: -0.01em; --tr-big: -0.012em; --tr-tight: -0.005em;
+  --tone-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='120' viewBox='0 0 8 120'%3E%3Crect width='8' height='120' fill='%23ff3b3f'/%3E%3Crect width='8' height='46' fill='%23f5f0ef'/%3E%3Ccircle cx='0' cy='46' r='2.90' fill='%23f5f0ef'/%3E%3Ccircle cx='4' cy='46' r='2.90' fill='%23f5f0ef'/%3E%3Ccircle cx='8' cy='46' r='2.90' fill='%23f5f0ef'/%3E%3Ccircle cx='2' cy='50' r='2.68' fill='%23f5f0ef'/%3E%3Ccircle cx='6' cy='50' r='2.68' fill='%23f5f0ef'/%3E%3Ccircle cx='0' cy='54' r='2.45' fill='%23f5f0ef'/%3E%3Ccircle cx='4' cy='54' r='2.45' fill='%23f5f0ef'/%3E%3Ccircle cx='8' cy='54' r='2.45' fill='%23f5f0ef'/%3E%3Ccircle cx='2' cy='58' r='2.23' fill='%23f5f0ef'/%3E%3Ccircle cx='6' cy='58' r='2.23' fill='%23f5f0ef'/%3E%3Ccircle cx='0' cy='62' r='2.01' fill='%23f5f0ef'/%3E%3Ccircle cx='4' cy='62' r='2.01' fill='%23f5f0ef'/%3E%3Ccircle cx='8' cy='62' r='2.01' fill='%23f5f0ef'/%3E%3Ccircle cx='2' cy='66' r='1.79' fill='%23f5f0ef'/%3E%3Ccircle cx='6' cy='66' r='1.79' fill='%23f5f0ef'/%3E%3Ccircle cx='0' cy='70' r='1.56' fill='%23f5f0ef'/%3E%3Ccircle cx='4' cy='70' r='1.56' fill='%23f5f0ef'/%3E%3Ccircle cx='8' cy='70' r='1.56' fill='%23f5f0ef'/%3E%3Ccircle cx='2' cy='74' r='1.34' fill='%23f5f0ef'/%3E%3Ccircle cx='6' cy='74' r='1.34' fill='%23f5f0ef'/%3E%3Ccircle cx='0' cy='78' r='1.12' fill='%23f5f0ef'/%3E%3Ccircle cx='4' cy='78' r='1.12' fill='%23f5f0ef'/%3E%3Ccircle cx='8' cy='78' r='1.12' fill='%23f5f0ef'/%3E%3Ccircle cx='2' cy='82' r='0.90' fill='%23f5f0ef'/%3E%3Ccircle cx='6' cy='82' r='0.90' fill='%23f5f0ef'/%3E%3Ccircle cx='0' cy='86' r='0.67' fill='%23f5f0ef'/%3E%3Ccircle cx='4' cy='86' r='0.67' fill='%23f5f0ef'/%3E%3Ccircle cx='8' cy='86' r='0.67' fill='%23f5f0ef'/%3E%3Ccircle cx='2' cy='90' r='0.45' fill='%23f5f0ef'/%3E%3Ccircle cx='6' cy='90' r='0.45' fill='%23f5f0ef'/%3E%3C/svg%3E");
+}
+[data-theme="xmas"] {
+  --bg-rgb: 10 20 40; --bg: #0a1428; --surface: #12203c; --surface-2: #1a2c50;
+  --line: rgba(190, 214, 255, 0.13); --line-2: rgba(190, 214, 255, 0.25);
+  --ink-1: #fbf4e4; --ink-2: #d9deea; --ink-3: #a3b1cb; --ink-4: #6f7f9d;
+  --accent-rgb: 255 201 92; --accent: #ffc95c; --accent-hi: #ffdc93; --accent-deep: #e0912c; --on-accent: #1d1303;
+  --display: "Storybook", serif; --tr-display: -0.03em; --tr-big: -0.035em; --tr-tight: -0.02em;
+  --tone-img: linear-gradient(180deg, #fffaf0 14%, #ffd67c 50%, #f39a3a 88%);
+}
+[data-theme="xmas"] :is(.hero-h1, .sec-title, .closing-title, .voice-big, .chorus-big, .note-q, .big, .open-copy h1, .say p, .tile-name) { font-weight: 600; }
+[data-theme="rain"] :is(.hero-h1, .sec-title, .closing-title, .voice-big, .chorus-big, .note-q, .big, .open-copy h1, .say p, .tile-name):is(.hero-h1, .sec-title, .closing-title, .voice-big, .chorus-big, .note-q, .big, .open-copy h1, .say p, .tile-name) { text-transform: uppercase; line-height: 1.1; }
+/* Christmas buttons are holly red, everything lit is lamp yellow */
+[data-theme="xmas"] .btn-volt { background: #d5372f; color: #fff8ec; }
+[data-theme="xmas"] .btn-volt:hover { background: #ea5147; }
+[data-theme="temple"] .btn-volt { background: linear-gradient(180deg, #ffe08c, #d9a43a); }
+[data-theme="temple"] .btn-volt:hover { background: linear-gradient(180deg, #ffeab0, #ecbb54); }
+
+/* the place behind the drum of windows */
+.hero-world { display: none; }
+[data-theme]:not([data-theme="volt"]) .hero-world { display: block; position: absolute; inset: 0 0 -2.75rem; z-index: -1; overflow: clip; }   /* ends where the ground under the drum turns solid */
+.hero-world::before { content: ""; position: absolute; inset: -2%; background: var(--place) center 20% / cover no-repeat; animation: drift 26s ease-in-out infinite alternate; }
+.hero-world::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0.86), rgb(var(--bg-rgb) / 0.6) 6%, rgb(var(--bg-rgb) / 0) 24%, rgb(var(--bg-rgb) / 0) 50%, var(--bg) 94%); }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.07) translateY(-1%); } }
+[data-theme="temple"] { --place: url("/themes/temple.webp"); } [data-theme="rain"] { --place: url("/themes/rain.webp"); } [data-theme="xmas"] { --place: url("/themes/xmas.webp"); }
+[data-theme]:not([data-theme="volt"]) .hero-world { opacity: 0.8; } [data-theme="rain"] .hero-world.hero-world { opacity: 0.62; }
+/* the snow and the fireflies already move here, so the place holds still: one solid picture, painted once, instead of see-through layers mixed on every frame */
+:is([data-theme="xmas"], [data-theme="temple"]) .hero-world.hero-world { opacity: 1; } :is([data-theme="xmas"], [data-theme="temple"]) .hero-world::after { display: none; }
+:is([data-theme="xmas"], [data-theme="temple"]) .hero-world::before { inset: 0; animation: none; background: linear-gradient(rgb(var(--bg-rgb) / 0.2), rgb(var(--bg-rgb) / 0.2)), linear-gradient(180deg, rgb(var(--bg-rgb) / 0.86), rgb(var(--bg-rgb) / 0.6) 6%, rgb(var(--bg-rgb) / 0) 24%, rgb(var(--bg-rgb) / 0) 50%, var(--bg) 94%), var(--place) center 20% / cover no-repeat; }
+
+.fairy { position: fixed; left: 0; top: 0; z-index: 41; width: 0; height: 0; display: grid; place-items: center; place-content: center; pointer-events: none; will-change: transform; transform: translate3d(-200px, 0, 0); }
+.fairy canvas { grid-area: 1 / 1; max-width: none; will-change: transform; } .fairy canvas:first-child { opacity: 0.85; }
+.world { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+
+/* how far down the page you are: a thread under the header with a bead at its end */
+.hdr-orn { display: none; }
+@supports (animation-timeline: scroll()) {
+  [data-theme]:not([data-theme="volt"]) .hdr-orn { display: block; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; }
+  .hdr-orn::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0), var(--accent)); transform-origin: 0 0; animation: thread linear both; animation-timeline: scroll(root); }
+  .hdr-orn::after { content: ""; position: absolute; left: -0.25rem; top: -0.25rem; width: 0.5rem; height: 0.5rem; background: var(--accent); animation: bead linear both; animation-timeline: scroll(root); }
+  [data-theme="rain"] .hdr-orn::after { width: 0.1875rem; height: 1rem; top: -0.5rem; --tilt: 12deg; }
+}
+@keyframes thread { from { transform: scaleX(0); } }
+/* it travels first and tilts second: with `rotate` the whole path would be tilted, and it would slide off the line */
+@keyframes bead { from { transform: translateX(0) rotate(var(--tilt, 0deg)); } to { transform: translateX(var(--bead, 100vw)) rotate(var(--tilt, 0deg)); } }
+/* Ocarina of Time: the winged light flies along the thread too */
+[data-theme="temple"] .hdr-orn::after {
+  width: 1.875rem; height: 1.625rem; left: -0.375rem; top: -0.8125rem; rotate: 0deg;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-15 -13 30 26'%3E%3CradialGradient id='g'%3E%3Cstop stop-color='%23bfe6ff' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%2358b0f0' stop-opacity='0'/%3E%3C/radialGradient%3E%3Ccircle r='12' fill='url(%23g)'/%3E%3Cg fill='%23b4e0fb'%3E%3Cpath d='M0 0C-3.4-4-3.6-9 0-13 3.6-9 3.4-4 0 0Z' transform='rotate(42) scale(1.05)'/%3E%3Cpath d='M0 0C-3.4-4-3.6-9 0-13 3.6-9 3.4-4 0 0Z' transform='rotate(-42) scale(1.05)'/%3E%3Cpath d='M0 0C-3.4-4-3.6-9 0-13 3.6-9 3.4-4 0 0Z' transform='rotate(135) scale(0.72)'/%3E%3Cpath d='M0 0C-3.4-4-3.6-9 0-13 3.6-9 3.4-4 0 0Z' transform='rotate(-135) scale(0.72)'/%3E%3C/g%3E%3Ccircle r='2.6' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation-name: bead-turned;   /* its wings stay open: an endless flap here made every frame of the page dearer */
+}
+@keyframes bead-turned { from { translate: 0 0; } to { translate: calc(100vw - 1.5rem) 0; } }
+
+/* Christmas: the same thread, and a small gold star that travels along it as you scroll */
+[data-theme="xmas"] .hdr-orn::after {
+  width: 1.125rem; height: 1.125rem; left: -0.5625rem; top: -0.5rem; rotate: 0deg;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath fill='%23ffdc93' d='M9 0 10.3 7.7 18 9 10.3 10.3 9 18 7.7 10.3 0 9 7.7 7.7Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@media (prefers-reduced-motion: reduce) { .hero-world::before, .hdr-orn::before, .hdr-orn::after { animation: none !important; } }
