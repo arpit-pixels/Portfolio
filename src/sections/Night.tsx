@@ -1,5 +1,6 @@
 // The last thing on the page: Appy at his desk at night, in pixels, and five things
 // you can do to him. The scene itself is in src/night/scene.ts.
+import { Mail } from "./Mail";
 import { useEffect, useRef, useState } from "react";
 import { createScene, H, W, type State, type Tool } from "../night/scene";
 
@@ -21,7 +22,7 @@ const Pixels = ({ map }: { map: string }) => {
 };
 const load = (src: string) => new Promise<HTMLImageElement>((done) => { const i = new Image(); i.onload = () => done(i); i.src = src; });
 
-export function Night({ mail }: { mail: string }) {
+export function Night() {
   const box = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLCanvasElement>(null);
   const game = useRef<((k: Tool) => void) | null>(null);
@@ -70,7 +71,7 @@ export function Night({ mail }: { mail: string }) {
       <div className="night-bar">
         {/* one line of one height, so nothing under it moves while he is being clicked at */}
         <div className="night-say">
-          {s.end === "win" ? <a className="night-hire" href={`mailto:${mail}`}>You won him over. Hire him</a> : <p>{s.end === "quit" ? "He walked out. Press anything to bring him back." : "He is working late. Cheer him up, or make it worse."}</p>}
+          {s.end === "win" ? <Mail className="night-hire">You won him over. Hire him</Mail> : <p>{s.end === "quit" ? "He walked out. Press anything to bring him back." : "He is working late. Cheer him up, or make it worse."}</p>}
         </div>
         <div className={"night-tools" + (met && !played ? " is-calling" : "")}>
           {TOOLS.map(([k, name, map]) => (
