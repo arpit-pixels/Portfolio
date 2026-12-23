@@ -74,6 +74,7 @@
 .voice-rest { opacity: 0; }
 .voice-q { margin-top: 1.75rem; max-width: 40em; color: var(--ink-2); font-size: clamp(max(1.0625rem, 13.5px), 1.15vw, 1.5rem); line-height: 1.5; }
 .voice footer { display: flex; flex-direction: column; align-items: center; gap: 0.875em; margin-top: min(2.25em, 4vh); font-size: clamp(max(1rem, 13px), 0.95vw, 1.375rem); }   /* on the same middle line as the words */
+.voices .voice-avatar { flex: none; object-fit: cover; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line-2); }
 .voice .voice-avatar { width: min(4.5em, 10vh); height: min(4.5em, 10vh); font-size: 1.125em; }
 .voice footer strong { display: block; font-weight: 550; }
 .voice footer em { display: block; font-style: normal; color: var(--ink-3); font-size: 0.875em; line-height: 1.4; }

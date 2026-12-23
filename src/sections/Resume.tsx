@@ -2,7 +2,7 @@
 import { useRef } from "react";
 
 const SHEETS = [
-  { href: "/arpit-yadav-resume-volt.pdf", img: "/img/resume-volt.webp", name: "The dark one", note: "One page, for people" },
+  { href: "/arpit-yadav-resume-volt.pdf", img: "/img/resume-volt.webp", name: "The dark one", note: "Five pages, for people" },
   { href: "/arpit-yadav-resume.pdf", img: "/img/resume-simple.webp", name: "The simple one", note: "Two pages, for print and hiring systems" },
 ];
 

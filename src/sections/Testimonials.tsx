@@ -102,7 +102,7 @@ function Together() {
         <blockquote key={t.name} tabIndex={0}>
           <p className="chorus-big"><Words text={t.big} hit={t.hit} /></p>
           <footer>
-            <span className="voice-avatar">{t.name[0]}</span>
+            <img className="voice-avatar" src={`/faces/${t.name.split(" ")[0].toLowerCase()}.webp`} alt="" width={240} height={240} loading="lazy" decoding="async" />
             <span><strong>{t.name}</strong><em>{t.role}</em></span>
           </footer>
           <p className="chorus-q">{t.q}</p>
@@ -211,7 +211,7 @@ function Flight({ onHeard }: { onHeard: () => void }) {
             <p className="voice-big"><Words text={t.big} hit={t.hit} /></p>
             <p className="voice-q voice-rest">{t.q}</p>
             <footer className="voice-rest">
-              <span className="voice-avatar">{t.name[0]}</span>
+              <img className="voice-avatar" src={`/faces/${t.name.split(" ")[0].toLowerCase()}.webp`} alt="" width={240} height={240} loading="lazy" decoding="async" />
               <span><strong>{t.name}</strong><em>{t.role}</em><em>{t.rel}</em></span>
             </footer>
           </blockquote>
