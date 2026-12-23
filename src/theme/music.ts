@@ -6,8 +6,8 @@
 import { useSyncExternalStore } from "react";
 import { onTheme, theme, type ThemeId } from "./theme";
 
-// beats a minute and bars in the loop. Each file has PRE seconds of itself before and after the loop (tools/music/loops.py)
-const TRACK: Record<ThemeId, [bpm: number, bars: number]> = { volt: [112, 24], temple: [96, 18], rain: [92, 32], xmas: [120, 24] };
+// beats a minute and bars in the loop. Each file has PRE seconds of itself before and after the loop (tools/music/loops.py; Batman: batman/cut_solo.py)
+const TRACK: Record<ThemeId, [bpm: number, bars: number]> = { volt: [112, 24], temple: [96, 18], rain: [76, 24], xmas: [120, 24] };
 const PRE = 0.2, KEY = "sound", VOL = "volume";
 type Voice = { id: ThemeId; src: AudioBufferSourceNode; gain: GainNode; t0: number };
 /** want: they have not switched it off. on: it can be heard. */
