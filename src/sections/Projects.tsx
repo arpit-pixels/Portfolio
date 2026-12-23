@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PROJECTS, type Project } from "./projects-data";
 import { Arrow, Go } from "../router";
-import { lite } from "../phone";
+import { lite, PHONE } from "../phone";
 import { Swipe } from "./Swipe";
 
 
@@ -52,13 +52,29 @@ function Tile({ p, i }: { p: Project; i: number }) {
   return <Go className={cls} style={style} to={`/work/${p.id}`} onPointerMove={onMove} data-kind={p.agent ? "agents" : "products"} data-rise>{body}</Go>;
 }
 
-// on a phone the grid is one row to swipe, products or agents at a time; wider screens show all of it
+// on a phone the grid is one row to swipe, products or agents at a time; wider screens show both, one after the other
 let kept = "products";   // coming back from a project lands on the same half
 const KINDS = [["products", "Products"], ["agents", "AI agents"]];
 
 export function Projects() {
   const row = useRef<HTMLDivElement>(null), [kind, setKind] = useState(kept);
   const pick = (k: string) => { kept = k; setKind(k); row.current?.scrollTo({ left: 0, behavior: "instant" }); };
+  if (!PHONE) return (
+    <section className="sec work" id="work">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 className="sec-title" data-rise>Products I <span className="tone">designed.</span></h2>
+          <p className="sec-note" data-rise>Products and websites, live and clickable. Step into any of them.</p>
+        </div>
+        <div className="bento">{PROJECTS.filter((p) => !p.agent).map((p, i) => <Tile key={p.id} p={p} i={i} />)}</div>
+        <div className="sec-head work-two">
+          <h2 className="sec-title" data-rise>Agents I <span className="tone">built.</span></h2>
+          <p className="sec-note" data-rise>They design, write, edit and post. Some of them while I sleep.</p>
+        </div>
+        <div className="bento">{PROJECTS.filter((p) => p.agent).map((p, i) => <Tile key={p.id} p={p} i={i} />)}</div>
+      </div>
+    </section>
+  );
   return (
     <section className="sec work" id="work">
       <div className="wrap">

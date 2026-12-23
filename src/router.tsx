@@ -16,15 +16,16 @@ async function load(id: string) {
 const lost = (id: string) => !!id && !cache.has(id) && `./work/pages/${id}.tsx` in files;
 
 const Ctx = createContext<(to: string) => void>(() => {});
-let homeY = 0;
+let homeY = 0, here = "";   // here: the page on screen
 
 export function Router({ home: Home }: { home: Page }) {
   const [id, setId] = useState<string | null>(null);
   useEffect(() => {
     history.scrollRestoration = "manual";
     const first = idOf(location.pathname);
-    load(first).then(() => setId(cache.has(first) ? first : ""));
-    const back = () => show(location.pathname, "", true);
+    load(first).then(() => { here = first; setId(cache.has(first) ? first : ""); });
+    // a plain #link on this page fires popstate too: the browser is already scrolling there, so leave it alone
+    const back = () => { if (idOf(location.pathname) !== here) show(location.pathname, "", true); };
     window.addEventListener("popstate", back);
     // every page is a few KB: fetch them all at once, ahead of the films, so a click never waits
     const all = setTimeout(() => { Object.keys(files).forEach((f) => load(f.slice(13, -4))); }, 300);
@@ -35,6 +36,7 @@ export function Router({ home: Home }: { home: Page }) {
     const next = idOf(path);
     await load(next);
     if (lost(next)) { location.reload(); return; }
+    here = next;
     const set = () => {
       flushSync(() => setId(cache.has(next) ? next : ""));
       const el = hash ? document.querySelector<HTMLElement>(hash) : null;

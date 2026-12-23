@@ -53,43 +53,43 @@ export const PROJECTS: Project[] = [
     video: "/hero/utsav.mp4", image: "/hero/utsav.jpg", href: "https://utsavkamboj.pages.dev",
   },
   {
-    id: "designer-agent", agent: true, name: "Designer Agent", kind: "AI agent", year: "2025", size: "small",
-    line: "An agent wired into our tokens that builds production-ready screens on its own.",
-    image: "/shots/agent/tile.webp",
-  },
-  {
-    id: "shorts-maker", agent: true, name: "Blue AI Shorts Maker", kind: "Skill", year: "2026", size: "small",
-    line: "A brand and a number in, finished Shorts and Reels out: scouted, written, built and blind-checked.",
-    fan: ["/shots/onblue/hot-air-balloon-dawn.jpg", "/shots/onblue/pm-ai-drama-cat.jpg", "/shots/onblue/dragon-finally-naps.jpg", "/shots/onblue/penguin-dad-polar-night.jpg", "/shots/onblue/comet-every-40-years.jpg"],
-  },
-  {
-    id: "ai-channels", agent: true, name: "Four AI channels", kind: "Autonomous video", year: "2026", size: "small",
-    line: "Nani Ne Kaha, Spotlight Soch, Block Masti, Red Pen Lab. Agents pick, make, review and schedule.",
-    fan: ["/shots/channels/nani.jpg", "/shots/channels/spotlight.jpg", "/shots/channels/block.jpg", "/shots/channels/redpen.jpg"],
-  },
-  {
-    id: "bluestacks", name: "BlueStacks", kind: "Website redesign", year: "", size: "small",
+    id: "bluestacks", name: "BlueStacks", kind: "Website redesign", year: "", size: "half",
     line: "The homepage and the game page template of the world's #1 Android emulator.",
     image: "/img/bluestacks.jpg",
   },
   {
-    id: "breakdown", agent: true, name: "Trailer Breakdown Generator", kind: "Open source", year: "2026", size: "small",
+    id: "nowgg", name: "now.gg", kind: "Product design", year: "", size: "half",
+    line: "Cloud gaming for 100M+ users: game discovery, detail pages and instant browser play.",
+    fan: ["/shots/nowgg/p4.webp", "/shots/nowgg/p2.webp", "/shots/nowgg/p1.webp", "/shots/nowgg/p5.webp", "/shots/nowgg/p3.webp"],
+  },
+  {
+    id: "designer-agent", agent: true, name: "Designer Agent", kind: "AI agent", year: "2025", size: "third",
+    line: "An agent wired into our tokens that builds production-ready screens on its own.",
+    image: "/shots/agent/tile.webp",
+  },
+  {
+    id: "shorts-maker", agent: true, name: "Blue AI Shorts Maker", kind: "Skill", year: "2026", size: "third",
+    line: "A brand and a number in, finished Shorts and Reels out: scouted, written, built and blind-checked.",
+    fan: ["/shots/onblue/hot-air-balloon-dawn.jpg", "/shots/onblue/pm-ai-drama-cat.jpg", "/shots/onblue/dragon-finally-naps.jpg", "/shots/onblue/penguin-dad-polar-night.jpg", "/shots/onblue/comet-every-40-years.jpg"],
+  },
+  {
+    id: "ai-channels", agent: true, name: "Four AI channels", kind: "Autonomous video", year: "2026", size: "third",
+    line: "Nani Ne Kaha, Spotlight Soch, Block Masti, Red Pen Lab. Agents pick, make, review and schedule.",
+    fan: ["/shots/channels/nani.jpg", "/shots/channels/spotlight.jpg", "/shots/channels/block.jpg", "/shots/channels/redpen.jpg"],
+  },
+  {
+    id: "breakdown", agent: true, name: "Trailer Breakdown Generator", kind: "Open source", year: "2026", size: "third",
     line: "Any game trailer into a publish-ready breakdown video, through a self-correcting engine.",
     video: "/shots/breakdown/cut.mp4", image: "/shots/breakdown/s12.webp",
   },
   {
-    id: "reddit-agent", agent: true, name: "Reddit Growth Agent", kind: "AI agent", year: "2025", size: "small",
+    id: "reddit-agent", agent: true, name: "Reddit Growth Agent", kind: "AI agent", year: "2025", size: "third",
     line: "Drafts, posts and learns from every comment on a real phone. Same loop, a second domain.",
     image: "/shots/reddit/tile.webp",
   },
   {
-    id: "content-studio", agent: true, name: "Content Studio", kind: "AI agent", year: "2026", size: "small",
+    id: "content-studio", agent: true, name: "Content Studio", kind: "AI agent", year: "2026", size: "third",
     line: "A topic in, an on-brand carousel and a narrated vertical video out, with a QA gate.",
     fan: ["/shots/studio/chatgpt-1b-users-1.webp", "/shots/studio/qwen-37-max-1.webp", "/shots/studio/china-295b-ai-1.webp", "/shots/studio/openai-dreaming-v3-1.webp"],
-  },
-  {
-    id: "nowgg", name: "now.gg", kind: "Product design", year: "", size: "small",
-    line: "Cloud gaming for 100M+ users: game discovery, detail pages and instant browser play.",
-    fan: ["/shots/nowgg/p4.webp", "/shots/nowgg/p2.webp", "/shots/nowgg/p1.webp", "/shots/nowgg/p5.webp", "/shots/nowgg/p3.webp"],
   },
 ];

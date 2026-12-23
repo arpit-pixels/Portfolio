@@ -60,6 +60,7 @@
 .tile--hero { grid-column: span 8; }
 .tile--tall { grid-column: span 4; }
 .tile--half { grid-column: span 6; }
+.work-two { margin-top: clamp(5rem, 9vw, 9rem); }
 .tile--third { grid-column: span 4; }
 .tile--small { grid-column: span 3; }
 .tile:hover { border-color: rgb(var(--accent-rgb) / 0.45); }
