@@ -56,7 +56,7 @@
 @media (max-width: 420px) { .hdr-cta { padding: 0 0.75rem; } .hdr-in { gap: 0.75rem; } }
 
 /* the door: it comes a moment late, so nothing flashes where the browser lets sound play at once */
-.enter { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; background: radial-gradient(ellipse 55% 70% at 74% 100%, rgb(var(--accent-rgb) / 0.2), rgb(var(--accent-rgb) / 0) 100%) var(--bg); color: var(--ink-1); cursor: pointer; }
+.enter { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; background: radial-gradient(ellipse 55% 70% at 74% 100%, rgb(var(--accent-rgb) / 0.2), rgb(var(--accent-rgb) / 0) 100%) var(--bg); color: var(--ink-1); }
 /* he fades into the ground at the foot of the screen; the words and buttons stay above that */
 .enter::after { content: ""; position: fixed; inset: auto 0 0; height: var(--fade, 22vh); background: linear-gradient(rgb(var(--bg-rgb) / 0), var(--bg)); pointer-events: none; }
 .enter::backdrop { background: var(--bg); }
