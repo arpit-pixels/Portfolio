@@ -2,7 +2,7 @@
 // moment before a new visitor's first click, when browsers do not let it play yet.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { tapped } from "../phone";
-import { setVolume, toggleMusic, useSound } from "./music";
+import { beat, setVolume, toggleMusic, useSound } from "./music";
 
 export function Sound() {
   const { want, on, volume } = useSound(), v = want ? Math.round(volume * 100) : 0;
@@ -14,12 +14,29 @@ export function Sound() {
     document.addEventListener("pointerdown", out);
     return () => document.removeEventListener("pointerdown", out);
   }, [open]);
+  // while music plays the button keeps time, so whoever wants it off sees at once where it comes from:
+  // a ring leaves it every second beat, and its two sound waves light up one after the other
+  const ring = useRef<HTMLElement>(null), waves = useRef<SVGGElement>(null);
+  useEffect(() => {
+    if (!on || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = ring.current!, w = [...waves.current!.children] as SVGPathElement[]; let raf = 0;
+    const frame = () => {
+      raf = requestAnimationFrame(frame);
+      const b = beat(), two = b < 0 ? 1 : (b % 2) / 2, go = 1 - (1 - two) ** 2.2;
+      r.style.transform = `scale(${(1 + 0.55 * go).toFixed(3)})`; r.style.opacity = (0.75 * (1 - two) ** 1.4).toFixed(3);
+      w.forEach((p, k) => { const d = b < 0 ? 1 : (b + 1 - k * 0.22) % 1; p.style.opacity = (0.3 + 0.7 * (1 - d) ** 1.3).toFixed(2); });
+    };
+    raf = requestAnimationFrame(frame);
+    return () => { cancelAnimationFrame(raf); r.style.opacity = "0"; w.forEach((p) => { p.style.opacity = ""; }); };
+  }, [on]);
   return (
     <div className={"snd" + (open ? " is-open" : "")} ref={box}>
+      <i className="sound-ring" ref={ring} aria-hidden="true" />
       <button type="button" className={"sound" + (want ? " is-on" : "") + (on ? " is-live" : "")} aria-pressed={want} aria-label="Music" onClick={() => { toggleMusic(); if (!matchMedia("(hover: hover)").matches) setOpen(true); }}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path fill="currentColor" stroke="none" d="M4 8.4h2.5l4.2-3.7c.9-.8 2.2-.2 2.2 1v12.6c0 1.2-1.3 1.8-2.2 1l-4.2-3.7H4c-1 0-1.8-.8-1.8-1.8v-3.6c0-1 .8-1.8 1.8-1.8Z" />
-          {want ? <><path d="M16.2 9.2a4.2 4.2 0 0 1 0 5.6" /><path d="M19 6.3a8.1 8.1 0 0 1 0 11.4" /></> : <path d="m16.4 9.4 5.2 5.2m0-5.2-5.2 5.2" />}
+          <g ref={waves}>{want && <><path d="M16.2 9.2a4.2 4.2 0 0 1 0 5.6" /><path d="M19 6.3a8.1 8.1 0 0 1 0 11.4" /></>}</g>
+          {!want && <path d="m16.4 9.4 5.2 5.2m0-5.2-5.2 5.2" />}
         </svg>
       </button>
       <div className="vol">

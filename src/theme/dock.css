@@ -20,6 +20,8 @@
 .sound { display: grid; place-items: center; width: var(--d); height: var(--d); border-radius: 50%; background: var(--surface-2); color: var(--ink-1); transition: background-color 0.2s, color 0.2s; }
 .sound.is-on { background: var(--accent); color: var(--on-accent); }
 .sound svg { width: 68%; height: 68%; }
+.sound { position: relative; }
+.sound-ring { position: absolute; inset: 0; border-radius: 50%; border: 0.125rem solid var(--accent); opacity: 0; pointer-events: none; }
 .sound:focus-visible { outline: 0.125rem solid var(--ink-1); outline-offset: 0.1875rem; }
 
 .vol, .theme-name { position: absolute; z-index: 1; top: calc(100% + 0.875rem); background: var(--surface-2); color: var(--ink-1); font: 500 max(0.8125rem, 12px)/1 var(--font); white-space: nowrap; opacity: 0; transition: opacity 0.2s, visibility 0.2s; }
