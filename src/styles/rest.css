@@ -73,10 +73,14 @@
 .vw.is-hit { color: var(--accent); }
 .voice-rest { opacity: 0; }
 .voice-q { margin-top: 1.75rem; max-width: 40em; color: var(--ink-2); font-size: clamp(max(1.0625rem, 13.5px), 1.15vw, 1.5rem); line-height: 1.5; }
-.voice footer { display: flex; align-items: center; gap: 0.875em; margin-top: 1.75em; text-align: left; font-size: clamp(max(1rem, 13px), 0.95vw, 1.375rem); }
-.voice .voice-avatar { width: 2.75em; height: 2.75em; font-size: inherit; }
+.voice footer { display: flex; flex-direction: column; align-items: center; gap: 0.875em; margin-top: min(2.25em, 4vh); font-size: clamp(max(1rem, 13px), 0.95vw, 1.375rem); }   /* on the same middle line as the words */
+.voice .voice-avatar { width: min(4.5em, 10vh); height: min(4.5em, 10vh); font-size: 1.125em; }
 .voice footer strong { display: block; font-weight: 550; }
 .voice footer em { display: block; font-style: normal; color: var(--ink-3); font-size: 0.875em; line-height: 1.4; }
+/* the stars dim behind the words, so none of them reads as a stray dot in the text */
+.voices-stage::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 48% 40% at 50% 53%, rgb(var(--bg-rgb) / 0.82) 45%, rgb(var(--bg-rgb) / 0)); pointer-events: none; }
+.voice { z-index: 1; }
+@media (max-height: 500px) { .voice footer { flex-direction: row; text-align: left; } .voice .voice-avatar { width: 2.75em; height: 2.75em; font-size: inherit; } }   /* no height for it on a phone held sideways */
 /* coming back: every voice in the same window, one in the middle and four round it.
    Point at one (or tab to it) and it lights up with the rest of what they said. */
 .chorus { height: 100vh; overflow: clip; background: var(--bg); }
