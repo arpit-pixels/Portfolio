@@ -53,11 +53,12 @@ function Tile({ p, i }: { p: Project; i: number }) {
 }
 
 // on a phone the grid is one row to swipe, products or agents at a time; wider screens show all of it
+let kept = "products";   // coming back from a project lands on the same half
 const KINDS = [["products", "Products"], ["agents", "AI agents"]];
 
 export function Projects() {
-  const row = useRef<HTMLDivElement>(null), [kind, setKind] = useState("products");
-  const pick = (k: string) => { setKind(k); row.current?.scrollTo({ left: 0, behavior: "instant" }); };
+  const row = useRef<HTMLDivElement>(null), [kind, setKind] = useState(kept);
+  const pick = (k: string) => { kept = k; setKind(k); row.current?.scrollTo({ left: 0, behavior: "instant" }); };
   return (
     <section className="sec work" id="work">
       <div className="wrap">

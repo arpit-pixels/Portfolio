@@ -26,8 +26,8 @@ export function Router({ home: Home }: { home: Page }) {
     load(first).then(() => setId(cache.has(first) ? first : ""));
     const back = () => show(location.pathname, "", true);
     window.addEventListener("popstate", back);
-    // every page is a few KB: fetch them all once it is quiet, so a click never waits
-    const all = setTimeout(() => { Object.keys(files).forEach((f) => load(f.slice(13, -4))); }, 4000);
+    // every page is a few KB: fetch them all at once, ahead of the films, so a click never waits
+    const all = setTimeout(() => { Object.keys(files).forEach((f) => load(f.slice(13, -4))); }, 300);
     return () => { window.removeEventListener("popstate", back); clearTimeout(all); };
   }, []);
 
@@ -38,7 +38,8 @@ export function Router({ home: Home }: { home: Page }) {
     const set = () => {
       flushSync(() => setId(cache.has(next) ? next : ""));
       const el = hash ? document.querySelector<HTMLElement>(hash) : null;
-      window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY : !next && back ? homeY : 0, behavior: "instant" });
+      const land = () => window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY : !next && back ? homeY : 0, behavior: "instant" });
+      land(); requestAnimationFrame(land);   // twice: a scroll still gliding on the old page would carry on into this one
     };
     if (document.startViewTransition) document.startViewTransition(set); else set();
   }
