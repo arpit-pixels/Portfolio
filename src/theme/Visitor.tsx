@@ -58,6 +58,7 @@ async function snowball(box: HTMLElement) {
   await move(mark, [{ transform: s(1), opacity: 1 }, { transform: s(1, size * 0.03, 1.03), opacity: 1, offset: 0.4 }, { transform: s(0.98, size * 0.34, 1.16), opacity: 0 }], 1700, "ease-in", 300);
 }
 
+const SWING = 3800;   // one crossing, unhurried
 async function swing(box: HTMLElement) {
   const w = innerWidth, h = innerHeight, way = Math.random() < 0.5 ? 1 : -1, tall = Math.min(h * 0.5, w * 0.72, 430);
   // the line hangs from a point high above the screen; he swings through the middle of it like a pendulum
@@ -65,8 +66,8 @@ async function swing(box: HTMLElement) {
   const arm = add(box, "div", "vis-arm"), rope = add(arm, "i", "vis-rope"), el = add(arm, "img", "vis-bat") as HTMLImageElement;
   arm.style.visibility = "hidden"; el.src = "/cats/bat.webp"; await el.decode(); arm.style.top = `${top}px`; rope.style.height = `${line}px`; el.style.height = `${tall}px`; el.style.top = `${line}px`;
   const k = way > 0 ? 1 : -1, hang = (r: number) => `translateX(calc(var(--paw) * -1)) scaleX(${k}) rotate(${r}deg)`;
-  void move(el, [{ transform: hang(-9) }, { transform: hang(2), offset: 0.5 }, { transform: hang(11) }], 2300, "linear");
-  const go = move(arm, [{ transform: `rotate(${far * way}deg)` }, { transform: "rotate(0deg)", easing: "cubic-bezier(0.33, 0, 0.64, 1)" }, { transform: `rotate(${-far * way}deg)` }], 2300, "cubic-bezier(0.36, 0, 0.67, 1)"); arm.style.visibility = ""; await go;
+  void move(el, [{ transform: hang(-9) }, { transform: hang(2), offset: 0.5 }, { transform: hang(11) }], SWING, "linear");
+  const go = move(arm, [{ transform: `rotate(${far * way}deg)` }, { transform: "rotate(0deg)", easing: "cubic-bezier(0.33, 0, 0.64, 1)" }, { transform: `rotate(${-far * way}deg)` }], SWING, "cubic-bezier(0.36, 0, 0.67, 1)"); arm.style.visibility = ""; await go;
 }
 // Lightning, and for the blink of it he is there on the right, close up, still, watching. Then the wall is empty.
 async function glimpse(box: HTMLElement) {
