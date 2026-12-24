@@ -1,0 +1,9 @@
+/* now.gg: seven jobs on one page, and six of them leaving */
+.ng-page { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--line-2); border-radius: clamp(0.875rem, 1.1vw, 1.75rem); background: var(--surface); }
+.ng-page > img { width: 100%; height: 100%; object-fit: cover; }
+.ng-page span { position: absolute; overflow: hidden; padding: 3% 3.4%; border: 1px dashed #6f6a86; border-radius: clamp(0.4rem, 0.6vw, 1rem); background: #1c1a26; transition: transform 0.8s cubic-bezier(0.5, 0, 0.9, 0.5) calc(var(--i) * 110ms), opacity 0.5s calc(var(--i) * 110ms + 0.35s); }
+.ng-page b { display: block; margin-bottom: 0.7em; font: 500 clamp(0.6875rem, 0.95vw, 1.5rem)/1.15 var(--font); color: #d6d2e4; }
+.ng-page i { display: block; height: 0.4rem; margin-top: 0.45rem; border-radius: 1rem; background: #3b374c; } .ng-page i:nth-of-type(2) { width: 82%; } .ng-page i:nth-of-type(3) { width: 56%; }
+.ng-page.is-clear span { opacity: 0; transform: translateY(70%) rotate(var(--t)); }
+.ng-put { margin-top: 1.25rem; }
+.ng-go { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }

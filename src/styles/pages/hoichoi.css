@@ -1,0 +1,22 @@
+/* hoichoi: the drawings of hoichoi-parts.tsx */
+
+/* three people outside the door, one torch */
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.doors figure { margin: 0; } .doors svg { display: block; width: 100%; max-height: 62vh; border-radius: clamp(0.875rem, 1.1vw, 1.75rem); background: #0f0d0e; }
+.doors-frame { fill: #241a1c; } .doors-leaf { fill: #3a1f25; } .doors-panel { fill: none; stroke: #552d35; stroke-width: 1.5; } .doors-knob { fill: #c79a56; } .doors-floor { stroke: #332a2b; stroke-width: 1.5; }
+.doors-who { fill: #050505; } .doors-light { opacity: 0; transition: opacity 0.7s; } .doors svg > :is(.doors-frame, .doors-leaf, .doors-panel, .doors-knob) { opacity: 0.72; transition: opacity 0.7s; }
+.is-lit .doors-light { opacity: 1; } .doors .is-lit svg > :is(.doors-frame, .doors-leaf, .doors-panel, .doors-knob) { opacity: 1; }
+.doors figcaption { margin-top: clamp(1rem, 1.5vw, 2.25rem); color: var(--ink-2); font-size: var(--body); line-height: 1.5; }
+.doors figcaption b { display: block; margin-bottom: 0.4em; font: 500 clamp(1.25rem, 1.8vw, 2.9rem)/1.15 var(--display); letter-spacing: -0.03em; color: var(--ink-1); } .doors figcaption em { display: block; margin-top: 0.5em; font-style: normal; color: var(--accent); }
+
+/* effort and impact */
+.monday { position: relative; aspect-ratio: 16 / 10; margin: 0 0 2.5rem 0; border: solid var(--line-2); border-width: 0 0 1px 1px; background: repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 25%), repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%); }
+.monday > span { position: absolute; color: var(--ink-3); font-size: var(--small); } .monday-y { left: 1rem; top: 0.25rem; } .monday-x { right: 0; top: calc(100% + 0.75rem); }
+.monday p { position: absolute; display: grid; justify-items: center; gap: 0.6rem; width: max-content; margin: 0; translate: -50% 50%; color: var(--ink-1); font-size: var(--body); line-height: 1.25; }
+.monday b { display: grid; place-items: center; width: clamp(2.5rem, 3.2vw, 5rem); aspect-ratio: 1; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line-2); font-weight: 500; } .monday .is-first b { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.first-list .says { grid-template-columns: 1fr; }
+
+@media (max-width: 760px) {
+  .doors { grid-template-columns: 1fr; gap: 2rem; } .doors figure { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.125rem; align-items: center; } .doors figcaption { margin: 0; font-size: 1rem; }
+  .monday { aspect-ratio: 1 / 1; } .monday p { font-size: 0.9375rem; } .monday p span { max-width: 8.5rem; text-align: center; }
+}

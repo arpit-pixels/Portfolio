@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { PROJECTS, type Project } from "./projects-data";
 import { Arrow, Go } from "../router";
 import { lite, PHONE } from "../phone";
@@ -49,12 +49,16 @@ function Tile({ p, i }: { p: Project; i: number }) {
   );
   const cls = `tile tile--${p.size}`;
   const style = { ["--d" as string]: i % 4 };
-  return <Go className={cls} style={style} to={`/work/${p.id}`} onPointerMove={onMove} data-kind={p.agent ? "agents" : "products"} data-rise>{body}</Go>;
+  return <Go className={cls} style={style} to={`/work/${p.id}`} onPointerMove={onMove} data-kind={p.group} data-rise>{body}</Go>;
 }
 
-// on a phone the grid is one row to swipe, products or agents at a time; wider screens show both, one after the other
-let kept = "products";   // coming back from a project lands on the same half
-const KINDS = [["products", "Products"], ["agents", "AI agents"]];
+// on a phone the grid is one row to swipe, one group at a time; wider screens show the three, one after the other
+let kept = "blue";   // coming back from a project lands on the same half
+const GROUPS = [
+  { id: "blue", tab: "Blue AI", title: "Blue AI,", tone: "end to end.", note: "The platform, the website and the desktop app, in one design language." },
+  { id: "products", tab: "Products", title: "Products I", tone: "designed.", note: "Products and websites, live and clickable. Step into any of them." },
+  { id: "agents", tab: "AI agents", title: "Agents I", tone: "built.", note: "They design, write, edit and post. Some of them while I sleep." },
+];
 
 export function Projects() {
   const row = useRef<HTMLDivElement>(null), [kind, setKind] = useState(kept);
@@ -62,16 +66,15 @@ export function Projects() {
   if (!PHONE) return (
     <section className="sec work" id="work">
       <div className="wrap">
-        <div className="sec-head">
-          <h2 className="sec-title" data-rise>Products I <span className="tone">designed.</span></h2>
-          <p className="sec-note" data-rise>Products and websites, live and clickable. Step into any of them.</p>
-        </div>
-        <div className="bento">{PROJECTS.filter((p) => !p.agent).map((p, i) => <Tile key={p.id} p={p} i={i} />)}</div>
-        <div className="sec-head work-two">
-          <h2 className="sec-title" data-rise>Agents I <span className="tone">built.</span></h2>
-          <p className="sec-note" data-rise>They design, write, edit and post. Some of them while I sleep.</p>
-        </div>
-        <div className="bento">{PROJECTS.filter((p) => p.agent).map((p, i) => <Tile key={p.id} p={p} i={i} />)}</div>
+        {GROUPS.map((g, k) => (
+          <Fragment key={g.id}>
+            <div className={k ? "sec-head work-two" : "sec-head"}>
+              <h2 className="sec-title" data-rise>{g.title} <span className="tone">{g.tone}</span></h2>
+              <p className="sec-note" data-rise>{g.note}</p>
+            </div>
+            <div className="bento">{PROJECTS.filter((p) => p.group === g.id).map((p, i) => <Tile key={p.id} p={p} i={i} />)}</div>
+          </Fragment>
+        ))}
       </div>
     </section>
   );
@@ -82,7 +85,7 @@ export function Projects() {
           <h2 className="sec-title" data-rise>Everything I have <span className="tone">shipped.</span></h2>
           <p className="sec-note" data-rise>Products, websites, agents and the systems that make videos while I sleep. Step into any of them.</p>
         </div>
-        <div className="kinds" role="group" aria-label="Show">{KINDS.map(([k, n]) => <button key={k} type="button" aria-pressed={k === kind} onClick={() => pick(k)}>{n}</button>)}</div>
+        <div className="kinds" role="group" aria-label="Show">{GROUPS.map(({ id: k, tab }) => <button key={k} type="button" aria-pressed={k === kind} onClick={() => pick(k)}>{tab}</button>)}</div>
         <div className="bento" ref={row} data-show={kind}>
           {PROJECTS.map((p, i) => <Tile key={p.id} p={p} i={i} />)}
         </div>

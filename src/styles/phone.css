@@ -56,10 +56,10 @@
   .swipe i { display: block; height: 2px; border-radius: 1px; background: var(--line-2); overflow: hidden; }
   .swipe b { display: block; height: 100%; border-radius: 1px; background: var(--accent); }
 
-  .kinds { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1.25rem; padding: 0.25rem; border-radius: 0.875rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .kinds { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 1.25rem; padding: 0.25rem; border-radius: 0.875rem; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
   .kinds button { height: 2.75rem; border-radius: 0.625rem; color: var(--ink-3); font-weight: 550; transition: background 0.2s, color 0.2s; }
   .kinds button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-  .bento[data-show="products"] > [data-kind="agents"], .bento[data-show="agents"] > [data-kind="products"] { display: none; }
+  .bento[data-show="blue"] > :not([data-kind="blue"]), .bento[data-show="products"] > :not([data-kind="products"]), .bento[data-show="agents"] > :not([data-kind="agents"]) { display: none; }
   .tile--tall .tile-media { flex: none; }
   .tile .tile-text { flex: 1; }
   .tile .tile-name { font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.03em; }

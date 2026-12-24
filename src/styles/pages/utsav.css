@@ -1,0 +1,35 @@
+/* Utsav Kamboj: the drawings of utsav-parts.tsx */
+
+/* one brick, then the seventy eight it takes to reach her best reel. Same brick on both sides */
+.bricks { --gapb: clamp(2px, 0.28vw, 7px); --bw: calc((var(--cols) - var(--gap)) * 0.7 / 13.5 - var(--gapb)); display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: var(--gap); align-items: end; }
+.bricks figure { margin: 0; } .bricks i { display: block; width: var(--bw); aspect-ratio: 2.1; border-radius: 2px; background: linear-gradient(#a9563a, #86402b); }
+.bricks-one i { background: var(--accent); }
+.bricks-all { display: grid; grid-template-columns: repeat(13, var(--bw)); gap: var(--gapb); }
+.bricks-all i { opacity: 0; transform: translateY(-1.5rem); transition: opacity 0.35s calc(var(--d) * 14ms), transform 0.45s var(--ease) calc(var(--d) * 14ms); } .is-up .bricks-all i { opacity: 1; transform: none; }
+.bricks-all i:nth-child(26n + 14), .bricks-all i:nth-child(26n + 15), .bricks-all i:nth-child(26n + 16), .bricks-all i:nth-child(26n + 17), .bricks-all i:nth-child(26n + 18), .bricks-all i:nth-child(26n + 19), .bricks-all i:nth-child(26n + 20), .bricks-all i:nth-child(26n + 21), .bricks-all i:nth-child(26n + 22), .bricks-all i:nth-child(26n + 23), .bricks-all i:nth-child(26n + 24), .bricks-all i:nth-child(26n + 25), .bricks-all i:nth-child(26n + 26) { translate: 50% 0; }
+.bricks-all i:nth-child(5n + 2) { background: linear-gradient(#b9654a, #944c35); } .bricks-all i:nth-child(7n + 3) { background: linear-gradient(#8f4630, #6f3423); }
+.bricks figcaption { margin-top: clamp(1rem, 1.5vw, 2.25rem); color: var(--ink-2); font-size: var(--body); line-height: 1.4; } .bricks figcaption b { display: block; margin-bottom: 0.2em; font: 500 clamp(1.5rem, 2.7vw, 4.35rem)/1.1 var(--display); letter-spacing: -0.04em; color: var(--ink-1); }
+
+/* the head that follows you, beside the two tries that failed */
+.turns { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--gap); }
+.turns figure { margin: 0; } .turns-tries { display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap); }
+.turn-u { position: relative; aspect-ratio: 8 / 7; overflow: hidden; border-radius: clamp(0.875rem, 1.1vw, 1.75rem); background: radial-gradient(circle at 50% 42%, #33383f, #17191c 72%); touch-action: pan-y; cursor: ew-resize; }
+.turns-tries div { overflow: hidden; border-radius: clamp(0.875rem, 1.1vw, 1.75rem); background: var(--surface); } .turns-tries img { display: block; width: 100%; height: auto; }
+.turns figcaption { margin-top: clamp(0.75rem, 1vw, 1.5rem); color: var(--ink-3); font-size: var(--small); line-height: 1.45; } .turns figcaption b { color: var(--ink-1); font-weight: 500; }
+
+/* one page, two speeds */
+.speeds { display: grid; gap: clamp(1.5rem, 2.4vw, 4rem); }
+.speeds > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); align-items: center; }
+.speeds p { color: var(--ink-2); font-size: var(--body); line-height: 1.4; } .speeds b { display: block; margin-bottom: 0.15em; font: 500 clamp(2.5rem, 5vw, 8rem)/1 var(--display); letter-spacing: -0.055em; color: var(--ink-1); white-space: nowrap; } .speeds .is-fast b { color: var(--accent); }
+.speeds-lane { overflow: hidden; border-radius: clamp(0.875rem, 1.1vw, 1.75rem); } .speeds-lane > div { display: flex; width: max-content; }
+.speeds img { flex: none; width: clamp(7rem, 10.5vw, 15rem); height: auto; aspect-ratio: 4 / 5; margin-right: clamp(0.5rem, 0.8vw, 1.25rem); border-radius: clamp(0.5rem, 0.7vw, 1rem); object-fit: cover; }
+
+/* said once, where the pictures are */
+.made-u { padding-top: clamp(1.5rem, 3vw, 4.5rem); color: var(--ink-2); font-size: var(--body); line-height: 1.5; } .made-u p { max-width: 34em; }
+
+@media (max-width: 760px) {
+  .bricks { --bw: calc((100vw - 2 * var(--pad)) / 13.5 - var(--gapb)); grid-template-columns: 1fr; gap: 2.25rem; }
+  .turns { grid-template-columns: 1fr; gap: 2rem; } .turns-tries { flex-direction: row; gap: 0.875rem; } .turns-tries figure { flex: 1; }
+  .speeds > div { grid-template-columns: 1fr; gap: 0.875rem; } .speeds-lane { margin-right: calc(var(--pad) * -1); border-radius: 0.875rem 0 0 0.875rem; }
+}
+.speeds-note { margin-top: clamp(1.25rem, 1.8vw, 2.75rem); color: var(--ink-3); font-size: var(--small); }

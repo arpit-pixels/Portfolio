@@ -1,0 +1,5 @@
+/* shorts maker: the voice before and after */
+.sm-voice { display: grid; gap: clamp(1.75rem, 2.6vw, 4rem); padding: clamp(1.5rem, 3vw, 4.5rem); border: 1px solid var(--line-2); border-radius: clamp(0.875rem, 1.1vw, 1.75rem); background: var(--surface); }
+.sm-voice > div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: var(--gap); align-items: center; font: 500 clamp(1.125rem, 1.45vw, 2.3rem)/1.2 var(--display); letter-spacing: -0.02em; }
+.sm-voice > div:first-child { color: var(--ink-3); } .sm-wave { position: relative; height: clamp(5rem, 8vw, 13rem); }
+@media (max-width: 760px) { .sm-voice > div { grid-template-columns: 1fr; gap: 0.75rem; } .sm-wave { height: 5rem; } }

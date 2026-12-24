@@ -1,10 +1,13 @@
 // 6labs: a floor of players. Touch one and it becomes its model; click and a
 // wave converts the whole floor.
 import { useRef, type CSSProperties } from "react";
+import "../../styles/pages/sixlabs.css";
 import { Shell } from "../Shell";
 import { clamp, seg, smooth, usePointer, Draw, Pin, Open, End } from "../kit";
 import { Tries } from "../tries";
-import { Intro, Part, Pic, Grid, Wide, Proof } from "../story";
+import { Arrow } from "../../router";
+import { Intro, Part, Pic, Grid, Img, Wide, Proof } from "../story";
+import { Race } from "./sixlabs-parts";
 
 const S = "/shots/sixlabs/", N = 27;
 function Floor() {
@@ -72,7 +75,7 @@ export default function Page() {
   return (
     <Shell solid>
       <Open className="on-light" title={<>Touch a player.<br />Make a model.</>} hint="6labs tests games with AI players. Click to convert everyone." link={["Open the live site", "https://sixlabs-screen-library.vercel.app/6labs-fullview"]}><Floor /></Open>
-      <Intro facts={[["Design and build", "Idea, art direction, front end"], ["2026", "A working site"], ["Game studios", "Who it speaks to"], ["WebGL", "The floor you just touched"]]}>
+      <Intro facts={[["Design and build", "Idea, art direction, front end"], ["2026", "A concept site, live to try"], ["Game studios", "Who it speaks to"], ["WebGL", "The floor on the live site"]]}>
         6labs makes AI models of human players, so a studio can see how a game lands before anyone plays it. Hard to explain. Easy to show: touch a person, and get their model.
       </Intro>
       <Wide pat="0 50%" film="/hero/sixlabs.mp4" />
@@ -81,18 +84,23 @@ export default function Page() {
           { n: "sixlabs/t-walk", name: "Walk through it", why: "Grey in, blue out. Pretty, but it says logo before it says player.", at: "50% 50%" },
           { n: "sixlabs/t-glass", name: "A glass machine", why: "Clearer. Still seven people, when the point is millions.", at: "50% 50%" },
           { n: "sixlabs/t-tiles", name: "One tile, one player", why: "There it is. A floor can go on for ever.", at: "50% 50%" },
-          { n: "sixlabs/t-lanes", name: "Ask AI to film it", why: "Kling, Gemini and Seedance all broke the grid. Tiles lit at random, faces changed.", at: "50% 50%" },
-          { n: "sixlabs/t-floor", name: "Build it in code", why: "Every tile exact, every player touchable. It is the floor at the top of this page.", won: true, at: "50% 50%" },
+          { n: "sixlabs/t-film", name: "Ask AI to film it", why: "Kling lit several tiles at once and changed the faces. Gemini ran out of time. Seedance came closest, but its models looked like photo negatives.", at: "50% 50%" },
+          { n: "sixlabs/t-floor", name: "Build it in code", why: "Every tile exact, every player touchable. A light copy of it opens this page.", won: true, at: "50% 50%" },
         ]} />
       </Part>
       <Bend />
-      <Part title={<>Thirty ways to draw <span className="tone">an AI.</span></>} text="Not a robot, not a ghost. The same person, made of something else. Black glass was too dark, white looked like plastic. The answer had been on the very first sheet all along: a blue hologram.">
-        <Grid className="eight">{[1, 2, 3, 4, 5, 6, 7, 8].map((i) => <figure key={i} className="pic half" data-rise style={{ "--s": 3, "--d": i % 4 } as CSSProperties}><div className="pic-in" style={{ aspectRatio: 1 }}><img src={`${S}s${i}.webp`} alt="" loading="lazy" /></div></figure>)}</Grid>
-        <Grid className="looks"><Pic n="sixlabs/looks-human" s={6} r="1944 / 968" at="0 0" note={<><b>The humans</b> had twelve styles of their own. Stylised 3D won.</>} /><Pic n="sixlabs/looks-dark" s={6} r="1944 / 968" d={1} note={<><b>The copies</b> began in the dark. It hid the clothes, so nobody could tell who was who.</>} /></Grid>
+      <Part title={<>Thirty ways to draw <span className="tone">an AI.</span></>} text="Not a robot, not a ghost. The same person, made of something else. These eight were the first sheet. I went on to black glass, which was too dark, and white, which looked like plastic. Then I came back for the second one here: the blue hologram.">
+        <Grid className="eight">{[1, 2, 3, 4, 5, 6, 7, 8].map((i) => <figure key={i} className="pic half" data-rise style={{ "--s": 3, "--d": i % 4 } as CSSProperties}><div className={"pic-in" + (i === 2 ? " sl-won" : "")} style={{ aspectRatio: 1 }}><Img n={`sixlabs/look${i}`} alt={i === 2 ? "The blue hologram, the look that won" : ""} wide="(max-width: 760px) 46vw, 22vw" /></div></figure>)}</Grid>
+        <Grid className="sl-looks"><Pic n="sixlabs/looks-human" s={6} r="1944 / 968" at="0 0" note={<><b>The humans</b> had twelve styles of their own. Stylised 3D won.</>} /><Pic n="sixlabs/looks-dark" s={6} r="1944 / 968" d={1} note={<><b>The copies</b> went dark for a while. It hid who was who.</>} /></Grid>
         <div className="won" data-rise>{["h5", "a5", "h12", "a12"].map((n) => <img key={n} src={`${S}${n}.webp`} alt={n[0] === "h" ? "A player" : "The same player as a model"} loading="lazy" />)}</div>
       </Part>
-      <Part title={<>Then it met a <span className="tone">2019 Mac.</span></>} text="My PM opened it on an old MacBook and it crawled. A simpler version shipped, and I took it down the same day: without the floor there was no point. So the floor went on a diet instead. A blur, a mask or a blend anywhere on the page made Chrome redraw everything, so all of them went too." />
-      <Proof items={[["7 fps", "where the floor started on that Mac"], ["10×", "fewer triangles in every resting tile"], ["Half", "the memory it needs to draw"]]} />
+      <Part title={<>Then it met a <span className="tone">2019 Mac.</span></>} text="My PM opened it on an old MacBook and it crawled: 7 frames a second. A simpler version shipped, and I took it down the same day, because without the floor there was no point. So the floor went on a diet. Every blur, mask and blend on the page made Chrome redraw everything, so they went too.">
+        <Race />
+      </Part>
+      <Proof items={[["60 fps", "steady, in Chrome on that same Mac, at full quality"], ["10×", "fewer triangles in every resting tile"], ["Half", "the memory it needs to draw"]]} />
+      <Part side flip title={<>A rule book that <span className="tone">checks itself.</span></>} text={<>The live design guide shows all 91 parts of the site, using the real ones. 1,209 checks compare what it says with the code, so it cannot quietly go out of date.<a className="btn btn-ghost sl-go" href="https://sixlabs-screen-library.vercel.app/design-system" target="_blank" rel="noreferrer">Open the guide <Arrow /></a></>}>
+        <Pic n="sixlabs/guide" full kind="site" r="2000 / 1255" />
+      </Part>
       <Part title={<>Meet the players, <span className="tone">one by one.</span></>} text="Each has a face, a habit and a switch. Flip it and the person becomes the model.">
         <Grid>
           <Pic n="sixlabs/explorer" full s={8} kind="site" r="16 / 10" note={<><b>The explorer</b> Opens every menu. Walks the wrong way on purpose.</>} />

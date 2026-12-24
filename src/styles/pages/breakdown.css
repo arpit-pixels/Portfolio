@@ -1,0 +1,12 @@
+/* breakdown: the pair that was wrong and right, the two lengths, the wall of lessons, the way in */
+.bd-cut { display: grid; gap: clamp(0.75rem, 1vw, 1.5rem); margin-top: clamp(1.5rem, 2vw, 3rem); font-size: var(--body); }
+.bd-cut div { display: grid; grid-template-columns: minmax(0, 1fr) 7.5em; gap: var(--gap); align-items: center; color: var(--ink-3); }
+.bd-cut i { position: relative; display: block; width: var(--l); height: clamp(1.75rem, 2.4vw, 3.75rem); border-radius: 0.5rem; background: var(--surface-2); border: 1px solid var(--line-2); }
+.bd-cut div:first-child i::after { content: ""; position: absolute; left: -2%; right: -2%; top: 50%; height: 3px; margin-top: -1.5px; background: #ff5a4e; }
+.bd-cut div + div { color: var(--ink-1); } .bd-cut div + div i { background: var(--accent); border-color: var(--accent); }
+.bd-cut b { font-weight: 500; color: var(--ink-1); font-variant-numeric: tabular-nums; }
+.bd-wall { position: relative; height: clamp(9rem, 15vw, 24rem); }
+.bd-term { padding: clamp(1.25rem, 2vw, 3rem); border: 1px solid var(--line-2); border-radius: clamp(0.875rem, 1.1vw, 1.75rem); background: var(--surface); font: 400 clamp(0.9375rem, 1.05vw, 1.65rem)/1.6 var(--mono); color: var(--ink-1); }
+.bd-term p { padding: 0.6em 0 0.6em 1.6em; text-indent: -1.6em; overflow-wrap: anywhere; } .bd-term p::before { content: "$"; display: inline-block; width: 1.6em; text-indent: 0; color: var(--accent); }
+.bd-term p.bd-say { font-family: var(--font); color: var(--ink-2); border-top: 1px solid var(--line-2); margin-top: 0.6em; padding-top: 1.2em; } .bd-term p.bd-say::before { content: ">"; font-family: var(--mono); }
+@media (max-width: 760px) { .story .bd-pair .cmp { aspect-ratio: 16 / 9 !important; } .bd-cut div { grid-template-columns: 1fr; gap: 0.4rem; } .bd-wall { height: 13rem; } }

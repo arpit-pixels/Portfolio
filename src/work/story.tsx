@@ -6,7 +6,9 @@ import { Arrow } from "../router";
 import { PHONE, rests } from "../phone";
 import { clamp, Film, useFrame, usePointer } from "./kit";
 
-const size = SIZES as unknown as Record<string, [number, number, number]>;
+// sizes a page keeps for itself sit in work/pics/<page>.json
+const OWN = import.meta.glob<Record<string, [number, number, number]>>("./pics/*.json", { eager: true, import: "default" });
+const size: Record<string, [number, number, number]> = Object.assign({}, SIZES as unknown as Record<string, [number, number, number]>, ...Object.values(OWN));
 
 /** A picture from public/c (tools/story-pics.py): sharp on a big screen, small on a phone. */
 export function Img({ n, alt = "", className, style, wide }: { n: string; alt?: string; className?: string; style?: CSSProperties; wide?: string }) {

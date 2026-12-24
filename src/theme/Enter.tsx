@@ -9,7 +9,7 @@ import { useTheme } from "./theme";
 const root = document.documentElement, first = held();
 if (first) root.classList.add("is-waiting");
 // the same facts as on his resume
-const FACTS = [["9 years", "of shipping\nproducts"], ["100M+", "users on\nnow.gg"], ["12× faster", "with my\ndesign agent"]];
+const FACTS = [["9 years", "of shipping\nproducts"], ["100M+", "users on\nnow.gg"], ["132 parts", "in one design\nsystem"]];
 
 export function Enter() {
   const [shut, setShut] = useState(first), on = useMusic(), { id } = useTheme(), box = useRef<HTMLDialogElement>(null), going = useRef(false);

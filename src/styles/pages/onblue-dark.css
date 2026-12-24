@@ -1,0 +1,4 @@
+/* onBlue Dark: colours that became names */
+.od-names .pin-stage { overflow: hidden; border-radius: clamp(1.25rem, 2.2vw, 3.5rem); background: #000; }
+.od-day { background: #fff; }
+.od-names p { position: absolute; left: 0; right: 0; top: 17%; padding: 0 var(--pad); text-align: center; opacity: 0; color: #fff; } .od-names .od-ink { color: #0b0b0d; }

@@ -15,7 +15,7 @@ const SLIDES: Slide[] = [
   { name: "6labs", url: "6labs.ai", poster: "/hero/sixlabs.jpg", video: "/hero/sixlabs.mp4", hold: 5200 },
   { name: "BlueAI", url: "bluestacks.ai", poster: "/hero/bluestacksai.jpg", video: "/hero/bluestacksai.mp4", hold: 5200 },
   { name: "Hoichoi", url: "hoichoi.tv", poster: "/hero/hoichoi.jpg", video: "/hero/hoichoi.mp4", hold: 4800 },
-  { name: "onBlue Dark", url: "onblue.ai", poster: "/hero/blueai.jpg", video: "/hero/blueai.mp4", hold: 4200 },
+  { name: "onBlue Dark", url: "concept", poster: "/hero/blueai.jpg", video: "/hero/blueai.mp4", hold: 4200 },
 ].map((s) => ({ ...s, poster: lite(s.poster), video: lite(s.video) }));
 
 const Arrow = () => (

@@ -1,18 +1,20 @@
 // Reddit Growth Agent: a storm of upvotes, then one comment's trip through
-// the gates that keep the agent honest.
+// the gates that keep the agent honest, the day it was called a bot, and the links that were removed.
+import "../../styles/pages/reddit-agent.css";
 import { useEffect, useRef } from "react";
 import { Shell } from "../Shell";
 import { clamp, seg, smooth, rnd, say, usePointer, Draw, Pin, End } from "../kit";
-import { Intro, Part, Pic, Grid, Proof, List } from "../story";
+import { Intro, Part, Proof, List } from "../story";
 import { PHONE, tapped } from "../../phone";
 import { theme } from "../../theme/theme";
+import { Dots, Hands, Hedge, Said } from "./reddit-agent-parts";
 
 function Climb() {
   const box = useRef<HTMLDivElement>(null), ptr = usePointer(box), prog = useRef(0), pop = useRef<{ x: number; y: number; t: number }[]>([]), was = useRef(0);
   return (
     <Pin h={260} draw={(p, st) => {
       prog.current = p; const k = smooth(seg(p, 0.04, 0.82));
-      say(st.querySelector(".karma")!, Math.round(1 + 1099 * k * k).toLocaleString("en-US"));
+      say(st.querySelector(".karma")!, Math.round(1 + 1079 * k * k).toLocaleString("en-US"));
       say(st.querySelector(".karma-day")!, `Day ${Math.min(4, 1 + Math.floor(k * 4))}`);
     }}>
       <div className="fill" ref={box}>
@@ -29,7 +31,7 @@ function Climb() {
           pop.current.forEach((o, i) => { const q = (t - o.t) / 900, a = i * 0.39; arrow(o.x + Math.cos(a) * q * 190, o.y + Math.sin(a) * q * 190 - q * 60, 12 * (1 - q) + 2, "#c6f432"); });
         }} />
       </div>
-      <div className="karma-copy"><h1 className="karma">1</h1><p className="karma-day">Day 1</p><p>{tapped("A Reddit agent I built: 1,100 karma in four days. Click to help it.")}</p></div>
+      <div className="karma-copy"><h1 className="karma">1</h1><p className="karma-day">Day 1</p><p>{tapped("A Reddit agent I built: past 1,000 karma in four days. Click to help it.")}</p></div>
     </Pin>
   );
 }
@@ -61,48 +63,48 @@ function Gates() {
   );
 }
 
-// 200 lessons it wrote for itself, lit one by one
+// 143 lessons drawn from how people reacted, lit one by one
 function Lessons() {
-  const lit = useRef(0), tall = useRef<number[]>(Array(200).fill(0.3));
+  const lit = useRef(0), tall = useRef<number[]>(Array(143).fill(0.3));
   return (
     <Pin h={220} className="lessons" draw={(p, st) => {
-      lit.current = Math.round(smooth(seg(p, 0.04, 0.75)) * 200); say(st.querySelector("b")!, String(lit.current));
+      lit.current = Math.round(smooth(seg(p, 0.04, 0.75)) * 143); say(st.querySelector("b")!, String(lit.current));
     }}>
       <div><Draw draw={(c, w, h, t, dt) => {
-        const cols = PHONE ? 10 : 25, rows = 200 / cols, gx = PHONE ? 8 : window.innerWidth * 0.01, gy = PHONE ? 8 : window.innerHeight * 0.012, bw = (w - gx * (cols - 1)) / cols, bh = (h - gy * (rows - 1)) / rows, r = Math.min(bw, bh, 32) / 2;
+        const cols = PHONE ? 11 : 13, rows = 143 / cols, gx = PHONE ? 8 : window.innerWidth * 0.01, gy = PHONE ? 8 : window.innerHeight * 0.012, bw = (w - gx * (cols - 1)) / cols, bh = (h - gy * (rows - 1)) / rows, r = Math.min(bw, bh, 32) / 2;
         c.fillStyle = theme().accent;
-        for (let i = 0; i < 200; i++) {
+        for (let i = 0; i < 143; i++) {
           const on = i < lit.current, k = (tall.current[i] += ((on ? 1 : 0.3) - tall.current[i]) * Math.min(1, dt / 90)), y = Math.floor(i / cols) * (bh + gy) + bh / 2;
           c.globalAlpha = on ? 0.65 + 0.35 * Math.sin(t / 500 + i) : 0.07;
           c.beginPath(); c.roundRect((i % cols) * (bw + gx), y - (bh * k) / 2, bw, bh * k, [{ x: r, y: r * k }]); c.fill();
         }
       }} /></div>
-      <p className="big"><b>0</b> lessons. It wrote them itself.</p>
+      <p className="big"><b>0</b> lessons, each from how people reacted.</p>
     </Pin>
   );
 }
-
-// on a phone the screenshots are too small to read, so the two comments are set as text
-const SAID = [
-  ["The wildest part is a whole generation of console gamers grew up thinking paying for online access is just how gaming works. They never had a PS3 era where it was free. Normalisation is the real product sony and microsoft are selling", "473", "r/pcmasterrace"],
-  ["Kickstarter mmos have like a 95 percent failure rate at this point. The moment you see private chefs and trading cards in the expenses you know the game was never the priority", "349", "r/pcgaming"],
-];
 
 export default function Page() {
   return (
     <Shell>
       <Climb />
-      <Intro facts={[["My own agent", "Built end to end, by me"], ["2026", "On a real phone"], ["14 communities", "Each with its own manners"], ["4 days", "From 1 karma to 1,100"]]}>
-        Reddit can smell a bot in one line. So this agent does what a good guest does: it reads the room, says something only when it has something to say, and learns from every reply.
+      <Intro facts={[["My own agent", "Built end to end, by me"], ["2026", "April to September"], ["153 comments", "In 34 communities"], ["A real phone", "It opens the app and types"]]}>
+        Reddit can smell a bot in one line. So this agent does what a good guest does: it reads the room, says something only when it has something to say, and learns from the replies.
       </Intro>
       <Gates />
-      <Part title={<>Then people <span className="tone">answered.</span></>} text="Its best comment got 473 upvotes and a long argument underneath it. Nobody argues with spam.">
-        {PHONE ? <div className="said">{SAID.map(([t, n, r]) => <figure key={n} data-rise><blockquote>{t}</blockquote><figcaption><b>{n} upvotes</b> {r}</figcaption></figure>)}</div>
-          : <Grid><Pic n="reddit/a" s={6} r="932 / 340" note={<><b>473 upvotes</b> r/pcmasterrace</>} /><Pic n="reddit/b" s={6} r="932 / 340" d={1} note={<><b>349 upvotes</b> r/pcgaming</>} /></Grid>}
+      <Part side title={<>It types on a <span className="tone">real phone.</span></>} text="Reddit had closed the easy way in. So the agent picks up an Android phone, opens the post, types its comment and presses Post. My first way of typing dropped letters, so I gave it a keyboard of its own. Then it checks that the comment really landed.">
+        <Hands />
+      </Part>
+      <Part title={<>Then people <span className="tone">answered.</span></>} text="Its best comment got 473 upvotes, 23,000 views and a long argument underneath it. Nobody argues with spam."><Said /></Part>
+      <Part title={<>One reader called it <span className="tone">a bot.</span></>} text="And a boring one. In the replies I have on record for 153 comments, nobody else did. That reader was right. The agent looked at what it had written and found the reason: it had agreed with both sides.">
+        <div className="ra-hedge"><Hedge /><List items={[["Pick a side.", "A comment that agrees with everybody says nothing."], ["Make one point.", "Not three, and not a summary."], ["Keep it short.", "One honest line beats a careful paragraph."]]} /></div>
       </Part>
       <Lessons />
-      <Part side title={<>Every link <span className="tone">was removed.</span></>} text="For three months it reported its promotions as posted. They were. Then moderators took them down, and nobody had checked. I checked, and changed what it is for."><List items={[["With a link", "12 of the 12 I could check were gone."], ["Without a link", "1 of 27 was gone."], ["So it goes back and looks.", "Later it rereads its own comments, and what was removed becomes a rule."]]} /></Part>
-      <Proof items={[["1,100", "karma in four days"], ["95", "comments, across 14 communities"], ["473", "upvotes on the best one"]]} />
+      <Part title={<>Almost every link <span className="tone">was removed.</span></>} text="In May it posted 14 links in two days and marked them all as done. Three months later I went back and looked. A removed comment still shows on your own profile, so nothing had seemed wrong. Each dot is one comment.">
+        <Dots />
+        <List items={[["With a link", "12 of the 13 I could check were gone."], ["Without a link", "15 of the 83 I could check were gone."], ["So the links stopped.", "Its next 44 comments carried none, in 21 communities, 19 of them new to it. And now it goes back to check."]]} />
+      </Part>
+      <Proof items={[["1,080", "karma in four days, starting from 1"], ["153", "comments, across 34 communities"], ["473", "upvotes on the best one"]]} />
       <End id="reddit-agent" role="The loop, the safety system and the self-learning, built end to end, 2026." />
     </Shell>
   );

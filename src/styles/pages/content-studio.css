@@ -1,0 +1,16 @@
+/* Content Studio: the wall of covers, the four fixed headlines, the picture test, the gameplay Short */
+.cs-wall { margin-top: clamp(2.25rem, 4vw, 6rem); overflow: hidden; } .cs-wall .wall-u { margin-top: 0; rotate: none; scale: none; opacity: 1; gap: clamp(0.75rem, 1.4vw, 2rem); }
+/* five covers in the second row, six in the first: the same size in both */
+.cs-wall .wall-u div:nth-child(2) img { width: calc(var(--ww) * 5 / 6); } .cs-fixes > .pic, .cs-game > .pic { grid-column: auto; }
+.cs-fixes { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: calc(var(--gap) * 2.5); align-items: center; }
+.cs-fixes ol { display: grid; margin: 0; padding: 0; list-style: none; } .cs-fixes li { padding: clamp(1rem, 1.6vw, 2.5rem) 0; border-top: 1px solid var(--line-2); } .cs-fixes li:last-child { border-bottom: 1px solid var(--line-2); }
+.cs-fixes s { color: var(--ink-3); font-size: var(--body); line-height: 1.4; text-decoration-color: #ff5a4e; text-decoration-thickness: 2px; } .cs-fixes h3 { margin-top: 0.3em; font: 500 clamp(1.25rem, 1.8vw, 2.9rem)/1.2 var(--display); letter-spacing: -0.03em; } .cs-fixes p { margin-top: 0.4em; color: var(--ink-2); font-size: var(--small); line-height: 1.45; }
+.cs-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); } .cs-pair figure { margin: 0; } .cs-pair figure > div { overflow: hidden; aspect-ratio: 4 / 5; border-radius: clamp(0.875rem, 1.1vw, 1.75rem); } .cs-pair img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cs-band { background: linear-gradient(90deg, #7a3fd0 0 26%, #5d22b4 26% 43%, #e9dcff 43% 45%, #fff 45% 55%, #e9dcff 55% 57%, #5d22b4 57% 74%, #7a3fd0 74%); }
+.cs-pair figcaption { margin-top: clamp(0.75rem, 1vw, 1.5rem); color: var(--ink-3); font-size: var(--small); line-height: 1.45; } .cs-pair b { display: block; color: var(--ink-1); font-weight: 500; }
+.cs-game { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: calc(var(--gap) * 1.5); align-items: center; } .story .cs-game .says li { display: block; } .story .cs-game .says p { margin-top: 0.5em; } .story .cs-game > * + .says { margin-top: 0; }
+@media (max-width: 760px) {
+  .cs-wall .wall-u div:nth-child(2) img { width: calc(var(--ww) * 12.5 / 6); }
+  .cs-fixes { grid-template-columns: 1fr; gap: 2rem; } .cs-fixes .pic { width: 72%; } .cs-pair { gap: 0.875rem; }
+  .cs-game { grid-template-columns: 1fr; gap: 2rem; } .cs-game .pic { width: 66%; margin-inline: auto; }
+}

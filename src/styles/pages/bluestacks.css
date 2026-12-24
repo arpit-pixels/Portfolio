@@ -1,0 +1,8 @@
+/* BlueStacks: the result, counted in pointers */
+.bs-clicks { display: grid; gap: clamp(2.25rem, 3.4vw, 5rem); }
+.bs-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gap); align-items: center; padding-top: clamp(1.5rem, 2.4vw, 3.5rem); border-top: 1px solid var(--line-2); }
+.bs-go img { width: auto; height: clamp(2.75rem, 3vw, 4.5rem); border-radius: 0.375rem; }
+.bs-go p { margin-top: 1rem; font: 500 clamp(1.125rem, 1.45vw, 2.3rem)/1.2 var(--display); letter-spacing: -0.02em; }
+.bs-hands { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: clamp(0.4rem, 0.7vw, 1.1rem); }
+.bs-hands path { fill: var(--ink-3); } .bs-hands .is-more path { fill: var(--accent); }
+@media (max-width: 760px) { .bs-row { grid-template-columns: 1fr; gap: 1.25rem; } .bs-hands { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 0.375rem; } }

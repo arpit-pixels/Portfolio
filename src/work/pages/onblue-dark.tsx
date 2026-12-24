@@ -1,10 +1,12 @@
 // onBlue Dark: two hands in particles. Scroll closes the gap; the pointer
 // scatters them; at the touch, a spark.
 import { useRef } from "react";
+import "../../styles/pages/onblue-dark.css";
 import { Shell } from "../Shell";
 import { clamp, mix, seg, smooth, usePointer, Dots, Pin, End } from "../kit";
 import { Intro, Part, Pic, Grid, Wide, Compare, List } from "../story";
 import { Arrow, Go } from "../../router";
+import { Names } from "./onblue-dark-parts";
 
 // a: place, brightness, which hand. b.x: a number of its own. The last 70 points are the spark.
 const VERT = `
@@ -55,36 +57,37 @@ function Hands() {
   );
 }
 
-const JOBS = ["growth-agent", "robotaxi", "research-agent", "warehouse-robot", "test-agent", "delivery-drone", "cleaning-robot"];
+const JOBS = ["growth-agent", "robotaxi", "creator-agent", "warehouse-robot", "research-agent", "cleaning-robot", "test-agent", "delivery-drone"];
 export default function Page() {
   return (
     <Shell>
       <Hands />
-      <Intro facts={[["Concept", "Idea, art direction and build"], ["2026", "Before the green one"], ["Eight workers", "Drawn as one set"], ["Particles", "Drawn live, and they move when you do"]]}>
+      <Intro facts={[["Concept", "Idea, art direction and build"], ["2026", "Before the volt green site"], ["Eight workers", "Drawn as one set"], ["Particles", "Drawn live, and they move when you do"]]}>
         The first, dark version of the onBlue site: a night world where people and AI workers meet halfway. The site opens on two hands made of nothing but points of light.
       </Intro>
       <Wide film="/hero/blueai.mp4" />
-      <Part title={<>Many workers, <span className="tone">one family.</span></>} text="A robotaxi and a research tool have nothing in common. The same white shell, the same blue light and the same angle make them a team." />
+      <Part title={<>Many workers, <span className="tone">one family.</span></>} text="A robotaxi and a research tool have nothing in common. The same blue light, the same clean shapes and the same angle make them a team." />
       <Pin h={420} className="rail" draw={(p, st) => {
         const r = st.querySelector<HTMLElement>(".rail-row")!;
         r.style.transform = `translate3d(${-p * (r.scrollWidth - window.innerWidth)}px,0,0)`;
         const x = p * (r.scrollWidth - window.innerWidth);   // where each one is, worked out rather than measured after every write
         r.querySelectorAll<HTMLElement>("figure").forEach((f) => { const k = (f.offsetLeft - x + f.offsetWidth / 2) / window.innerWidth - 0.5; f.style.transform = `perspective(1200px) rotateY(${clamp(k, -1, 1) * -38}deg) scale(${1 - Math.min(0.2, Math.abs(k) * 0.22)})`; });
       }}>
-        <div className="rail-row"><p className="big">Some have hands.<br />Some have code.</p>{JOBS.map((j) => <figure key={j}><img src={`/shots/onblue-dark/${j}.webp`} alt={j.replace("-", " ")} /></figure>)}</div>
+        <div className="rail-row"><p className="big">Some have hands.<br />Some have code.</p>{JOBS.map((j) => <figure key={j}><img src={`/${j === "creator-agent" ? "c" : "shots"}/onblue-dark/${j}.webp`} alt={j.replace("-", " ")} /></figure>)}</div>
       </Pin>
-      <Part title={<>Light is not a <span className="tone">negative.</span></>} text="Turning the colours round made it look like an inverted photo. So I started again with one rule. On black, a card stands out by being lighter. On white, it has to be raised. Drag the line.">
+      <Names />
+      <Part title={<>Light is not a <span className="tone">negative.</span></>} text="My first light page looked like an inverted photo of the dark one. So I went back over it with one rule. On black, a card stands out by being lighter. On white, it has to be raised. Drag the line.">
         <Compare a="onblue-dark/dark" b="onblue-dark/light" says={["Dark", "Light"]} r="16 / 10" />
       </Part>
-      <Part title={<>Every worker owns <span className="tone">two outfits.</span></>} text="A dark screen on a white page is a black slab. So the pictures were redrawn for daylight, in the same pose, from the same camera.">
+      <Part title={<>Some workers need <span className="tone">two outfits.</span></>} text="A dark screen on a white page is a black slab. So six of the nine pictures were redrawn for daylight, in the same pose, from the same camera. The other three already worked.">
         <Grid>{["physical-ai", "growth-agent", "delivery-drone"].map((n) => <div key={n} className="span4"><Compare a={`onblue-dark/${n}-d`} b={`onblue-dark/${n}-l`} says={["Dark", "Light"]} r="1000 / 1339" /></div>)}</Grid>
       </Part>
       <Part title={<>Four tries at one <span className="tone">spark.</span></>} text="Where the fingers nearly touch, the light splits into colour. On white, that is surprisingly hard.">
         <List items={[["Red and cyan.", "It looked like a printing mistake."], ["Black and white.", "It looked like a dirty shadow."], ["Soft colour.", "Better, but blue has almost no red in it, so one copy came out black."], ["Painted.", "The colours are now drawn on purpose, not pulled out of the picture."]]} />
       </Part>
-      <Part side title={<>It never launched. It <span className="tone">grew up.</span></>} text={<>This page became the light one, and the light one became the BlueAI site that is live today. Same headline, same bones. <Go className="btn btn-ghost go-on" to="/work/blueai">See what it became <Arrow /></Go></>}>
+      <Part side title={<>It never launched. It <span className="tone">grew up.</span></>} text={<>This page stayed a concept. But open bluestacks.ai today and the first thing you read is its headline: the work economy for digital and physical AI. <Go className="btn btn-ghost go-on" to="/work/blueai">See what it became <Arrow /></Go></>}>
         <Pic n="blueai/home" full kind="site" r="16 / 10" /></Part>
-      <End id="onblue-dark" role="Concept, art direction and build, 2026." />
+      <End id="onblue-dark" role="Concept, art direction and build, 2026." link={["Visit bluestacks.ai", "https://bluestacks.ai"]} />
     </Shell>
   );
 }

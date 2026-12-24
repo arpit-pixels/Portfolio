@@ -1,0 +1,9 @@
+/* 6labs: the look that won, and the old Mac before and after */
+.sl-won::after { content: ""; position: absolute; inset: 0; border: clamp(3px, 0.28vw, 7px) solid var(--accent); border-radius: inherit; pointer-events: none; }
+.sl-race { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); } .sl-race figure { margin: 0; min-width: 0; }
+.sl-race figure > div { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: clamp(0.875rem, 1.1vw, 1.75rem); background: #e9ecf1; }
+.sl-race figcaption { margin-top: clamp(0.75rem, 1vw, 1.5rem); color: var(--ink-3); font-size: var(--small); line-height: 1.45; } .sl-race b { color: var(--ink-1); font-weight: 500; }
+.sl-go { display: flex; width: max-content; margin-top: 1.5rem; }
+@media (max-width: 760px) { .sl-race { grid-template-columns: 1fr; gap: 1.75rem; } }
+/* the caption lengths differ: keep both pictures the same height */
+.sl-looks { align-items: start; }
