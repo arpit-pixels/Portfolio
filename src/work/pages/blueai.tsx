@@ -76,7 +76,7 @@ export default function Page() {
         ]} />
       </Part>
       <Part title={<>From night <span className="tone">to day.</span></>} text="Turn the blinds: the page it came from, and the page that is live." />
-      <Pin h={PHONE ? 190 : 260} className="blinds" draw={(p, st) => {
+      <Pin pass h={260} className="blinds" draw={(p, st) => {
         st.querySelectorAll<HTMLElement>(".blind").forEach((b, i) => { b.style.transform = `rotateY(${smooth(seg(p, 0.12 + i * 0.045, 0.42 + i * 0.045)) * 180}deg)`; });
         st.querySelector<HTMLElement>(".blinds-in")!.style.transform = `rotateX(${10 - p * 10}deg) scale(${0.82 + p * 0.18})`;
       }}>

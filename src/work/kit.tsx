@@ -106,18 +106,20 @@ export function Dots({ src, vert, frag, make, each, className = "" }: { src?: st
 
 /** A scene that holds the screen while you scroll through it. draw gets 0..1.
     It follows the scroll closely and by the clock, so it feels the same at 60 and at 240 pictures a
-    second, and it is finished a little before the page lets go of it. */
-export function Pin({ h = 300, draw, className = "", children }: { h?: number; draw?: (p: number, stage: HTMLElement, t: number) => void; className?: string; children: ReactNode }) {
+    second, and it is finished a little before the page lets go of it. With `pass`, a phone does not hold it:
+    a low picture would stand in an empty screen there, so it plays while it travels up to the middle. */
+export function Pin({ h = 300, draw, className = "", pass, children }: { h?: number; pass?: boolean; draw?: (p: number, stage: HTMLElement, t: number) => void; className?: string; children: ReactNode }) {
   const track = useRef<HTMLElement>(null), stage = useRef<HTMLDivElement>(null), s = useRef(-1);
+  const free = pass && PHONE;
   useEffect(() => rests(track.current), []);
   useFrame(track, (t, dt) => {
-    const el = track.current!, room = (el.offsetHeight - window.innerHeight) * 0.94;
-    const goal = room <= 0 ? 1 : clamp(-el.getBoundingClientRect().top / room);
+    const el = track.current!, vh = window.innerHeight, room = (el.offsetHeight - vh) * 0.94, b = el.getBoundingClientRect();
+    const goal = free ? clamp((0.95 - (b.top + b.height / 2) / vh) / 0.48) : room <= 0 ? 1 : clamp(-b.top / room);
     s.current = s.current < 0 || calm() || Math.abs(goal - s.current) < 0.0002 ? goal : s.current + (goal - s.current) * (1 - Math.exp(-(dt || 8) / (TOUCH ? 28 : 55)));
     draw?.(s.current, stage.current!, t);
   });
   return (
-    <section ref={track} className={"pin " + className} style={{ height: `${h}vh` }}>
+    <section ref={track} className={"pin " + (free ? "pin--pass " : "") + className} style={{ height: free ? undefined : `${h}vh` }}>
       <div ref={stage} className="pin-stage">{children}</div>
     </section>
   );

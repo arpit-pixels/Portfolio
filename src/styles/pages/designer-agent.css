@@ -19,5 +19,5 @@
 .da-link { color: var(--accent); white-space: nowrap; } .da-link:hover { text-decoration: underline; }
 @media (max-width: 760px) {
   .da-bar { --b: calc((100vw - 2 * var(--pad) - 2rem - 6 * 0.375rem) / 7); gap: 0.375rem; } .da-bar i { border-radius: 0.6rem; } .da-bar svg { min-width: 1.1rem; } .da-check .btn { width: 100%; justify-content: center; }
-  .da-brain { grid-template-columns: 1fr; } .da-brain i + i { display: none; } .da-link { display: inline-block; padding: 0.4rem 0; }
+  .da-brain { grid-template-columns: 1fr; } .da-brain i + i { display: none; } .da-link { display: inline-block; margin: -0.75rem 0; padding: 0.75rem 0; }
 }

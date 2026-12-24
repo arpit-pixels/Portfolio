@@ -56,7 +56,7 @@ export default function Page() {
       <Part title={<>From a table <span className="tone">to a yes.</span></>} text="The old dashboard listed campaigns. The new one opens with the only thing waiting for you. Drag to compare.">
         <Compare a="onblue/app-old" b="onblue/app-home" start={38} />
         <Grid>
-          <Pic n="onblue/app-studio" pat="78% 50%" s={6} kind="site" r="16 / 10" note={<><b>Studio</b> Every video in one place. Nothing posts until you say yes.</>} />
+          <Pic n="onblue/app-studio" pat="51% 50%" s={6} kind="site" r="16 / 10" note={<><b>Studio</b> Every video in one place. Nothing posts until you say yes.</>} />
           <Pic n="onblue/app-radar" pat="38% 50%" s={6} kind="site" r="16 / 10" d={1} note={<><b>Radar</b> A rival's best video, why it works, and a button to make yours.</>} />
         </Grid>
       </Part>

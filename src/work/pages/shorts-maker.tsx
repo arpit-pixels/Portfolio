@@ -70,7 +70,7 @@ export default function Page() {
           g.style.visibility = d < -780 ? "hidden" : "visible"; g.style.zIndex = String(50 - i);
           g.style.opacity = String(clamp(1 - d / 680) * clamp((d + 420) / 260)); g.style.transform = `translate(-50%,-50%) scale(${s})`;
         });
-        const f = st.querySelector<HTMLElement>(".gates-film")!, q = smooth(seg(p, 0.8, 1)); f.style.transform = `translate(-50%,-50%) scale(${0.55 + q * 0.45})`; f.style.opacity = String(seg(p, 0.8, 0.88));
+        const f = st.querySelector<HTMLElement>(".gates-film")!, q = smooth(seg(p, 0.8, 1)); f.style.transform = `translate(-50%,-50%) scale(${0.55 + q * 0.45})`; f.style.opacity = String(seg(p, 0.85, 0.92));
       }}>
         <div className="gates-film"><Film src={`/c/maker/${F[0]}.mp4`} poster={`/c/maker/${F[0]}.webp`} /></div>
         {STEPS.map(([s, w]) => <div key={s} className="gate"><div><p className="big">{s}</p><p className="gate-why">{w}</p></div></div>)}

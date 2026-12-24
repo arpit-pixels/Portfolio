@@ -135,6 +135,13 @@
   .bit { background-size: 1100% 1200%; }
   .wins { grid-template-columns: repeat(4, 1fr); gap: 0.625rem; width: min(var(--in), 42svh); }
 
+  /* a low scene is only as tall as it needs, in the middle of the screen, so nothing empty stands around it */
+  .story .pin--pass { margin-top: 2.5rem; } .story .marks.pin--pass { margin-top: 5rem; }
+  .pin--pass .pin-stage { position: relative; height: auto; overflow: visible; } .phones .pin-stage { height: 52svh; }
+  .typed, .fold, .rail { --st: 64svh; } .typed { --st: 80svh; } .fold { --st: 56svh; }
+  :is(.typed, .fold, .rail) .pin-stage { height: var(--st); top: calc((100svh - var(--st)) / 2 + 1.5rem); overflow: visible; }
+  .ring-drum { margin-top: -21vh; }
+
   .blinds-in { width: var(--in); width: round(down, var(--in), 10px); }
   .marks img { width: min(var(--in), 58svh); }
   .work-page .slam p { font-size: clamp(2.25rem, 10.5vw, 3.5rem); }
@@ -149,8 +156,8 @@
   .slot-form { right: var(--pad); } .slot-form input { flex: 1; width: 0; }
 
   .fold img { width: min(27vw, 32svh); }
-  .fold-film { top: 58%; width: min(48vw, 22svh); }
-  .fold-say { top: 5.5rem; left: 0; right: 0; text-align: center; font-size: 2rem; }
+  .fold-film { top: 60%; width: min(44vw, 20svh); }
+  .fold-say { top: 0.5rem; transform: none; left: 0; right: 0; text-align: center; font-size: 2rem; }
   .phones img { height: 42svh; border-width: 4px; border-radius: 1.5rem; }
   /* the card hangs under the header and its picture gives way on a short phone; the file shows the newest rule */
 }

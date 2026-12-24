@@ -62,7 +62,7 @@ export default function Page() {
       <Part side flip title={<>Then get out of <span className="tone">the way.</span></>} text="Press it, and the game is running in the same tab. No launcher. No second screen.">
         <Pic n="nowgg/running" pat="50% 50%" kind="site" r="16 / 10" /></Part>
       <Part title={<>Browse, pick, <span className="tone">play.</span></>} text="The same steps in one hand. The circles stay, the shelf gets narrower, and the button gets closer to your thumb." />
-      <Pin h={220} className="phones" draw={(p, st, t) => {
+      <Pin pass h={220} className="phones" draw={(p, st, t) => {
         st.querySelectorAll<HTMLElement>("img").forEach((e, i) => { const n = i - 0.5, k = smooth(seg(p, -0.3 + i * 0.05, 0.14 + i * 0.05)), z = seg(p, 0.6, 1); e.style.transform = `translate(-50%,-50%) perspective(1300px) translate3d(${mix(0, n * 25, k)}vw,${mix(90, 0, k) - z * (i + 1) * 3 + Math.sin(t / 1300 + i) * 0.8}vh,0) rotateY(${mix(0, n * -20, k)}deg) rotateZ(${n * k * 4}deg)`; });
       }}>{["p-home", "p-game"].map((n) => <img key={n} src={`/c/nowgg/${n}.webp`} alt="" />)}</Pin>
       <Part side title={<>A thousand games, <span className="tone">one frame.</span></>} text="The page around the game stays dark and quiet, and nothing in it moves from one game to the next. The game brings the colour.">

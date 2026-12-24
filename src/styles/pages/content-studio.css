@@ -11,6 +11,6 @@
 .cs-game { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: calc(var(--gap) * 1.5); align-items: center; } .story .cs-game .says li { display: block; } .story .cs-game .says p { margin-top: 0.5em; } .story .cs-game > * + .says { margin-top: 0; }
 @media (max-width: 760px) {
   .cs-wall .wall-u div:nth-child(2) img { width: calc(var(--ww) * 12.5 / 6); }
-  .cs-fixes { grid-template-columns: 1fr; gap: 2rem; } .cs-fixes .pic { width: 72%; } .cs-pair { gap: 0.875rem; }
+  .cs-fixes { grid-template-columns: 1fr; gap: 2rem; } .cs-pair { gap: 0.875rem; }
   .cs-game { grid-template-columns: 1fr; gap: 2rem; } .cs-game .pic { width: 66%; margin-inline: auto; }
 }

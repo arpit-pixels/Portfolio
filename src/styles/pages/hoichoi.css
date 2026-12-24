@@ -18,5 +18,6 @@
 
 @media (max-width: 760px) {
   .doors { grid-template-columns: 1fr; gap: 2rem; } .doors figure { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.125rem; align-items: center; } .doors figcaption { margin: 0; font-size: 1rem; }
-  .monday { aspect-ratio: 1 / 1; } .monday p { font-size: 0.9375rem; } .monday p span { max-width: 8.5rem; text-align: center; }
+  .story .hc-plans .pic--site .pic-in.pic-in { aspect-ratio: 8 / 7 !important; }
+  .monday { aspect-ratio: 1 / 1; } .monday p { font-size: 0.9375rem; } .monday p span { max-width: 6.5rem; text-align: center; }
 }

@@ -12,7 +12,7 @@ function Seam({ a, b, h = 420 }: { a: string; b: string; h?: number }) {
   const box = useRef<HTMLDivElement>(null), ptr = usePointer(box), x = useRef(0.3);
   return (
     <Pin h={h} className="seam" draw={(p, st, t) => {
-      const w = box.current!.clientWidth, h = box.current!.clientHeight, g = ptr.current.inside ? ptr.current.x / w : 0.3 + Math.sin(t / 1500) * 0.1;
+      const w = box.current!.clientWidth, h = box.current!.clientHeight, g = ptr.current.inside ? ptr.current.x / w : (PHONE ? 0.44 : 0.3) + Math.sin(t / 1500) * 0.1;
       x.current += (g - x.current) * 0.1;
       const cut = x.current * w, over = st.querySelector<HTMLElement>(".seam-old")!, back = over.firstElementChild as HTMLElement;
       // the old site slides under a window that slides the other way: nothing is laid out or painted again
@@ -37,7 +37,7 @@ export default function Page() {
       <Intro facts={[["Product designer", "Homepage, game pages, feature pages"], ["2020 to 2021", "Shipped"], ["500M+ users", "And 1B+ downloads, platform wide"], ["About 18%", "More clicks on download"]]}>
         BlueStacks lets you play phone games on a computer. The site sold it like a machine: speed, memory, Android versions. But nobody wakes up wanting an emulator. They want the game.
       </Intro>
-      <Part side title={<>From “6x faster” to <span className="tone">“play.”</span></>} text="The old headline compared it to a phone. The new one says what you get, and the first button gets you there. Games by category come next, because the next question is always: what else is there?">
+      <Part side title={<>From <span className="nb">“6x faster”</span> to <span className="tone">“play.”</span></>} text="The old headline compared it to a phone. The new one says what you get, and the first button gets you there. Games by category come next, because the next question is always: what else is there?">
         <Glide n="bluestacks/home-after" r="4 / 5" alt="The new homepage, top to bottom" note="The page as it is today. Mac and cloud play came later, from the team." />
       </Part>
       <Part title={<>Four kinds of people. <span className="tone">One front page.</span></>} text="Only one of them reads specs. So the game leads, and the features sit further down for the people who look for them.">

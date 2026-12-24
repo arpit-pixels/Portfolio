@@ -19,13 +19,13 @@ export default function Page() {
         AI can draw a screen in a minute. It just has no taste. So I built an agent that works the way a junior designer does: it tries, I correct it, and every correction becomes a rule it can read next time.
       </Intro>
       <Part title={<>Try. Check. <span className="tone">Remember.</span></>} text="The loop runs every session, on every screen."><List items={[["It reads first.", "The taste file, the past decisions, and what it learned last time."], ["It builds, then marks its own work.", "Eight checks, from spacing to one main button per screen. I look last."], ["It writes the lesson down.", "My correction becomes a rule, with the reason beside it."]]} /></Part>
-      <Pin h={210} className="marks" draw={(p, st) => {
+      <Pin pass h={210} className="marks" draw={(p, st) => {
         const left = Math.round(22 - 16 * seg(p, 0.15, 0.75));
         st.querySelectorAll<HTMLElement>(".mark").forEach((m, i) => { m.style.transform = `translate(-50%,-50%) scale(${i < left ? 1 : 0})`; });
         say(st.querySelector(".marks-n")!, String(left));
       }}>
         <img src={PHONE ? "/m/shots/wsup/profile.webp" : "/shots/wsup/profile-desktop.webp"} alt="" />
-        {[...Array(22)].map((_, i) => <i key={i} className="mark" style={{ left: `${14 + rnd(i) * 72}%`, top: `${PHONE ? 34 + rnd(i + 40) * 26 : 18 + rnd(i + 40) * 64}%` }} />)}
+        {[...Array(22)].map((_, i) => <i key={i} className="mark" style={{ left: `${14 + rnd(i) * 72}%`, top: `${PHONE ? 12 + rnd(i + 40) * 74 : 18 + rnd(i + 40) * 64}%` }} />)}
         <p className="big da-count"><span><b className="marks-n">22</b> corrections</span><small>One screen, over four sessions.</small></p>
       </Pin>
       <Part title={<>What it drew, once it <span className="tone">knew.</span></>} text="Real screens of a real product, in code, from the same parts a person would use.">
