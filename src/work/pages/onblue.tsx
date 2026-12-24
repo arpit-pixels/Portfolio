@@ -2,13 +2,14 @@
 import { useRef } from "react";
 import { Shell } from "../Shell";
 import { mix, seg, smooth, calm, useFrame, usePointer, Draw, Pin, Film, Open, End } from "../kit";
-import { Intro, Part, Pic, Grid, Phones, Quote, List } from "../story";
-import { TOUCH } from "../../phone";
+import { Intro, Part, Pic, Grid, Phones, Quote, List, Proof, Compare } from "../story";
+import { PHONE, TOUCH } from "../../phone";
 import { theme } from "../../theme/theme";
 import { Ugc } from "./onblue-ugc";
-import { RingLab } from "../tries";
+import { RingLab, Tries } from "../tries";
 
 const FILMS = ["ferris-wheel-operator-midnight", "dragon-finally-naps", "pm-talking-pc", "hot-air-balloon-dawn", "comet-every-40-years", "pm-ai-drama-cat", "penguin-dad-polar-night", "clock-tower-keeper", "pm-price-counter", "frog-choir-night-concert", "pirate-captain-perfect-sailor", "aquarium-night-diver", "dj-last-set-4am", "pm-ai-micro-horror"];
+const RUN = PHONE ? "onblue/run-m" : "onblue/run";   // a phone gets the phone screens
 
 function Ring() {
   const box = useRef<HTMLDivElement>(null), drum = useRef<HTMLDivElement>(null), ptr = usePointer(box);
@@ -37,9 +38,28 @@ export default function Page() {
     <Shell>
       <Open title={<>Step inside the <span className="tone">ring.</span></>} hint="The website for onBlue, UGC marketing that runs itself. Drag to spin it." link={["Visit onblue.ai", "https://onblue.ai"]}><Ring /></Open>
       <Intro facts={[["Lead designer", "Website, brand and product"], ["2026", "Live"], ["Brands", "Who it has to convince"], ["One accent", "Green, and only where it counts"]]}>
-        onBlue is UGC marketing that runs itself. It makes the videos, creators post them, and the views come in. I designed the site that sells it and the product behind the sign in. That part is private, so here is the site.
+        onBlue is UGC marketing that runs itself. It makes the videos, creators post them, and the views come in. I designed the site that sells it and the product behind the sign in. The coffee shop in these screens is made up.
       </Intro>
+      <Part title={<>Every version asked <span className="tone">for less.</span></>} text="Brands wanted views. What they kept getting was more work. So each round, I took something off their plate.">
+        <List items={[["Bring a video.", "The first version still asked a brand for a video, a budget and dates. I got the form down to six fields. It was still a form."], ["Bring a plan.", "Next they picked a campaign type and watched a table. The homepage felt new. Behind the sign in, it felt like any other tool."], ["Bring a link.", "Now onBlue reads your website and does the rest. You buy one thing: views."]]} />
+      </Part>
       <Ugc />
+      <Part title={<>One link in. <span className="tone">A plan out.</span></>} text="Your report is built in front of you, one step at a time. Everything it learns about your brand stays beside it, ready for you to correct.">
+        <Tries r={PHONE ? "5 / 7" : undefined} items={[
+          { n: RUN + 1, name: "It reads your site", why: "And says back what you sell, in one sentence. Wrong? Fix it right there." },
+          { n: RUN + 2, name: "It finds your rivals", why: "Drop the ones that do not fit. Add the ones it missed." },
+          { n: RUN + 3, name: "It sees what wins", why: "One answer first, big. The full list sits under it." },
+          { n: RUN + 4, name: "It brings ideas", why: "Each one pairs a person with a kind of video that already works." },
+          { n: RUN + 5, name: "You get a report", why: "And one next step, not five.", won: true },
+        ]} />
+      </Part>
+      <Part title={<>From a table <span className="tone">to a yes.</span></>} text="The old dashboard listed campaigns. The new one opens with the only thing waiting for you. Drag to compare.">
+        <Compare a="onblue/app-old" b="onblue/app-home" start={38} />
+        <Grid>
+          <Pic n="onblue/app-studio" pat="78% 50%" s={6} kind="site" r="16 / 10" note={<><b>Studio</b> Every video in one place. Nothing posts until you say yes.</>} />
+          <Pic n="onblue/app-radar" pat="38% 50%" s={6} kind="site" r="16 / 10" d={1} note={<><b>Radar</b> A rival's best video, why it works, and a button to make yours.</>} />
+        </Grid>
+      </Part>
       <Part title={<>The videos <span className="tone">do the selling.</span></>} text="No stock photos and no promises. The first thing you see is the work, turning in a ring.">
         <Grid>
           <Pic n="onblue/home" pat="50% 50%" kind="site" r="16 / 9.4" />
@@ -60,13 +80,17 @@ export default function Page() {
         <p className="big flood-a">One colour.</p>
         <p className="big flood-b">So you know where to press.</p>
       </Pin>
-      <Quote who="Rosen Sharma, CEO, BlueStacks">“The onBlue website is the best design I have seen in the past <span className="tone">15 years</span> of BlueStacks. It's exceptional work.”</Quote>
       <Part side title={<>Say it <span className="tone">out loud.</span></>} text="Every visitor is already comparing you with something. So the page does it for them: an agency, doing it yourself, a marketplace, an AI tool. One table, four tabs.">
         <Pic n="onblue/compare" full kind="site" r="16 / 10" /></Part>
       <Part title={<>What I took <span className="tone">out.</span></>}>
         <List items={[["Blue.", "The brand was born blue, with a serif in the headline. One green on black and white did the same job, and people could find the button."], ["A guess at your views.", "Nobody can promise a number. So the design stopped hinting at one."], ["Reflections.", "They looked lovely under every film. Without them the ring went from 50 frames a second to 130."]]} />
       </Part>
-      <Part title={<>Built for the <span className="tone">thumb.</span></>} text="Every section has its own phone layout. The ring still turns, the table still compares, and the button is always one thumb away."><Phones n={["onblue/m1", "onblue/m2", "onblue/m3"]} alt="onBlue on a phone" /></Part>
+      <Part title={<>Then I invited <span className="tone">the doubters.</span></>} text="Four AI reviewers, each playing a different brand: a beauty label, a game studio, a global company and a candle maker. None of them said yes. So I fixed what stopped them, and asked fresh eyes to look again." />
+      <Proof items={[["124", "notes on what got in their way"], ["41", "real problems behind them"], ["41", "fixed in the design"]]} />
+      <Part title={<>Built for the <span className="tone">thumb.</span></>} text="The site and the product each have their own phone layout. The ring still turns, and a yes is one thumb away."><Phones n={["onblue/app-m1", "onblue/m1", "onblue/app-m2"]} alt="onBlue on a phone" /></Part>
+      <Part title={<>And the views <span className="tone">rolled in.</span></>} text="It takes a whole team to get here. My part was the design, and some of the videos." />
+      <Proof items={[["1.4M+", "views across onBlue campaigns since October"], ["100K", "views for one brand in its first seven days"], ["830K", "on the first campaign. The goal was 750K"]]} />
+      <Quote who="Rosen Sharma, CEO, BlueStacks">“The onBlue website is the best design I have seen in the past <span className="tone">15 years</span> of BlueStacks. It's exceptional work.”</Quote>
       <End id="onblue" role="Website, brand and the whole signed-in product, 2026." link={["Visit onblue.ai", "https://onblue.ai"]} />
     </Shell>
   );
