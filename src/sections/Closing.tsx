@@ -37,7 +37,7 @@ export function Footer() {
     <footer className="foot">
       <Night />
       <div className="wrap"><div className="foot-name"><div className="foot-word" aria-hidden="true">Arpit Yadav</div></div><div className="foot-in">
-        <p className="foot-note">Designed and built by Arpit Yadav, with Claude Code. Gurugram, India.</p>
+        <p className="foot-note">Designed and built by Arpit Yadav. Gurugram, India.</p>
         <nav className="foot-links">
           <Mail />
           {LINKS.map(([n, h]) => <a key={n} href={h} target="_blank" rel="noreferrer">{n}</a>)}
