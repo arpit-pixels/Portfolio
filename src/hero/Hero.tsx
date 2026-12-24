@@ -53,12 +53,12 @@ export function Hero() {
 
       <div className="hero-copy wrap">
         <h1 className="hero-h1">
-          <span className="hero-line">Five rounds of layoffs.</span>
-          <span className="hero-line">36 designers became <span className="tone">one.</span></span>
+          <span className="hero-line">5 rounds of layoffs in 5 years.</span>
+          <span className="hero-line">I’m the designer <span className="tone">they kept.</span></span>
         </h1>
         <p className="hero-lede">
-          A team of 500+ is now about 100, and I am the only designer left. So I design the product,
-          build the agents, ship the websites and make the videos.
+          <strong>I’m Arpit Yadav, Lead Product Designer at BlueStacks.</strong> 36 designers became one, so I design
+          the products, build the AI agents, ship the websites and make the videos.
         </p>
         <div className="hero-actions">
           <a className="btn btn-volt" href="#work">See the work <Arrow /></a>

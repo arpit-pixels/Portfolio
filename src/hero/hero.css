@@ -70,10 +70,11 @@
 .hero-line:nth-child(1) { animation-delay: 0.45s; }
 .hero-line:nth-child(2) { animation-delay: 0.58s; }
 .hero-lede {
-  margin-top: 1.25rem; max-width: 44rem;
+  margin-top: 1.25rem; max-width: 48rem; text-wrap: balance;
   font-size: clamp(max(1rem, 13px), 1.3vw, 1.1875rem); line-height: 1.5; color: var(--ink-3);
   animation: hero-up 1s var(--ease) both 0.72s;
 }
+.hero-lede strong { color: var(--ink-1); font-weight: 500; }
 .hero-actions { display: flex; gap: 0.75rem; margin-top: 1.75rem; animation: hero-up 1s var(--ease) both 0.84s; }
 @keyframes hero-up { from { opacity: 0; transform: translateY(1.25rem); } }
 
