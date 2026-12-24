@@ -4,8 +4,8 @@
 // at a time, nothing ever overlaps. Everything is set straight on the elements
 // (a transform and an opacity each), so nothing re-renders while you scroll.
 // It never stops half way: let go or turn back between two voices and it settles on a
-// whole one. It never rewinds either: turn back and the voice you were on stays, and
-// leave by the top before hearing one and it is ready to start again. Once you have gone
+// whole one. It never rewinds either: turn back and all the voices gather in the same
+// window. Leave by the top before hearing one and it is ready to start again. Once you have gone
 // past, scrolling back finds all the voices together in the same window. A reload
 // starts the flight again.
 import { useEffect, useRef, useState } from "react";
@@ -157,7 +157,7 @@ function Flight({ onHeard }: { onHeard: () => void }) {
     const ro = new ResizeObserver(measure);
     voices.forEach((v) => ro.observe(v.box)); ro.observe(document.documentElement);
 
-    let raf = 0, on = false, t = -1, spent = 0, last = 0, idle = 0, most = 0, below = false, cam = 0, px = 0, py = 0, sx = 0, sy = 0, was = -1, moving = 0;
+    let raf = 0, on = false, t = -1, spent = 0, last = 0, idle = 0, most = 0, below = false, cam = 0, px = 0, py = 0, sx = 0, sy = 0, was = -1, moving = 0, peak = 0, touching = false;
     const frame = (now: number) => {
       raf = 0;
       if (!on) return;
@@ -166,11 +166,15 @@ function Flight({ onHeard }: { onHeard: () => void }) {
       if (t < 0) below = here > END * 0.9;            // first met from below (a reload further down): it plays backwards
       if (below && here < FIRST) { below = false; most = 0; }
       if (Math.abs(here - was) > 0.001) { moving = now; was = here; }
+      peak = Math.max(peak, here);                      // how far the hand has really gone; the words may be ahead of it
       const held = now - moving > 220;                  // the scroll has stopped
       most = below ? here : Math.max(most, here);
       let goal = most;
       if (below) goal = held ? whole(here, -1) : here;
-      else if (here < most - 0.02) goal = whole(most, 0);          // turned back
+      else if (here < peak - 0.02) {                              // turned back: hold a whole voice, and once the hand rests bring all five
+        goal = whole(most, 0);
+        if (held && !touching && here < peak - 0.3 && t > FIRST + GATHER - 0.02) { join(); return; }
+      }
       else if (held) goal = most = Math.max(most, whole(most, 1));
       t = t < 0 ? goal : t + (goal - t) * (held ? 0.07 : 0.12);   // glides after the scroll
       sx += (px - sx) * 0.05; sy += (py - sy) * 0.05;
@@ -206,27 +210,41 @@ function Flight({ onHeard }: { onHeard: () => void }) {
     // and move the scroll by exactly what the page lost, so nothing on screen shifts
     const swap = () => {
       if (on) return;
-      if (spent < 3500 || t < FIRST + GATHER - 0.01) {
-        if (el.getBoundingClientRect().top > 0) { t = -1; most = 0; below = false; }   // left by the top: ready to start again
+      const box = el.getBoundingClientRect(), past = box.bottom <= 0;
+      // a jump straight over it does not count as heard
+      if (past ? spent < 400 : spent < 1200 || t < FIRST + GATHER - 0.02) {
+        if (box.top > 0) { t = -1; most = 0; peak = 0; below = false; }   // left by the top: ready to start again
         return;
       }
       heard = true;
-      const root = document.documentElement, next = el.nextElementSibling as HTMLElement, past = el.getBoundingClientRect().bottom <= 0;
+      const root = document.documentElement, next = el.nextElementSibling as HTMLElement;
       root.style.overflowAnchor = "none";
       const before = next.getBoundingClientRect().top;
       flushSync(onHeard);
       if (past) window.scrollBy({ top: next.getBoundingClientRect().top - before, behavior: "instant" });
       requestAnimationFrame(() => { root.style.overflowAnchor = ""; });
     };
+    // turned back in the middle: the same window, now with everybody in it
+    const join = () => {
+      heard = true; on = false;
+      const top = el.getBoundingClientRect().top + window.scrollY, root = document.documentElement;
+      root.style.overflowAnchor = "none";
+      flushSync(onHeard);
+      window.scrollTo({ top, behavior: "instant" });
+      requestAnimationFrame(() => { root.style.overflowAnchor = ""; });
+    };
+    const touch = (e: TouchEvent) => { touching = e.touches.length > 0; };
+    const touches = ["touchstart", "touchend", "touchcancel"] as const;
+    touches.forEach((n) => window.addEventListener(n, touch, { passive: true }));
     const rest = () => { clearTimeout(idle); if (!on) idle = window.setTimeout(swap, 140); };
     window.addEventListener("scroll", rest, { passive: true });
     const io = new IntersectionObserver(([en]) => { on = en.isIntersecting; last = 0; if (on && !raf) raf = requestAnimationFrame(frame); else rest(); });
     io.observe(el);
-    return () => { on = false; cancelAnimationFrame(raf); clearTimeout(idle); window.removeEventListener("scroll", rest); io.disconnect(); ro.disconnect(); window.removeEventListener("pointermove", move); };
+    return () => { on = false; cancelAnimationFrame(raf); clearTimeout(idle); window.removeEventListener("scroll", rest); touches.forEach((n) => window.removeEventListener(n, touch)); io.disconnect(); ro.disconnect(); window.removeEventListener("pointermove", move); };
   }, []);
 
   return (
-    <section ref={track} className="voices" id="voices" style={{ height: `${Math.round(END * (PHONE ? 84 : 110) + 100)}vh` }}>
+    <section ref={track} className="voices" id="voices" style={{ height: `${Math.round(END * (PHONE ? 42 : 50) + 100)}vh` }}>
       <div className="voices-stage">
         <canvas className="voices-sky" ref={sky} aria-hidden="true" />
         <div className="voice"><h2 className="voice-big"><Words text="Step into what people say." hit="say." /></h2></div>
