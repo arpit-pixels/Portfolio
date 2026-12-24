@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { World } from "./theme/World";
 import { Visitor } from "./theme/Visitor";
 import { Enter } from "./theme/Enter";
+import { Ask } from "./theme/Ask";
 import { Router } from "./router";
 import { Header } from "./sections/Header";
 import { Hero } from "./hero/Hero";
@@ -40,5 +41,5 @@ function Home() {
 }
 
 export default function App() {
-  return <><Router home={Home} /><World /><Visitor /><Enter /></>;
+  return <><Router home={Home} /><World /><Visitor /><Ask /><Enter /></>;
 }

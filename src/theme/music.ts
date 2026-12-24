@@ -94,7 +94,6 @@ addEventListener("focus", () => { if (s.on) back(); }, at);
 
 export const useSound = () => useSyncExternalStore((f) => { heard.add(f); return () => heard.delete(f); }, () => s);
 export const useMusic = () => useSound().on;
-export const switchedOff = () => !s.want;
 /** the beat being heard right now, counted from the start of the track, or -1 while nothing plays */
 export const beat = () => (now && ctx ? Math.max(-1, ((ctx.currentTime - now.t0 - (ctx.outputLatency || 0)) * TRACK[now.id][0]) / 60) : -1);
 /** what is sounding, low notes first, 0 to 255 each; the volume does not change it */

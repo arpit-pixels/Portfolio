@@ -42,7 +42,7 @@ export function Hero() {
         <div className="hero-spot" aria-hidden="true" />
         <div className="hero-floor" aria-hidden="true" />
         <Wave />
-        {th.id === "volt" && <Cats />}
+        <Cats />
         <canvas className="hero-me" ref={me} role="img" aria-label="Arpit Yadav" />
         <div className="hero-foot" aria-hidden="true" />
       </div>

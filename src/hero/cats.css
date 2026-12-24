@@ -27,3 +27,12 @@
   .cats--xmas .cat[data-side="l"] .cat-says.cat-says { right: 42%; }   /* and of the bobble on his hat */
   .cat .cat-says { font-size: 15px; }
 }
+/* "Music?" away from the hero: up out of the corner, a tilt of the head, and down again */
+.ask { position: fixed; right: max(1.5rem, env(safe-area-inset-right)); bottom: 0; z-index: 40; width: clamp(7rem, 11vw, 11rem); cursor: pointer; transform-origin: 50% 100%; animation: ask 9s linear both; }
+.ask img { display: block; width: 100%; height: auto; }
+.ask span { position: absolute; right: 62%; bottom: 88%; padding: 0.5rem 0.75rem; border-radius: 0.875rem 0.875rem 0.1875rem; background: var(--accent); color: var(--on-accent); font: 600 max(1.0625rem, 15px)/1 var(--font); white-space: nowrap; }
+@keyframes ask {
+  0%, 100% { transform: translateY(135%); } 6% { transform: translateY(-3%); animation-timing-function: ease-in-out; } 9%, 94% { transform: none; animation-timing-function: ease-in-out; }
+  28% { transform: rotate(-5deg); animation-timing-function: ease-in-out; } 48% { transform: rotate(4deg); animation-timing-function: ease-in-out; } 70% { transform: rotate(-4deg); animation-timing-function: ease-in-out; }
+}
+@media (prefers-reduced-motion: reduce) { .ask { animation: none; } }
