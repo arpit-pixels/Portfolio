@@ -101,4 +101,3 @@
 .quote { margin-top: var(--between); margin-bottom: 0; } .quote p { max-width: 14em; font: 500 clamp(2.25rem, 5.4vw, 8.75rem)/1.02 var(--display); letter-spacing: var(--tr-display); text-wrap: balance; } .quote cite { display: block; margin-top: clamp(1.25rem, 2vw, 3rem); color: var(--ink-2); font: 400 var(--body)/1.4 var(--font); }
 @media (max-width: 760px) { .mark { width: 2.5rem; height: 2rem; border-width: 3px; } }
 .tunnel-say { width: fit-content; margin-inline: auto; padding: 0.2em 0.6em; border-radius: 0.4em; background: var(--bg); }
-.story .foot-word { font-size: calc(var(--cols) / 4.75); }

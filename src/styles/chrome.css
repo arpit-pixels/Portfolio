@@ -29,18 +29,19 @@
 @media (max-width: 560px) { .closing-actions .btn { width: 100%; font-size: max(0.875rem, 12.5px); } }
 
 .foot { position: relative; padding-top: 2.5rem; overflow: clip; border-top: 1px solid var(--line); }
-.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; color: var(--ink-3); font-size: max(0.875rem, 12.5px); }
+.foot-in { padding: 1.75rem 0 2.25rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; color: var(--ink-3); font-size: max(0.875rem, 12.5px); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .foot-links a, .foot-links > button { transition: color 0.2s; }
 .foot-links a:hover, .foot-links > button:hover { color: var(--accent); }
+.foot-name { container-type: inline-size; }   /* the name is as wide as the line under it */
 .foot-word {
-  margin: 2.5rem 0 0;
-  font: 600 clamp(4rem, 17.4vw, 22rem)/0.8 var(--font);
-  letter-spacing: -0.06em; white-space: nowrap; text-align: center;
+  margin: 0 -0.2em 0 -0.02em;   /* room on the right, or the y loses its edge */
+  font: 600 calc(100cqw / 4.78)/0.8 var(--font);
+  letter-spacing: -0.06em; white-space: nowrap; text-align: left;
   color: var(--surface-2);
   background: linear-gradient(180deg, #2a2a26 0%, var(--bg) 92%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  user-select: none; pointer-events: none; position: relative; left: -0.03em;
+  user-select: none; pointer-events: none;
 }
 
 /* the night desk: a tiny picture shown at whole-pixel size, and its tools */

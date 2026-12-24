@@ -36,7 +36,7 @@ export function Footer() {
   return (
     <footer className="foot">
       <Night />
-      <div className="wrap foot-in">
+      <div className="wrap"><div className="foot-name"><div className="foot-word" aria-hidden="true">Arpit Yadav</div></div><div className="foot-in">
         <p className="foot-note">Designed and built by Arpit Yadav, with Claude Code. Gurugram, India.</p>
         <nav className="foot-links">
           <Mail />
@@ -44,8 +44,7 @@ export function Footer() {
           <Resume />
           <Go to="/#top">Home</Go>
         </nav>
-      </div>
-      <div className="foot-word" aria-hidden="true">Arpit Yadav</div>
+      </div></div>
     </footer>
   );
 }

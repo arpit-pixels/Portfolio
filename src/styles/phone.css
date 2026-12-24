@@ -94,7 +94,6 @@
   .foot { padding-top: 3rem; } .foot-in { gap: 1.5rem; }
   .foot-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem 0; width: 100%; font-size: 1rem; }
   .foot-links > :not(dialog) { display: flex; align-items: center; min-height: 2.75rem; min-width: 4rem; }
-  .foot-word { margin-top: 2.5rem; font-size: 15.4vw; }
   .cv-in { gap: 1rem; }
 
   /* ---- project pages ---- */
