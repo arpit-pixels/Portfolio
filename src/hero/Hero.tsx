@@ -1,3 +1,4 @@
+import { Arrow } from "../router";
 import { useEffect, useRef } from "react";
 import { mountRing, type Slide } from "./ring";
 import { mountPortrait } from "./portrait";
@@ -18,11 +19,6 @@ const SLIDES: Slide[] = [
   { name: "onBlue Dark", url: "concept", poster: "/hero/blueai.jpg", video: "/hero/blueai.mp4", hold: 4200 },
 ].map((s) => ({ ...s, poster: lite(s.poster), video: lite(s.video) }));
 
-const Arrow = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
-  </svg>
-);
 
 export function Hero() {
   const stage = useRef<HTMLDivElement>(null);
@@ -61,7 +57,7 @@ export function Hero() {
           the products, build the AI agents, ship the websites and make the videos.
         </p>
         <div className="hero-actions">
-          <a className="btn btn-volt" href="#work">See the work <Arrow /></a>
+          <a className="btn btn-volt" href="#work">See the work <Arrow to="down" /></a>
           <Resume className="btn btn-ghost" />
         </div>
       </div>

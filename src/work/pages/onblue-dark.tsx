@@ -83,7 +83,7 @@ export default function Page() {
         <Grid>{["physical-ai", "growth-agent", "delivery-drone"].map((n) => <div key={n} className="span4"><Compare a={`onblue-dark/${n}-d`} b={`onblue-dark/${n}-l`} says={["Dark", "Light"]} r="1000 / 1339" /></div>)}</Grid>
       </Part>
       <Part title={<>One spark, <span className="tone">painted by hand.</span></>} text="Where the fingers nearly touch, the light splits into colour. On white that is surprisingly hard, so I drew every colour on purpose." />
-      <Part side title={<>The idea <span className="tone">lives on.</span></>} text={<>Open bluestacks.ai today and the first thing you read is this headline: the work economy for digital and physical AI. <Go className="btn btn-ghost go-on" to="/work/blueai">See what it became <Arrow /></Go></>}>
+      <Part side title={<>The idea <span className="tone">lives on.</span></>} text={<>Open bluestacks.ai today and the first thing you read is this headline: the work economy for digital and physical AI. <Go className="btn btn-ghost go-on" to="/work/blueai">See what it became <Arrow to="next" /></Go></>}>
         <Pic n="blueai/home" full kind="site" r="16 / 10" /></Part>
       <End id="onblue-dark" role="Concept, art direction and build, 2026." link={["Visit bluestacks.ai", "https://bluestacks.ai"]} />
     </Shell>

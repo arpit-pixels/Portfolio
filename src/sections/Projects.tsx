@@ -39,7 +39,7 @@ function Tile({ p, i }: { p: Project; i: number }) {
       <div className="tile-text">
         <div className="tile-top">
           <h3 className="tile-name">{p.name}</h3>
-          <span className="tile-go" aria-hidden="true"><Arrow /></span>
+          <span className="tile-go" aria-hidden="true"><Arrow to="next" /></span>
         </div>
         <p className="tile-line">{p.line}</p>
         <p className="tile-meta">{p.kind}{p.year ? `, ${p.year}` : ""}</p>

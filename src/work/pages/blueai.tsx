@@ -122,7 +122,7 @@ export default function Page() {
       </Part>
       <Part title={<>I did not hand it over. <span className="tone">I shipped it.</span></>} text="No file of drawings for somebody else to build. I made the redesign in the real code of the site, with Claude Code. It went through the same checks as every other change, and was merged on 11 December 2026." />
       <Proof items={[["42", "files changed, in one go"], ["1,334", "code checks passed with my design in place"], ["259", "browser tests of the whole site, all passed"]]} />
-      <Part title={<>The site is the door. <span className="tone">The app is the room.</span></>} text={<>The agent itself lives in a desktop app. That is its own story.<Go to="/work/blueai-app" className="btn btn-ghost go-on">See the BlueAI app <Arrow /></Go></>} />
+      <Part title={<>The site is the door. <span className="tone">The app is the room.</span></>} text={<>The agent itself lives in a desktop app. That is its own story.<Go to="/work/blueai-app" className="btn btn-ghost go-on">See the BlueAI app <Arrow to="next" /></Go></>} />
       <End id="blueai" role="Redesign of the homepage, application, dashboard, cash out and Studio, 2026." link={["Visit bluestacks.ai", "https://bluestacks.ai"]} more={["See Studio", "https://bluestacks.ai/studio"]} />
     </Shell>
   );

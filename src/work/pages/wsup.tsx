@@ -128,7 +128,7 @@ export default function Page() {
       <Part title={<>One system held it <span className="tone">together.</span></>} text="Tokens, components and patterns, written down in a live style guide so designers, engineers and AI agents all build the same thing.">
         <Grid><Pic n="wsup/tokens" pat="35% 0" s={6} kind="site" r="16 / 10" at="0 0" note={<b>Colours</b>} /><Pic n="wsup/components" pat="35% 0" s={6} kind="site" r="16 / 10" at="0 0" d={1} note={<b>Components</b>} /></Grid>
       </Part>
-      <Part side title={<>Then I taught it to an <span className="tone">agent.</span></>} text={<>With every rule written down, an AI could learn them. My Designer Agent studied this system and drew real WSUP screens from it. Hours of work became minutes.<Go to="/work/designer-agent" className="btn btn-ghost go-on">Meet the Designer Agent <Arrow /></Go></>}>
+      <Part side title={<>Then I taught it to an <span className="tone">agent.</span></>} text={<>With every rule written down, an AI could learn them. My Designer Agent studied this system and drew real WSUP screens from it. Hours of work became minutes.<Go to="/work/designer-agent" className="btn btn-ghost go-on">Meet the Designer Agent <Arrow to="next" /></Go></>}>
         <Pic n="wsup/agent" pat="50% 0" kind="site" r="16 / 10" note={<><b>Drawn by the agent</b> Swipe to pick your first chat.</>} />
       </Part>
       <Quote who="Ashish Pathak, Product Manager, WSUP.ai">Architects agentic workflows that <span className="tone">actually ship.</span></Quote>

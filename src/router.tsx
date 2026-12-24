@@ -69,8 +69,10 @@ export function Go({ to, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAn
     onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(to); }} />;
 }
 
-export const Arrow = () => (
-  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+// where a press leads: out = another site, next = another page here, down = further down this page
+const WAY = { out: "M4.5 11.5 11.5 4.5M5.5 4.5h6v6", next: "M3 8h10M8.75 3.75 13 8l-4.25 4.25", down: "M8 3v10M3.75 8.75 8 13l4.25-4.25" };
+export const Arrow = ({ to = "out" }: { to?: keyof typeof WAY }) => (
+  <svg className={`way-${to}`} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={WAY[to]} />
   </svg>
 );

@@ -22,7 +22,7 @@ export function Closing() {
           <i className="closing-rim" aria-hidden="true" />
           <h2 className="closing-title">One designer did all of this.<br />Imagine what your team gets <span className="tone">next.</span></h2>
           <div className="closing-actions">
-            <Mail className="btn btn-volt">{MAIL} <Arrow /></Mail>
+            <Mail className="btn btn-volt">{MAIL}</Mail>
             <a className="btn btn-ghost" href={LINKS[0][1]} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
             <Resume className="btn btn-ghost" />
           </div>
