@@ -115,7 +115,7 @@
   .anime .big { left: var(--pad); right: var(--pad); top: 5.5rem; }
   .anime video { position: absolute; inset: 9rem 0 auto; width: auto; height: min(calc(100svh - 11rem), calc(var(--in) * 16 / 9)); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 1.25rem; }
   .say [data-drift] { width: min(20vw, 20svh); border-radius: 0.75rem; }
-  .poster { width: 13.5vw; border-radius: 0.375rem; }
+  .poster { width: 25.4vw; border-radius: 0.375rem; }
   .msg { width: 78vw; }
   .door img { opacity: 0.14; }
   /* the two sites stand in a frame, like a browser on the page */

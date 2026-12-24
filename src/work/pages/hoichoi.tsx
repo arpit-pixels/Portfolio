@@ -34,16 +34,18 @@ function Stage() {
     <Pin h={400} className="stage3" draw={(p, st, t) => {
       const k = smooth(seg(p, 0.34, 0.68)), w = window.innerWidth;
       st.querySelectorAll<HTMLElement>(".poster").forEach((e, i) => {
-        // nine across on a wide screen; six by six on a phone, so the wall stands inside it
-        const n = PHONE ? 6 : 9, col = i % n - (n - 1) / 2, row = Math.floor(i / n) - (36 / n - 1) / 2, a = col * (PHONE ? 22 : 17) * k, R = w * (PHONE ? 0.4 : 0.72);
-        const x = mix(col * w * (PHONE ? 0.145 : 0.118), Math.sin((a * Math.PI) / 180) * R, k), z = (Math.cos((a * Math.PI) / 180) - 1) * -R * k + k * 60;
-        e.style.transform = `translate(-50%,-50%) translate3d(${x}px,${row * w * (PHONE ? 0.105 : 0.078) * mix(1, 1.32, k) + Math.sin(t / 1500 + i) * 7 * k}px,${z}px) rotateY(${-a}deg) scale(${mix(1, PHONE ? 1.15 : 1.36, k)})`;
+        // drawn at its largest size and shrunk at the start, so posters stay sharp; nine across on a wide screen, four across and nine deep on a phone, so the wall fills either one
+        const n = PHONE ? 4 : 9, col = i % n - (n - 1) / 2, row = Math.floor(i / n) - (36 / n - 1) / 2;
+        // the wall bends without sliding together: the space between posters only ever grows
+        const turn = (PHONE ? 20 : 17) * Math.max(k, 0.001), rad = (turn * Math.PI) / 180, gap = w * (PHONE ? mix(0.25, 0.29, k) : mix(0.118, 0.178, k)), R = gap / rad, a = col * rad;
+        const y = row * w * (PHONE ? mix(0.16, 0.186, k) : mix(0.078, 0.116, k)) + Math.sin(t / 1500 + col) * 6 * k + 28; // 28: centred in the space under the header
+        e.style.transform = `translate(-50%,-50%) translate3d(${Math.sin(a) * R}px,${y}px,${(1 - Math.cos(a)) * R + k * 60}px) rotateY(${-col * turn}deg) scale(${mix(PHONE ? 0.926 : 0.735, 1, k)})`;
         e.style.opacity = String(mix(0.32, 0.95, k));
       });
       st.querySelector<HTMLElement>(".s-a")!.style.opacity = String(1 - seg(p, 0.28, 0.38)); st.querySelector<HTMLElement>(".s-b")!.style.opacity = String(seg(p, 0.64, 0.74));
     }}>
       {[...Array(36)].map((_, i) => <img key={i} className="poster" decoding="async" src={lite(`/shots/hoichoi/p${(i * 7) % 31 + 1}.webp`)} alt="" loading="lazy" />)}
-      <p className="big s-a">Version one was correct. Nobody gasped.</p><p className="big s-b">So I gave it a stage.</p>
+      <p className="big s-a"><span>Version one was correct.<br />Nobody gasped.</span></p><p className="big s-b">So I gave it a stage.</p>
     </Pin>
   );
 }

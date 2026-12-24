@@ -87,8 +87,8 @@
 .clue.is-found { opacity: 1; transform: rotate(-2deg); }
 .case-count { position: absolute; z-index: 6; right: var(--edge); bottom: 7vh; color: var(--accent); font-size: 1.125rem; }
 .stage3 .pin-stage { perspective: 1300px; }
-.poster { position: absolute; left: 50%; top: 50%; width: 11.2vw; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.5rem; }
-.stage3 p { font-size: clamp(1.75rem, 4.6vw, 7rem); position: absolute; inset: 0; margin: auto; display: grid; place-items: center; text-align: center; z-index: 3; background: radial-gradient(ellipse 60% 34% at 50% 50%, rgb(var(--bg-rgb) / 0.94), rgb(var(--bg-rgb) / 0.8) 45%, rgb(var(--bg-rgb) / 0)); }
+.poster { position: absolute; left: 50%; top: 50%; width: 15.2vw; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.5rem; }
+.stage3 p { transform: translateY(28px); font-size: clamp(1.75rem, 4.6vw, 7rem); position: absolute; inset: 0; margin: auto; display: grid; place-items: center; text-align: center; z-index: 3; background: radial-gradient(ellipse 60% 34% at 50% 50%, rgb(var(--bg-rgb) / 0.94), rgb(var(--bg-rgb) / 0.8) 45%, rgb(var(--bg-rgb) / 0)); }
 .doors .pin-stage { perspective: 1500px; background: #050403; }
 .doors-in { position: absolute; inset: 0; }
 .doors-in video { width: 100%; height: 100%; object-fit: cover; }
