@@ -3,7 +3,9 @@
 // gather into one sentence, hold still while you read, then rush past. One voice
 // at a time, nothing ever overlaps. Everything is set straight on the elements
 // (a transform and an opacity each), so nothing re-renders while you scroll.
-// It never rewinds: turn back and the voice you were on stays. Once you have gone
+// It never stops half way: let go or turn back between two voices and it settles on a
+// whole one. It never rewinds either: turn back and the voice you were on stays, and
+// leave by the top before hearing one and it is ready to start again. Once you have gone
 // past, scrolling back finds all the voices together in the same window. A reload
 // starts the flight again.
 import { useEffect, useRef, useState } from "react";
@@ -19,6 +21,17 @@ const FIRST = 0.38;                          // where the first voice sets off, 
 const END = FIRST + (QUOTES.length - 1) * STEP + GATHER + 0.45;
 
 let heard = false;   // for this page load only
+
+// a whole picture closest to this moment: the title, or one voice standing still. way: 1 finishes
+// the move forwards, -1 backwards, 0 goes to whichever end is nearer
+function whole(t: number, way: number) {
+  for (let k = 0; k < QUOTES.length; k++) {
+    const to = FIRST + k * STEP + GATHER, from = k ? to - STEP + HOLD : 0.12;   // where the one before begins to leave
+    if (t <= from) return t;
+    if (t < to) return (way > 0 ? t > from + 0.05 : way < 0 ? t > to - 0.05 : t > (from + to) / 2) ? to : from;
+  }
+  return t;
+}
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const out = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -144,7 +157,7 @@ function Flight({ onHeard }: { onHeard: () => void }) {
     const ro = new ResizeObserver(measure);
     voices.forEach((v) => ro.observe(v.box)); ro.observe(document.documentElement);
 
-    let raf = 0, on = false, t = -1, spent = 0, last = 0, idle = 0, most = 0, below = false, cam = 0, px = 0, py = 0, sx = 0, sy = 0;
+    let raf = 0, on = false, t = -1, spent = 0, last = 0, idle = 0, most = 0, below = false, cam = 0, px = 0, py = 0, sx = 0, sy = 0, was = -1, moving = 0;
     const frame = (now: number) => {
       raf = 0;
       if (!on) return;
@@ -152,8 +165,14 @@ function Flight({ onHeard }: { onHeard: () => void }) {
       const here = clamp(-el.getBoundingClientRect().top / (el.offsetHeight - vh)) * END;
       if (t < 0) below = here > END * 0.9;            // first met from below (a reload further down): it plays backwards
       if (below && here < FIRST) { below = false; most = 0; }
-      const goal = most = below ? here : Math.max(most, here);
-      t = t < 0 ? goal : t + (goal - t) * 0.12;       // glides after the scroll
+      if (Math.abs(here - was) > 0.001) { moving = now; was = here; }
+      const held = now - moving > 220;                  // the scroll has stopped
+      most = below ? here : Math.max(most, here);
+      let goal = most;
+      if (below) goal = held ? whole(here, -1) : here;
+      else if (here < most - 0.02) goal = whole(most, 0);          // turned back
+      else if (held) goal = most = Math.max(most, whole(most, 1));
+      t = t < 0 ? goal : t + (goal - t) * (held ? 0.07 : 0.12);   // glides after the scroll
       sx += (px - sx) * 0.05; sy += (py - sy) * 0.05;
       let speed = 0.12;                                 // the stars race while you travel, idle while you read
 
@@ -186,7 +205,11 @@ function Flight({ onHeard }: { onHeard: () => void }) {
     // gone by after really hearing it: once the page rests, swap the long flight for the short view,
     // and move the scroll by exactly what the page lost, so nothing on screen shifts
     const swap = () => {
-      if (on || spent < 3500 || t < FIRST + GATHER) return;
+      if (on) return;
+      if (spent < 3500 || t < FIRST + GATHER - 0.01) {
+        if (el.getBoundingClientRect().top > 0) { t = -1; most = 0; below = false; }   // left by the top: ready to start again
+        return;
+      }
       heard = true;
       const root = document.documentElement, next = el.nextElementSibling as HTMLElement, past = el.getBoundingClientRect().bottom <= 0;
       root.style.overflowAnchor = "none";

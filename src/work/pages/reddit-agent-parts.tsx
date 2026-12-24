@@ -1,4 +1,4 @@
-// Three parts of the Reddit agent's story: the phone it types on, its two best comments, and what was left standing.
+// Two parts of the Reddit agent's story: the phone it types on, and its two best comments.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { calm, useFrame } from "../kit";
 import { Img } from "../story";
@@ -16,7 +16,7 @@ export function Hands() {
   return (
     <div className="ra-hands" ref={box}>
       <figure data-rise><div className="ra-phone"><Img n="reddit-agent/type" alt="The Reddit app on an Android phone, with the agent's own keyboard" wide="(max-width: 760px) 44vw, 24vw" /><p aria-hidden="true">{TEXT.slice(0, n)}<i /></p>{n > 0 && <b aria-hidden="true">Post</b>}</div><figcaption>It types.</figcaption></figure>
-      <figure data-rise style={{ "--d": 1 } as CSSProperties}><div className="ra-phone"><Img n="reddit-agent/posted" alt="The same comment, live on Reddit" wide="(max-width: 760px) 44vw, 24vw" /></div><figcaption>It is live. Names covered.</figcaption></figure>
+      <figure data-rise style={{ "--d": 1 } as CSSProperties}><div className="ra-phone"><Img n="reddit-agent/posted" alt="The same comment, live on Reddit" wide="(max-width: 760px) 44vw, 24vw" /></div><figcaption>It is live.</figcaption></figure>
     </div>
   );
 }
@@ -26,15 +26,3 @@ const SAID = [
   ["Kickstarter mmos have like a 95 percent failure rate at this point. The moment you see private chefs and trading cards in the expenses you know the game was never the priority", "349", "r/pcgaming, 14,000 views in three days"],
 ];
 export const Said = () => <div className="said ra-said">{SAID.map(([t, n, r], i) => <figure key={n} data-rise style={{ "--d": i } as CSSProperties}><blockquote>{t}</blockquote><figcaption><b>{n} upvotes</b> {r}</figcaption></figure>)}</div>;
-
-/** The comment that got caught, with the words that agree with both sides marked. */
-export const Hedge = () => <div className="said" data-rise><figure><blockquote>90% <mark>is probably right but</mark> that last 10% is where all the money is. open source <mark>is great for</mark> tinkering and privacy <mark>but</mark> the moment you need real reasoning depth you still have to reach for the big boys</blockquote><figcaption>What it had written. The marked words keep everybody happy.</figcaption></figure></div>;
-
-// from the agent's own record: still there, removed, not known
-const KINDS: [string, number, number, number][] = [["14 with a link", 1, 12, 1], ["139 without", 68, 15, 56]];
-export const Dots = () => (
-  <div className="ra-dots" data-rise>
-    {KINDS.map(([says, on, off, un]) => <div key={says} role="img" aria-label={`${says}: ${on} still there, ${off} removed, ${un} not known`}><h3>{says}</h3><p>{[...Array(on + off + un)].map((_, i) => <i key={i} className={i < on ? "is-on" : i < on + off ? "is-off" : ""} />)}</p></div>)}
-    <ul><li><i className="is-on" />Still there</li><li><i className="is-off" />Removed</li><li><i />Not known</li></ul>
-  </div>
-);

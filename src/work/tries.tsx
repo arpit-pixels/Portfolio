@@ -28,7 +28,6 @@ export function Tries({ items, r = "16 / 10" }: { items: Try[]; r?: string }) {
 }
 
 /** Sixteen screens, judged side by side twice. */
-export const Score = ({ rows }: { rows: [string, number][] }) => <div className="score" data-rise>{rows.map(([says, won]) => <div key={says}><p>{says}</p><div role="img" aria-label={`${won} of 16 went to the new design`}>{[...Array(16)].map((_, i) => <i key={i} className={i < won ? "is-new" : ""} style={{ "--d": i } as CSSProperties} />)}</div><strong>{won} of 16</strong></div>)}</div>;
 
 /** The ring on the onBlue homepage: add films, and each one in front of you gets smaller. */
 export function RingLab({ films }: { films: string[] }) {

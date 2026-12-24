@@ -35,6 +35,7 @@ export function Closing() {
 export function Footer() {
   return (
     <footer className="foot">
+      <Night />
       <div className="wrap foot-in">
         <p className="foot-note">Designed and built by Arpit Yadav, with Claude Code. Gurugram, India.</p>
         <nav className="foot-links">
@@ -45,7 +46,6 @@ export function Footer() {
         </nav>
       </div>
       <div className="foot-word" aria-hidden="true">Arpit Yadav</div>
-      <Night />
     </footer>
   );
 }

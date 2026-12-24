@@ -6,8 +6,8 @@ import { Row } from "../story";
 const WHO: [string, string, string, string][] = [
   ["c5", "18%", "Yara, the worldbuilder", "Her character is a person to her. Never change one without telling her."],
   ["c4", "30%", "Jordan, the regular", "Here because he is bored. Give him something good in one tap."],
-  ["c9", "8%", "Sam, who hit a wall", "Has reported it five times. Say that we know, and what happens next."],
-  ["c10", "6%", "Callum, the detective", "Writes better bug reports than we do. Show him what changed."],
+  ["c9", "8%", "Sam, who hit a wall", "Say that we know, and what happens next."],
+  ["c10", "6%", "Callum, the detective", "Writes the best bug reports. Show him what changed."],
   ["c11", "10%", "Maya, the anchor", "Helps every newcomer. Tell her the news a day early."],
 ];
 export const People = () => (

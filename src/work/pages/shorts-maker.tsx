@@ -60,7 +60,7 @@ const STEPS = [["It scouts.", "It watches what works now, frame by frame, with t
 export default function Page() {
   return (
     <Shell>
-      <Open className="slot-open" title={<>A brand in.<br />A <span className="tone">film</span> out.</>} hint="This toy deals one of my older films. The real one makes a new one." link={["Get the skill", "https://github.com/arpityadav-bst/blueai-shorts-maker"]}><Machine /></Open>
+      <Open className="slot-open" title={<>A brand in.<br />A <span className="tone">film</span> out.</>} hint="A demo with films I made. The skill makes new ones." link={["Get the skill", "https://github.com/arpityadav-bst/blueai-shorts-maker"]}><Machine /></Open>
       <Intro facts={[["Skill design", "Rules, renderer, reviewers"], ["2026", "Open to use"], ["Any brand", "A name and a number go in"], ["Finished films", "With title and description"]]}>
         Brands ask for more videos. What they need is one that somebody enjoys. This skill finds what people are watching now, writes a story around the product, and films it.
       </Intro>
@@ -75,13 +75,13 @@ export default function Page() {
         <div className="gates-film"><Film src={`/c/maker/${F[0]}.mp4`} poster={`/c/maker/${F[0]}.webp`} /></div>
         {STEPS.map(([s, w]) => <div key={s} className="gate"><div><p className="big">{s}</p><p className="gate-why">{w}</p></div></div>)}
       </Pin>
-      <Part title={<>The voice had <span className="tone">no feeling.</span></>} text="Every word was right, so the check passed it. Then I listened. It was flat, as if nobody meant it.">
-        <div className="sm-voice" data-rise><div><p>What passed</p><Wave d={FLAT} dull /></div><div><p>What I kept</p><Wave d={ALIVE} /></div></div>
-        <List items={[["Written to be spoken.", "The lines were clipped, like captions. Now they are whole sentences, the way people talk."], ["One pause, in one place.", "Right before the surprise. Everywhere else, it just talks."], ["Chosen by ear.", "I put several voices on the same lines and picked the one I believed."]]} />
+      <Part title={<>A voice that <span className="tone">means it.</span></>} text="The same words, said twice. Flat, and then the way every film gets them.">
+        <div className="sm-voice" data-rise><div><p>Flat</p><Wave d={FLAT} dull /></div><div><p>Final</p><Wave d={ALIVE} /></div></div>
+        <List items={[["Written to be spoken.", "Whole sentences, the way people talk."], ["One pause, in one place.", "Right before the surprise. Everywhere else, it just talks."], ["Chosen by ear.", "I put several voices on the same lines and picked the one I believed."]]} />
       </Part>
-      <Part side title={<>Strangers have the <span className="tone">last word.</span></>} text="Fresh agents that never saw the script watch the film cold and say what they think happened. If they got it wrong, the film goes back."><List items={[["Would a 12 year old follow it?", "If not, it is too clever."], ["Does anything look odd?", "A prop that looked like something else was enough."], ["Is every claim true?", "If not, it never ships."]]} /></Part>
-      <Part side title={<>It kept telling the <span className="tone">same joke.</span></>} text="One film was easy. Many at once was not: the same kind of person, the same twist, a new title."><List items={[["The readers caught it.", "Most scripts that went back read like another one in the pile."], ["Now it remembers.", "A new idea is checked against the films already made."]]} /></Part>
-      <Part title={<>Where it <span className="tone">came from.</span></>} text="Before the skill, I made films with a studio kit. These four are from then, and the skill grew out of that kit. They are here for the range.">
+      <Part side title={<>Strangers have the <span className="tone">last word.</span></>} text="Fresh agents that never saw the script watch the film cold and say what they think happened. If they got it wrong, the film goes back."><List items={[["Would a 12 year old follow it?", "If not, it is too clever."], ["Does anything look odd?", "One strange prop is enough to send it back."], ["Is every claim true?", "If not, it never ships."]]} /></Part>
+      <Part side title={<>No two films tell the <span className="tone">same joke.</span></>} text="A brand asks for ten films and gets ten ideas, not one idea ten times."><List items={[["It remembers.", "A new idea is checked against the films already made."], ["It mixes.", "A new person, a new world and a new twist every time."]]} /></Part>
+      <Part title={<>One studio, <span className="tone">many worlds.</span></>} text="Four of my films from the studio kit this skill grew out of.">
         <Grid className="films">{[7, 2, 4, 8].map((i, k) => <figure key={F[i]} className="pic half" data-rise style={{ "--s": 3, "--d": k } as CSSProperties}><div className="pic-in" style={{ aspectRatio: "9 / 16" }}><Film src={`/c/maker/${F[i]}.mp4`} poster={`/c/maker/${F[i]}.webp`} /></div><figcaption>{IDEA[i]}</figcaption></figure>)}</Grid>
       </Part>
       <End id="shorts-maker" role="Skill design, story rules, renderer and the blind reviewers, 2026." link={["Get the skill", "https://github.com/arpityadav-bst/blueai-shorts-maker"]} />

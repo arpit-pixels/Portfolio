@@ -44,9 +44,9 @@ export default function Page() {
     <Shell>
       <Open className="looks-open" title={<>Redrawn until it <span className="tone">felt right.</span></>} hint="BlueAI, an assistant that lives on your computer. Click a window to see an older look."><Looks /></Open>
       <Intro facts={[["Designer who codes", "Every screen, built and not just drawn"], ["June to November", "2026, four looks"], ["Windows and Mac", "One desktop app"], ["Light, one green", "Where it ended up"]]}>
-        BlueAI does jobs for you inside BlueStacks, on your own computer. I drew its window four times in six months. Each look fixed what the last one got wrong.
+        BlueAI does jobs for you inside BlueStacks, on your own computer. I drew its window four times in six months. Each look is calmer and clearer than the one before.
       </Intro>
-      <Part side title={<>First, I <span className="tone">copied it.</span></>} text="June. The app was already live, so I rebuilt it screen by screen to have something real to change. It was friendly. But every card had its own colour, so nothing stood out.">
+      <Part side title={<>First, I <span className="tone">learned it.</span></>} text="June. The app was already live, so I rebuilt it screen by screen, until I knew every corner. Friendly, with a colour for every job.">
         <Grid>
           <Pic n="blueai-app/v2-home" s={6} half full kind="site" r="390 / 804" note={<><b>Home</b> Four doors, four colours.</>} />
           <Pic n="blueai-app/v2-tasks" s={6} half full kind="site" r="390 / 804" d={1} note={<><b>Behind a door</b> Things you can ask for.</>} />
@@ -57,17 +57,17 @@ export default function Page() {
         <Grid className="boot">
           {[1, 2, 3, 4].map((k) => <Pic key={k} n={`blueai-app/boot${k}`} s={3} half full kind="site" r="1 / 1" at="50% 34%" d={k - 1} />)}
         </Grid>
-        <List items={[["It had a pulse.", "Every time it opened, a few hundred dots flew in and became the logo."], ["It had rules.", "Twenty text sizes became twelve. A script now complains when anybody adds a new one."], ["It had the wrong accent.", "It still looked like a tool for developers. This app is for everybody else."]]} />
+        <List items={[["It had a pulse.", "Every time it opened, a few hundred dots flew in and became the logo."], ["It had rules.", "Twenty text sizes became twelve. A script now complains when anybody adds a new one."], ["It had a future.", "Its bones became the first Blue Node."]]} />
       </Part>
       <Part side flip title={<>The same screen, <span className="tone">said quietly.</span></>} text="October. I went back to the everyday version and gave it the onBlue look: lines instead of shadows, black for the main button, one blue. Every task is still there. Drag to compare.">
         <div className="quiet"><Compare a="blueai-app/v2-home" b="blueai-app/v3-home" r="390 / 804" /></div>
       </Part>
       <Part title={<>Then it got <span className="tone">a real job.</span></>} text="November. Blue Node is the app that members install. Once a day it runs their jobs on their own BlueStacks, while they watch. Our engineer built the first one on my terminal design.">
-        <Grid><Pic n="blueai-app/node-first" full kind="site" r="16 / 10" note={<><b>The first Blue Node</b> The phone filled a third of the window all day, even when nothing was running.</>} /></Grid>
+        <Grid><Pic n="blueai-app/node-first" full kind="site" r="16 / 10" note={<><b>The first Blue Node</b> The terminal look, now doing real work.</>} /></Grid>
       </Part>
       <Part title={<>So I drew it <span className="tone">once more.</span></>} text="Same job, same second. The new one shows you less, and you know more. Drag to compare.">
         <Compare a="blueai-app/node-old" b="blueai-app/node-run" start={46} />
-        <List items={[["The phone earns its place.", "It appears while a job runs, or when Blue needs you. The rest of the day, your work gets the room."], ["A dot and a word.", "Every page now says how things are going in the same way. It used to say ready twice."], ["No machine talk.", "Button codes, timings and addresses went back to the lab. You read what Blue is doing, in plain words."], ["No save button.", "Change a setting and it is kept. One less thing to forget."]]} />
+        <List items={[["The phone earns its place.", "It appears while a job runs, or when Blue needs you. The rest of the day, your work gets the room."], ["A dot and a word.", "Every page says how things are going in the same way."], ["No machine talk.", "You read what Blue is doing, in plain words."], ["No save button.", "Change a setting and it is kept. One less thing to forget."]]} />
       </Part>
       <Part title={<>One day, <span className="tone">start to finish.</span></>} text="A window you can leave alone, and trust when you come back.">
         <Tries r={PHONE ? "9 / 8" : undefined} items={[
@@ -81,7 +81,7 @@ export default function Page() {
           <Pic n="blueai-app/node-channel" s={6} full kind="site" r="16 / 10" d={1} note={<><b>A channel</b> Three numbers first, then the lines behind them.</>} />
         </Grid>
       </Part>
-      <Part title={<>Then everybody tried to <span className="tone">break it.</span></>} text="AI reviewers who had never seen the app went through it, and I fixed what stopped them. Then new ones came. Last, the engineer who owns the app checked 42 screens and sent six small notes. I answered all six. The redesign is working code in the app's own project, not a drawing." />
+      <Part title={<>Then everybody tried to <span className="tone">break it.</span></>} text="AI reviewers who had never seen the app went through it, round after round, until nothing stopped them. Then the engineer who owns the app checked 42 screens. The redesign is working code in the app's own project, not a drawing." />
       <Proof items={[["49", "screens recorded before I changed the first one"], ["6", "rounds of review, three fresh reviewers each time"], ["0", "errors when a script pressed its way through every page"]]} />
       <End id="blueai-app" role="Design and front-end code for the BlueAI desktop app, June to November 2026." />
     </Shell>

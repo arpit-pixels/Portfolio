@@ -1,4 +1,4 @@
-/* Reddit agent: two phones, two comments, 153 dots */
+/* Reddit agent: two phones, two comments */
 .ra-hands { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); max-width: clamp(20rem, 46vw, 54rem); }
 .ra-hands figure { margin: 0; min-width: 0; } .ra-hands figcaption { margin-top: clamp(0.75rem, 1vw, 1.5rem); color: var(--ink-3); font-size: var(--small); line-height: 1.45; }
 .ra-phone { position: relative; container-type: inline-size; overflow: hidden; border: clamp(4px, 0.42vw, 11px) solid #2b2b28; border-radius: clamp(1.25rem, 2.4vw, 4rem); background: #0d1113; }
@@ -7,15 +7,7 @@
 .ra-phone b { position: absolute; right: 5%; top: 10.6%; padding: 0.2em 0.35em; background: #0d1113; color: #7ea2ff; font: 600 4.3cqw/1.2 var(--font); }
 .ra-said { grid-template-columns: 1fr 1fr; gap: var(--gap); } .ra-said figure { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.25rem, 2.4vw, 4rem); border-radius: clamp(0.875rem, 1.1vw, 1.75rem); }
 .ra-said blockquote { font-size: clamp(1.0625rem, 1.5vw, 2.4rem); line-height: 1.45; } .ra-said figcaption { margin-top: clamp(1.25rem, 2vw, 3rem); font-size: var(--small); } .ra-said b { display: block; margin-bottom: 0.2em; font: 500 clamp(1.5rem, 2.6vw, 4.2rem)/1.1 var(--display); letter-spacing: -0.04em; }
-.ra-hedge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: center; } .ra-hedge .said figure { padding: clamp(1.25rem, 2.4vw, 4rem); border-radius: clamp(0.875rem, 1.1vw, 1.75rem); } .ra-hedge blockquote { font-size: clamp(1.0625rem, 1.5vw, 2.4rem); line-height: 1.5; } .ra-hedge figcaption { font-size: var(--small); }
-.ra-hedge mark { background: rgb(255 90 78 / 0.28); color: var(--ink-1); border-radius: 0.2em; } .story .ra-hedge .says { grid-template-columns: 1fr; margin: 0; }
 .story .lessons p { max-width: min(12em, 86vw); text-wrap: balance; }
-.ra-dots { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: clamp(1.5rem, 2.4vw, 3.5rem) calc(var(--gap) * 2); align-items: start; }
-.ra-dots h3 { font: 500 clamp(1.25rem, 1.8vw, 2.9rem)/1.15 var(--display); letter-spacing: -0.03em; }
-.ra-dots p { display: grid; grid-template-columns: repeat(7, 1fr); gap: clamp(0.35rem, 0.6vw, 1rem); margin: clamp(1rem, 1.5vw, 2.5rem) 0 0; } .ra-dots div + div p { grid-template-columns: repeat(24, 1fr); }
-.ra-dots i { box-sizing: border-box; aspect-ratio: 1; border-radius: 50%; background: #33332f; } .ra-dots .is-on { background: var(--accent); } .ra-dots .is-off { border: clamp(2px, 0.18vw, 4px) solid #ff5a4e; background: none; }
-.ra-dots ul { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: var(--small); } .ra-dots li { display: flex; align-items: center; gap: 0.6em; } .ra-dots li i { width: 1em; }
 @media (max-width: 760px) {
-  .ra-said { grid-template-columns: 1fr; gap: 1rem; } .ra-hedge { grid-template-columns: 1fr; gap: 2rem; } .ra-hands { gap: 0.875rem; max-width: none; }
-  .ra-dots { grid-template-columns: 1fr; } .ra-dots p { grid-template-columns: repeat(14, 1fr); } .ra-dots div + div p { grid-template-columns: repeat(14, 1fr); }
+  .ra-said { grid-template-columns: 1fr; gap: 1rem; } .ra-hands { gap: 0.875rem; max-width: none; }
 }

@@ -1,5 +1,5 @@
 // Reddit Growth Agent: a storm of upvotes, then one comment's trip through
-// the gates that keep the agent honest, the day it was called a bot, and the links that were removed.
+// the gates that keep the agent honest, and the replies that taught it.
 import "../../styles/pages/reddit-agent.css";
 import { useEffect, useRef } from "react";
 import { Shell } from "../Shell";
@@ -7,7 +7,7 @@ import { clamp, seg, smooth, rnd, say, usePointer, Draw, Pin, End } from "../kit
 import { Intro, Part, Proof, List } from "../story";
 import { PHONE, tapped } from "../../phone";
 import { theme } from "../../theme/theme";
-import { Dots, Hands, Hedge, Said } from "./reddit-agent-parts";
+import { Hands, Said } from "./reddit-agent-parts";
 
 function Climb() {
   const box = useRef<HTMLDivElement>(null), ptr = usePointer(box), prog = useRef(0), pop = useRef<{ x: number; y: number; t: number }[]>([]), was = useRef(0);
@@ -36,7 +36,7 @@ function Climb() {
   );
 }
 
-const G = 18, ASKS = ["Is it too soon to post here?", "Has it said this before?", "Does it sound like a bot?", "Does it break a house rule?", "Is it worth reading?"];
+const G = 18, ASKS = ["Is it too soon to post here?", "Has it said this before?", "Does it add something new?", "Does it break a house rule?", "Is it worth reading?"];
 function Gates() {
   const flight = useRef({ cam: -300, bad: 0 }), rem = useRef(16);
   useEffect(() => { const f = () => { rem.current = parseFloat(getComputedStyle(document.documentElement).fontSize); }; f(); addEventListener("resize", f); return () => removeEventListener("resize", f); }, []);
@@ -89,21 +89,17 @@ export default function Page() {
     <Shell>
       <Climb />
       <Intro facts={[["My own agent", "Built end to end, by me"], ["2026", "April to September"], ["153 comments", "In 34 communities"], ["A real phone", "It opens the app and types"]]}>
-        Reddit can smell a bot in one line. So this agent does what a good guest does: it reads the room, says something only when it has something to say, and learns from the replies.
+        Reddit rewards people who add something. So this agent does what a good guest does: it reads the room, speaks only when it has something to say, and learns from the replies.
       </Intro>
       <Gates />
-      <Part side title={<>It types on a <span className="tone">real phone.</span></>} text="Reddit had closed the easy way in. So the agent picks up an Android phone, opens the post, types its comment and presses Post. My first way of typing dropped letters, so I gave it a keyboard of its own. Then it checks that the comment really landed.">
+      <Part side title={<>It types on a <span className="tone">real phone.</span></>} text="The agent picks up an Android phone, opens the post, types its comment on a keyboard I made for it, and presses Post. Then it checks that the comment really landed.">
         <Hands />
       </Part>
-      <Part title={<>Then people <span className="tone">answered.</span></>} text="Its best comment got 473 upvotes, 23,000 views and a long argument underneath it. Nobody argues with spam."><Said /></Part>
-      <Part title={<>One reader called it <span className="tone">a bot.</span></>} text="And a boring one. In the replies I have on record for 153 comments, nobody else did. That reader was right. The agent looked at what it had written and found the reason: it had agreed with both sides.">
-        <div className="ra-hedge"><Hedge /><List items={[["Pick a side.", "A comment that agrees with everybody says nothing."], ["Make one point.", "Not three, and not a summary."], ["Keep it short.", "One honest line beats a careful paragraph."]]} /></div>
+      <Part title={<>Then people <span className="tone">answered.</span></>} text="Its best comment got 473 upvotes, 23,000 views and a long conversation underneath it."><Said /></Part>
+      <Part title={<>It learned to <span className="tone">have a point.</span></>}>
+        <List items={[["Pick a side.", "A comment that agrees with everybody says nothing."], ["Make one point.", "Not three, and not a summary."], ["Keep it short.", "One honest line beats a careful paragraph."]]} />
       </Part>
       <Lessons />
-      <Part title={<>Almost every link <span className="tone">was removed.</span></>} text="In May it posted 14 links in two days and marked them all as done. Three months later I went back and looked. A removed comment still shows on your own profile, so nothing had seemed wrong. Each dot is one comment.">
-        <Dots />
-        <List items={[["With a link", "12 of the 13 I could check were gone."], ["Without a link", "15 of the 83 I could check were gone."], ["So the links stopped.", "Its next 44 comments carried none, in 21 communities, 19 of them new to it. And now it goes back to check."]]} />
-      </Part>
       <Proof items={[["1,080", "karma in four days, starting from 1"], ["153", "comments, across 34 communities"], ["473", "upvotes on the best one"]]} />
       <End id="reddit-agent" role="The loop, the safety system and the self-learning, built end to end, 2026." />
     </Shell>

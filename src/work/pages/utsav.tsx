@@ -91,18 +91,14 @@ export default function Page() {
       <Front />
       <Part title={<>Three ways to <span className="tone">meet her.</span></>} text="Same words, same numbers, three finished themes. I built all of them, so we could choose with our eyes.">
         <Tries items={[
-          { n: "utsav/theme-studio", name: "Studio", why: "Bright, in her real room, with the blue taken from her shirt. Clean, but you had to scroll to see her work.", at: "0 0" },
-          { n: "utsav/theme-character", name: "Character", why: "The one nobody forgets. But she would have to like being a cartoon.", at: "72% 0" },
+          { n: "utsav/theme-studio", name: "Studio", why: "Bright, in her real room, with the blue taken from her shirt.", at: "0 0" },
+          { n: "utsav/theme-character", name: "Character", why: "The one nobody forgets.", at: "72% 0" },
           { n: "utsav/theme-evening", name: "Evening", why: "Her reels and talks circle behind her. You see the work in the first second.", won: true, at: "50% 0" },
         ]} />
       </Part>
-      <Part title={<>Getting her to <span className="tone">look at you.</span></>} text="On her site she turns to follow your pointer. The real photo is the middle picture. AI made the turned ones from it, and it took a few tries to keep her looking like herself.">
+      <Part title={<>Getting her to <span className="tone">look at you.</span></>} text="On her site she turns to follow your pointer. The real photo is the middle picture. AI made the turned ones from it, so she stays herself all the way round.">
         <div className="turns">
           <figure data-rise><Turn /><figcaption><b>One take</b> {TOUCH ? "Slide over the picture." : "Move over the picture."} Head, hair, shirt and hands all turn together.</figcaption></figure>
-          <div className="turns-tries" data-rise>
-            <figure><div><Img n="utsav/turn-other" alt="An early AI portrait" wide="(max-width: 760px) 46vw, 26vw" /></div><figcaption><b>First try</b> A new portrait. It looked like somebody else.</figcaption></figure>
-            <figure><div><Img n="utsav/turn-join" alt="An early version with the head joined to a still body" wide="(max-width: 760px) 46vw, 26vw" /></div><figcaption><b>Then</b> A moving head on a still body. They came apart.</figcaption></figure>
-          </div>
         </div>
       </Part>
       <Part title={<>A talk is a room you <span className="tone">walk into.</span></>} text="She speaks at events, won a 40 Under 40 award, and was named among the 50 Most Powerful Women in her industry in 2023. On her site the talks hang along a corridor, and you walk past them.">
@@ -116,7 +112,7 @@ export default function Page() {
       <Part title={<>Five rooms for <span className="tone">one podcast.</span></>} text="Loud video covers in a grid fight each other. So I showed one at a time, and tried five places to hang it.">
         <Tries r="2000 / 1116" items={[
           { n: "utsav/room-court", name: "Evening screening", why: "A brick courtyard at dusk, with a row of empty chairs." },
-          { n: "utsav/room-block", name: "Lit building", why: "One window per episode, and the big one hid the rest." },
+          { n: "utsav/room-block", name: "Lit building", why: "One window per episode." },
           { n: "utsav/room-desk", name: "Drawing table", why: "The episode as a print, with her tools around it." },
           { n: "utsav/room-wall", name: "Curved wall", why: "The biggest covers of all." },
           { n: "utsav/room-studio", name: "Recording studio", why: "It says podcast before you read a word.", won: true },
@@ -125,8 +121,8 @@ export default function Page() {
       <Part title={<>The studio <span className="tone">won.</span></>} text="Two chairs, two mugs and the lamp left on. Pick an episode and the screen on the wall changes." />
       <Studio />
       <Build />
-      <div className="made-u wrap"><p>The house, the brick front and the podcast rooms are pictures I made with AI. They are not her projects.</p></div>
-      <Part title={<>Heavy, <span className="tone">then light.</span></>} text="The page looked right and ran badly on older computers. So I baked every blur and glow into the pictures. On an ordinary screen the download fell from 12.9 MB to 4.6 MB."><Speeds /><p className="speeds-note" data-rise>Measured on a simulated old computer, on the day of the fix.</p></Part>
+      <div className="made-u wrap"><p>The house, the brick front and the podcast rooms are pictures I made with AI for this site.</p></div>
+      <Part title={<>Rich, <span className="tone">and light.</span></>} text="A page full of light has to run on older computers too. So I baked every blur and glow into the pictures. On an ordinary screen the download fell from 12.9 MB to 4.6 MB."><Speeds /><p className="speeds-note" data-rise>Measured on a simulated older computer.</p></Part>
       <Part title={<>On a phone it is a <span className="tone">new layout,</span> not a smaller one.</>} text="Brands open links from chat. The windows stack two by two, the talks become a swipe, and every number stays readable."><Phones n={["utsav/m1", "utsav/m2", "utsav/m3"]} alt="Her media kit on a phone" /></Part>
       <Proof items={[["640K+", "people follow her"], ["50M+", "views on her Built Desi series"], ["100+", "brands she has worked with"], ["10+", "publications have featured her"]]} />
       <div ref={rests} className="wall-u" aria-hidden="true">{["a", "b", "c"].map((n) => <div key={n}><Img n={`utsav/wall-${n}`} wide="170vw" /><Img n={`utsav/wall-${n}`} wide="170vw" /></div>)}</div>

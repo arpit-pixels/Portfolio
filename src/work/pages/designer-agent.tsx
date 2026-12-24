@@ -18,7 +18,7 @@ export default function Page() {
       <Intro facts={[["My own agent", "Built and trained by me"], ["2026", "March to August"], ["Three products", "WSUP, now.gg and BlueAI"], ["Hours became minutes", "For the first draft of a screen"]]}>
         AI can draw a screen in a minute. It just has no taste. So I built an agent that works the way a junior designer does: it tries, I correct it, and every correction becomes a rule it can read next time.
       </Intro>
-      <Part title={<>Try. Check. <span className="tone">Remember.</span></>} text="The loop runs every session, on every screen."><List items={[["It reads first.", "The taste file, the past decisions, and what went wrong last time."], ["It builds, then marks its own work.", "Eight checks, from spacing to one main button per screen. It fixes what it can see. I catch the rest."], ["It writes the lesson down.", "My correction becomes a rule, with the reason beside it."]]} /></Part>
+      <Part title={<>Try. Check. <span className="tone">Remember.</span></>} text="The loop runs every session, on every screen."><List items={[["It reads first.", "The taste file, the past decisions, and what it learned last time."], ["It builds, then marks its own work.", "Eight checks, from spacing to one main button per screen. I look last."], ["It writes the lesson down.", "My correction becomes a rule, with the reason beside it."]]} /></Part>
       <Pin h={210} className="marks" draw={(p, st) => {
         const left = Math.round(22 - 16 * seg(p, 0.15, 0.75));
         st.querySelectorAll<HTMLElement>(".mark").forEach((m, i) => { m.style.transform = `translate(-50%,-50%) scale(${i < left ? 1 : 0})`; });
@@ -31,10 +31,10 @@ export default function Page() {
       <Part title={<>What it drew, once it <span className="tone">knew.</span></>} text="Real screens of a real product, in code, from the same parts a person would use.">
         <Grid><Pic n="wsup/profile" pat="38% 0" kind="site" r="16 / 9" at="50% 0" /><Pic n="wsup/tokens" pat="35% 0" s={6} kind="site" r="16 / 10" at="0 0" />{!PHONE && <Pic n="wsup/patterns" s={6} kind="site" r="16 / 10" at="0 0" d={1} />}</Grid>
       </Part>
-      <Part title={<>It caught its <span className="tone">own mistake.</span></>} text="On a computer, its first try let the picture fill the whole card. The story, the tags and both buttons were gone. It took a screenshot, saw the problem and fixed it before I looked. Drag to compare. The first try is redrawn from its notes.">
-        <Compare a="designer-agent/first-try" b="wsup/agent" says={["First try", "Now"]} />
+      <Part title={<>It checks its <span className="tone">own work.</span></>} text="It takes a screenshot of what it built, looks at it the way I would, and fixes what is off before I see it. Drag from its first sketch to the finished screen.">
+        <Compare a="designer-agent/first-try" b="wsup/agent" says={["Sketch", "Finished"]} />
       </Part>
-      <Part title={<>It wrote the rule. <span className="tone">Then broke it.</span></>} text="It read every rule before it started, then missed them while it worked. Five sessions in a row. Writing more rules did not help. So on BlueAI, the rules that can be measured became checks a computer runs. A note can be forgotten. A failed check cannot.">
+      <Part title={<>Rules that check <span className="tone">themselves.</span></>} text="Every rule that can be measured is a check a computer runs. A note can be forgotten. A check cannot.">
         <Check />
       </Part>
       <Part title={<>One brain. <span className="tone">Three tastes.</span></>} text="How to check good work is the same everywhere, so that part is shared. Taste is not. Each product has its own notebook, kept apart from the others.">

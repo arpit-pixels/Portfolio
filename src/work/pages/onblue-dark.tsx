@@ -4,7 +4,7 @@ import { useRef } from "react";
 import "../../styles/pages/onblue-dark.css";
 import { Shell } from "../Shell";
 import { clamp, mix, seg, smooth, usePointer, Dots, Pin, End } from "../kit";
-import { Intro, Part, Pic, Grid, Wide, Compare, List } from "../story";
+import { Intro, Part, Pic, Grid, Wide, Compare } from "../story";
 import { Arrow, Go } from "../../router";
 import { Names } from "./onblue-dark-parts";
 
@@ -76,16 +76,14 @@ export default function Page() {
         <div className="rail-row"><p className="big">Some have hands.<br />Some have code.</p>{JOBS.map((j) => <figure key={j}><img src={`/${j === "creator-agent" ? "c" : "shots"}/onblue-dark/${j}.webp`} alt={j.replace("-", " ")} /></figure>)}</div>
       </Pin>
       <Names />
-      <Part title={<>Light is not a <span className="tone">negative.</span></>} text="My first light page looked like an inverted photo of the dark one. So I went back over it with one rule. On black, a card stands out by being lighter. On white, it has to be raised. Drag the line.">
+      <Part title={<>Light is not a <span className="tone">negative.</span></>} text="Turning the colours around is not enough. On black, a card stands out by being lighter. On white, it has to be raised. Drag the line.">
         <Compare a="onblue-dark/dark" b="onblue-dark/light" says={["Dark", "Light"]} r="16 / 10" />
       </Part>
       <Part title={<>Some workers need <span className="tone">two outfits.</span></>} text="A dark screen on a white page is a black slab. So six of the nine pictures were redrawn for daylight, in the same pose, from the same camera. The other three already worked.">
         <Grid>{["physical-ai", "growth-agent", "delivery-drone"].map((n) => <div key={n} className="span4"><Compare a={`onblue-dark/${n}-d`} b={`onblue-dark/${n}-l`} says={["Dark", "Light"]} r="1000 / 1339" /></div>)}</Grid>
       </Part>
-      <Part title={<>Four tries at one <span className="tone">spark.</span></>} text="Where the fingers nearly touch, the light splits into colour. On white, that is surprisingly hard.">
-        <List items={[["Red and cyan.", "It looked like a printing mistake."], ["Black and white.", "It looked like a dirty shadow."], ["Soft colour.", "Better, but blue has almost no red in it, so one copy came out black."], ["Painted.", "The colours are now drawn on purpose, not pulled out of the picture."]]} />
-      </Part>
-      <Part side title={<>It never launched. It <span className="tone">grew up.</span></>} text={<>This page stayed a concept. But open bluestacks.ai today and the first thing you read is its headline: the work economy for digital and physical AI. <Go className="btn btn-ghost go-on" to="/work/blueai">See what it became <Arrow /></Go></>}>
+      <Part title={<>One spark, <span className="tone">painted by hand.</span></>} text="Where the fingers nearly touch, the light splits into colour. On white that is surprisingly hard, so I drew every colour on purpose." />
+      <Part side title={<>The idea <span className="tone">lives on.</span></>} text={<>Open bluestacks.ai today and the first thing you read is this headline: the work economy for digital and physical AI. <Go className="btn btn-ghost go-on" to="/work/blueai">See what it became <Arrow /></Go></>}>
         <Pic n="blueai/home" full kind="site" r="16 / 10" /></Part>
       <End id="onblue-dark" role="Concept, art direction and build, 2026." link={["Visit bluestacks.ai", "https://bluestacks.ai"]} />
     </Shell>

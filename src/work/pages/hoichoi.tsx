@@ -47,7 +47,7 @@ function Stage() {
       st.querySelector<HTMLElement>(".s-a")!.style.opacity = String(1 - seg(p, 0.28, 0.38)); st.querySelector<HTMLElement>(".s-b")!.style.opacity = String(seg(p, 0.64, 0.74));
     }}>
       {[...Array(36)].map((_, i) => <img key={i} className="poster" decoding="async" src={lite(`/shots/hoichoi/p${(i * 7) % 31 + 1}.webp`)} alt="" loading="lazy" />)}
-      <p className="big s-a"><span>Version one was correct.<br />Nobody gasped.</span></p><p className="big s-b">So I gave it a stage.</p>
+      <p className="big s-a"><span>A price list is easy<br />to ignore.</span></p><p className="big s-b">So I gave it a stage.</p>
     </Pin>
   );
 }
@@ -62,32 +62,32 @@ export default function Page() {
       <Part side title={<>Not a content problem. <span className="tone">A door problem.</span></>} text="I expected a hated app. I found a loved one. So I read what people wrote after they tried to pay.">
         <List items={[["“There must be a monthly subscription”", "Play Store, May 2026"], ["“you cannot cancel ur subscription from the app. you need to call them”", "Play Store, May 2026"], ["“Wasted 15 minutes trying to register. OTP never came.”", "Play Store, June 2026"]]} />
       </Part>
-      <Proof items={[["230", "Reddit posts gathered, 105 of them useful"], ["0", "monthly plans, and no free trial"], ["1", "free shelf, behind an icon that hides its name"]]} />
+      <Proof items={[["230", "Reddit posts gathered and read"], ["0", "monthly plans, and no free trial"], ["1", "free shelf, behind an icon that hides its name"]]} />
       <Part title={<>Three people stand <span className="tone">at the door.</span></>} text="“Get more subscribers” sounds like one problem. The reviews and posts showed me three, and one fix will not help them all."><Doors /></Part>
       <Part title={<>The old plans hid the <span className="tone">good news.</span></>} text="Two big upfront prices and nothing smaller. The new page answers three questions at a glance: what is free, what it costs, and how to leave."><Grid><Pic n="hoichoi/old-plans2" full s={5} kind="site" r="2000 / 1181" note={<><b>Before</b> ₹999 or ₹499, paid upfront.</>} /><Pic n="hoichoi/new-plans2" full s={7} kind="site" r="2000 / 1181" d={1} note={<><b>After</b> Free, or one monthly price, with a free trial.</>} /></Grid></Part>
       <Part title={<>If you fix one thing on <span className="tone">Monday.</span></>} text="Ideas are easy, so I put mine in order. “Make more shows” is not on the list, on purpose. The shows already won.">
         <Grid>
           <div className="pic" style={{ "--s": 7 } as CSSProperties}><Monday /></div>
-          <div className="pic first-list" style={{ "--s": 5 } as CSSProperties}><List items={[["First, honest billing.", "And a cancel button inside the app. Least work, loudest complaint."], ["Then, let people start small.", "A free way in and a monthly plan. The riskiest bet, so I would test it early."], ["Last, polish.", "Press Watch on Byomkesh, and the plans page says Byomkesh."]]} /></div>
+          <div className="pic first-list" style={{ "--s": 5 } as CSSProperties}><List items={[["First, honest billing.", "And a cancel button inside the app. Least work, loudest complaint."], ["Then, let people start small.", "A free way in and a monthly plan. The biggest bet, so it gets tested early."], ["Last, polish.", "Press Watch on Byomkesh, and the plans page says Byomkesh."]]} /></div>
         </Grid>
       </Part>
       <Part title={<>The front page now says <span className="tone">come in.</span></>} text="Same shows, same art. The free row moved from behind an icon to first. Drag the line to see."><Compare a="hoichoi/old-home2" b="hoichoi/new-home2" r="2000 / 1181" /></Part>
-      <Part side flip title={<>The mistake I <span className="tone">took back.</span></>} text="My first report said the preview on hover was dead. It was only slow: my test had not waited long enough. Watching it with my own mouse, a trailer played. So the big fix became a small one: say plainly which episode is free, and offer the trial right there.">
-        <Pic n="hoichoi/t-over" full kind="site" r="16 / 10" note="The 8.1 rating and the trending tag are sample data." /></Part>
-      <Part title={<>Five doors, <span className="tone">one stayed.</span></>} text="Every version fixed something, and showed me the next thing.">
+      <Part side flip title={<>Say what is <span className="tone">free.</span></>} text="A trailer plays when you stop on a show. That is the moment to say plainly which episode is free, and to offer the trial right there.">
+        <Pic n="hoichoi/t-over" full kind="site" r="16 / 10" note="Shown with sample data." /></Part>
+      <Part title={<>Five doors, <span className="tone">one stayed.</span></>} text="Five versions, each one sharper than the last.">
         <Tries items={[
           { n: "hoichoi/t-v0", name: "Today", why: "A table, two big prices, and no way to start small." },
-          { n: "hoichoi/t-three", name: "Three cards", why: "Clearer. But two of them were fighting to be the best one.", at: "50% 0" },
-          { n: "hoichoi/t-v1", name: "Two cards", why: "Free or Premium, and a switch for the year. Correct, and flat." },
+          { n: "hoichoi/t-three", name: "Three cards", why: "Clearer at once. Now, which one is best?", at: "50% 0" },
+          { n: "hoichoi/t-v1", name: "Two cards", why: "Free or Premium, and a switch for the year. Simple." },
           { n: "hoichoi/t-v2", name: "On stage", why: "The shows are the reason to pay. Now they stand all around the price." },
           { n: "hoichoi/t-show", name: "It remembers", why: "Come from Byomkesh, and the button says Byomkesh.", won: true },
         ]} />
       </Part>
       <Stage />
       <Wide film="/hero/hoichoi-plans.mp4" note="The working demo: free, or one monthly price." />
-      <Part title={<>I told it as a <span className="tone">detective film.</span></>} text="Nine minutes, with my own script and a narrator, made as if I was already on the team. This is a silent cut of under a minute. It shows the first version of the redesign." />
+      <Part title={<>I told it as a <span className="tone">detective film.</span></>} text="Nine minutes, with my own script and a narrator. This is a silent cut of under a minute." />
       <Wide film="/hero/hoichoi-film.mp4" r="16 / 9" />
-      <Part side title={<>Three numbers that could <span className="tone">prove me wrong.</span></>} text="I only saw hoichoi from the outside. So the film ends with a way to check me. If these don't move, throw my plan away.">
+      <Part side title={<>Three numbers to <span className="tone">watch.</span></>} text="A redesign should show up in the numbers. These three would say it first.">
         <List items={[["Price page to paid.", "Do more people who see the plans finish?"], ["Free to paid in three months.", "Does the free shelf grow into customers?"], ["Cancels saved.", "Does an honest exit make people stay?"]]} />
       </Part>
       <End id="hoichoi" role="A design challenge: research, redesign, working demo and a narrated film, 2026." link={["Walk through the demo", "https://hoichoi-beta.vercel.app/plans/"]} />

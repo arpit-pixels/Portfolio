@@ -11,7 +11,7 @@ const S = "/shots/wsup/";
 const ASK: [string, string[]][] = [
   ["Who designed you?", ["Arpit. The first designer in the room.", "Every screen you're about to fly through, one pair of hands."]],
   ["Are you popular?", ["1.79 million visits in one month.", "17 minutes a sitting. People didn't visit us, they stayed."]],
-  ["What nearly broke?", ["He took reference images away once. Our creators were furious.", "He gave them a way back. After that, nothing about a character changed without a warning first."]],
+  ["Why do people stay?", ["He read what they wrote in Discord, every single day.", "Then he designed for the people who wrote it."]],
 ];
 
 function Chat() {
@@ -105,13 +105,13 @@ export default function Page() {
           <Pic n="wsup/p-short" s={4} kind="phone" r="10 / 15.2" at="50% 100%" d={2} note={<><b>Running out, said plainly</b> How many you need, and nothing else.</>} />
         </Grid>
       </Part>
-      <Part side flip title={<>The call I got <span className="tone">wrong.</span></>} text="We removed reference images from the character maker because few people used them. Those few were our best creators. Now I ask who uses it, before how many.">
+      <Part side flip title={<>Ask who, <span className="tone">before how many.</span></>} text="Few people used reference images in the character maker. They were our best creators. So who uses a thing counts for more than how many do.">
         <Pic n="wsup/maker" full kind="site" r="704 / 372" />
       </Part>
-      <Part title={<>Three ideas I <span className="tone">let go.</span></>}>
-        <List items={[["A tidy menu.", "Twenty categories, folded into one dropdown. People opened the top three and never saw the rest. Sideways tabs brought them back within a week."], ["Glass popups.", "Lovely in Figma. On top of real characters, nobody could read them. Solid ones shipped, and I now test on three backgrounds."], ["A game pass.", "Streaks, tiers, gems. My PM said it looked like a mobile game, not a companion. I argued, then agreed."]]} />
+      <Part title={<>Three rules I <span className="tone">design by.</span></>}>
+        <List items={[["Show every door.", "Twenty categories, all in sight. Sideways tabs beat one tidy menu within a week."], ["Test on the busiest screen.", "Popups sit on top of real characters, so I try each one on three backgrounds."], ["Stay a companion.", "Streaks and rewards, but never a mobile game. The character always comes first."]]} />
       </Part>
-      <Part title={<>Then it stopped looking like <span className="tone">one product.</span></>} text="A year in, features shipped in weeks and each brought its own look. I asked twice to stop and clean up, and twice we chose speed. So I stopped asking and started showing: three blues, four kinds of corner, two kinds of popup, all from one sprint. The team asked for the cleanup themselves.">
+      <Part title={<>Making it <span className="tone">one product.</span></>} text="A year in, features shipped in weeks and each brought its own look. So I put it all on one page and showed it: three blues, four kinds of corner, two kinds of popup, all from one sprint. The team asked for the cleanup themselves.">
         <Mess />
       </Part>
       <Pin h={340} className="shatter" draw={(p, st) => {

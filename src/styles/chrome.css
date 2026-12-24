@@ -34,17 +34,17 @@
 .foot-links a, .foot-links > button { transition: color 0.2s; }
 .foot-links a:hover, .foot-links > button:hover { color: var(--accent); }
 .foot-word {
-  margin: 2rem 0 -0.16em;
+  margin: 2.5rem 0 0;
   font: 600 clamp(4rem, 17.4vw, 22rem)/0.8 var(--font);
   letter-spacing: -0.06em; white-space: nowrap; text-align: center;
   color: var(--surface-2);
   background: linear-gradient(180deg, #2a2a26 0%, var(--bg) 92%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  user-select: none; pointer-events: none;
+  user-select: none; pointer-events: none; position: relative; left: -0.03em;
 }
 
 /* the night desk: a tiny picture shown at whole-pixel size, and its tools */
-.night { display: flex; flex-direction: column; align-items: center; margin-top: clamp(1rem, 3vw, 3rem); padding-bottom: 3.5rem; overflow: clip; }
+.night { display: flex; flex-direction: column; align-items: center; padding-bottom: clamp(4rem, 6vw, 7rem); overflow: clip; }
 .night canvas { flex: none; max-width: none; image-rendering: pixelated; touch-action: manipulation; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .night-bar { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; margin-top: 1.5rem; }

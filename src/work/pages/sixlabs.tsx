@@ -79,22 +79,22 @@ export default function Page() {
         6labs makes AI models of human players, so a studio can see how a game lands before anyone plays it. Hard to explain. Easy to show: touch a person, and get their model.
       </Intro>
       <Wide pat="0 50%" film="/hero/sixlabs.mp4" />
-      <Part title={<>First, people walked through <span className="tone">a logo.</span></>} text="The idea was always the same: a person goes in, a model comes out. Finding the picture for it took a while.">
+      <Part title={<>First, people walked through <span className="tone">a logo.</span></>} text="The idea was always the same: a person goes in, a model comes out. This is how the picture for it came together.">
         <Tries r="1672 / 941" items={[
-          { n: "sixlabs/t-walk", name: "Walk through it", why: "Grey in, blue out. Pretty, but it says logo before it says player.", at: "50% 50%" },
-          { n: "sixlabs/t-glass", name: "A glass machine", why: "Clearer. Still seven people, when the point is millions.", at: "50% 50%" },
+          { n: "sixlabs/t-walk", name: "Walk through it", why: "Grey in, blue out. The idea in one picture.", at: "50% 50%" },
+          { n: "sixlabs/t-glass", name: "A glass machine", why: "Clearer. Now make it millions.", at: "50% 50%" },
           { n: "sixlabs/t-tiles", name: "One tile, one player", why: "There it is. A floor can go on for ever.", at: "50% 50%" },
-          { n: "sixlabs/t-film", name: "Ask AI to film it", why: "Kling lit several tiles at once and changed the faces. Gemini ran out of time. Seedance came closest, but its models looked like photo negatives.", at: "50% 50%" },
+          { n: "sixlabs/t-film", name: "Ask AI to film it", why: "I put three AI film tools side by side. Good enough to believe in the idea, and to know it had to be exact.", at: "50% 50%" },
           { n: "sixlabs/t-floor", name: "Build it in code", why: "Every tile exact, every player touchable. A light copy of it opens this page.", won: true, at: "50% 50%" },
         ]} />
       </Part>
       <Bend />
-      <Part title={<>Thirty ways to draw <span className="tone">an AI.</span></>} text="Not a robot, not a ghost. The same person, made of something else. These eight were the first sheet. I went on to black glass, which was too dark, and white, which looked like plastic. Then I came back for the second one here: the blue hologram.">
+      <Part title={<>Thirty ways to draw <span className="tone">an AI.</span></>} text="Not a robot, not a ghost. The same person, made of something else. These eight were the first sheet. The second one won: the blue hologram.">
         <Grid className="eight">{[1, 2, 3, 4, 5, 6, 7, 8].map((i) => <figure key={i} className="pic half" data-rise style={{ "--s": 3, "--d": i % 4 } as CSSProperties}><div className={"pic-in" + (i === 2 ? " sl-won" : "")} style={{ aspectRatio: 1 }}><Img n={`sixlabs/look${i}`} alt={i === 2 ? "The blue hologram, the look that won" : ""} wide="(max-width: 760px) 46vw, 22vw" /></div></figure>)}</Grid>
-        <Grid className="sl-looks"><Pic n="sixlabs/looks-human" s={6} r="1944 / 968" at="0 0" note={<><b>The humans</b> had twelve styles of their own. Stylised 3D won.</>} /><Pic n="sixlabs/looks-dark" s={6} r="1944 / 968" d={1} note={<><b>The copies</b> went dark for a while. It hid who was who.</>} /></Grid>
+        <Grid className="sl-looks"><Pic n="sixlabs/looks-human" s={6} r="1944 / 968" at="0 0" note={<><b>The humans</b> had twelve styles of their own. Stylised 3D won.</>} /><Pic n="sixlabs/looks-dark" s={6} r="1944 / 968" d={1} note={<><b>The copies</b> were tried in the dark too.</>} /></Grid>
         <div className="won" data-rise>{["h5", "a5", "h12", "a12"].map((n) => <img key={n} src={`${S}${n}.webp`} alt={n[0] === "h" ? "A player" : "The same player as a model"} loading="lazy" />)}</div>
       </Part>
-      <Part title={<>Then it met a <span className="tone">2019 Mac.</span></>} text="My PM opened it on an old MacBook and it crawled: 7 frames a second. A simpler version shipped, and I took it down the same day, because without the floor there was no point. So the floor went on a diet. Every blur, mask and blend on the page made Chrome redraw everything, so they went too.">
+      <Part title={<>Smooth on a <span className="tone">2019 Mac.</span></>} text="A whole floor of glass is heavy, and people have old laptops. So I rebuilt how it is drawn, and kept every bit of the look: from 7 frames a second to 60.">
         <Race />
       </Part>
       <Proof items={[["60 fps", "steady, in Chrome on that same Mac, at full quality"], ["10×", "fewer triangles in every resting tile"], ["Half", "the memory it needs to draw"]]} />

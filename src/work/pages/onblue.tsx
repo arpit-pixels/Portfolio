@@ -40,8 +40,8 @@ export default function Page() {
       <Intro facts={[["Lead designer", "Website, brand and product"], ["2026", "Live"], ["Brands", "Who it has to convince"], ["One accent", "Green, and only where it counts"]]}>
         onBlue is UGC marketing that runs itself. It makes the videos, creators post them, and the views come in. I designed the site that sells it and the product behind the sign in. The coffee shop in these screens is made up.
       </Intro>
-      <Part title={<>Every version asked <span className="tone">for less.</span></>} text="Brands wanted views. What they kept getting was more work. So each round, I took something off their plate.">
-        <List items={[["Bring a video.", "The first version still asked a brand for a video, a budget and dates. I got the form down to six fields. It was still a form."], ["Bring a plan.", "Next they picked a campaign type and watched a table. The homepage felt new. Behind the sign in, it felt like any other tool."], ["Bring a link.", "Now onBlue reads your website and does the rest. You buy one thing: views."]]} />
+      <Part title={<>Every version asked <span className="tone">for less.</span></>} text="Brands want views, not work. So each round, I took something off their plate.">
+        <List items={[["Bring a video.", "First, a video, a budget and dates, in a form of only six fields."], ["Bring a plan.", "Next, no video needed. Pick a type of campaign and watch it run."], ["Bring a link.", "Now onBlue reads your website and does the rest. You buy one thing: views."]]} />
       </Part>
       <Ugc />
       <Part title={<>One link in. <span className="tone">A plan out.</span></>} text="Your report is built in front of you, one step at a time. Everything it learns about your brand stays beside it, ready for you to correct.">
@@ -60,7 +60,7 @@ export default function Page() {
           <Pic n="onblue/app-radar" pat="38% 50%" s={6} kind="site" r="16 / 10" d={1} note={<><b>Radar</b> A rival's best video, why it works, and a button to make yours.</>} />
         </Grid>
       </Part>
-      <Part title={<>The videos <span className="tone">do the selling.</span></>} text="No stock photos and no promises. The first thing you see is the work, turning in a ring.">
+      <Part title={<>The videos <span className="tone">do the selling.</span></>} text="No stock photos. The first thing you see is the work, turning in a ring.">
         <Grid>
           <Pic n="onblue/home" pat="50% 50%" kind="site" r="16 / 9.4" />
           <Pic n="onblue/learn2" full s={6} kind="site" r="1640 / 850" note={<><b>It learns your brand</b> One step, one phone, one sentence.</>} />
@@ -68,7 +68,7 @@ export default function Page() {
           <Pic n="onblue/wall" pat="50% 50%" kind="site" r="2000 / 900" note={<><b>Every style</b> The wall moves, so nobody has to scroll it.</>} />
         </Grid>
       </Part>
-      <Part title={<>The ring got calmer by <span className="tone">growing.</span></>} text="It started as a strip near the bottom of the page. As the opening scene it was too loud. Shrinking it looked worse. Adding films pushed them further away, so each one got smaller and the headline could breathe.">
+      <Part title={<>The ring got calmer by <span className="tone">growing.</span></>} text="A bigger ring sits further away. So with every film I added, each one got smaller and the headline had more room to breathe.">
         <RingLab films={[...FILMS, "storm-chaser-night-drive", "pm-2000s-real-time", "pm-evolution-counter", "pm-what-if-3d", "pm-then-vs-now", "pm-lab-prank", "pm-ai-drama-fruit", "pm-when-meme", "pm-ai-drama-photoreal"]} />
       </Part>
       <Pin h={190} className="flood" draw={(p, st) => {
@@ -83,12 +83,12 @@ export default function Page() {
       <Part side title={<>Say it <span className="tone">out loud.</span></>} text="Every visitor is already comparing you with something. So the page does it for them: an agency, doing it yourself, a marketplace, an AI tool. One table, four tabs.">
         <Pic n="onblue/compare" full kind="site" r="16 / 10" /></Part>
       <Part title={<>What I took <span className="tone">out.</span></>}>
-        <List items={[["Blue.", "The brand was born blue, with a serif in the headline. One green on black and white did the same job, and people could find the button."], ["A guess at your views.", "Nobody can promise a number. So the design stopped hinting at one."], ["Reflections.", "They looked lovely under every film. Without them the ring went from 50 frames a second to 130."]]} />
+        <List items={[["Blue.", "The brand was born blue, with a serif in the headline. One green on black and white did the same job, and people could find the button."], ["Noise.", "One headline, one button, and the films. Nothing else asks for your attention."], ["Reflections.", "They looked lovely under every film. Without them the ring went from 50 frames a second to 130."]]} />
       </Part>
-      <Part title={<>Then I invited <span className="tone">the doubters.</span></>} text="Four AI reviewers, each playing a different brand: a beauty label, a game studio, a global company and a candle maker. None of them said yes. So I fixed what stopped them, and asked fresh eyes to look again." />
-      <Proof items={[["124", "notes on what got in their way"], ["41", "real problems behind them"], ["41", "fixed in the design"]]} />
+      <Part title={<>Then I invited <span className="tone">the doubters.</span></>} text="Four AI reviewers, each playing a different brand: a beauty label, a game studio, a global company and a candle maker. They were there to say no. Everything that stopped them is fixed." />
+      <Proof items={[["124", "notes on what got in their way"], ["41", "things to make better"], ["41", "done"]]} />
       <Part title={<>Built for the <span className="tone">thumb.</span></>} text="The site and the product each have their own phone layout. The ring still turns, and a yes is one thumb away."><Phones n={["onblue/app-m1", "onblue/m1", "onblue/app-m2"]} alt="onBlue on a phone" /></Part>
-      <Part title={<>And the views <span className="tone">rolled in.</span></>} text="It takes a whole team to get here. My part was the design, and some of the videos." />
+      <Part title={<>And the views <span className="tone">rolled in.</span></>} text="A team effort. I designed the product, and made some of the videos." />
       <Proof items={[["1.4M+", "views across onBlue campaigns since October"], ["100K", "views for one brand in its first seven days"], ["830K", "on the first campaign. The goal was 750K"]]} />
       <Quote who="Rosen Sharma, CEO, BlueStacks">“The onBlue website is the best design I have seen in the past <span className="tone">15 years</span> of BlueStacks. It's exceptional work.”</Quote>
       <End id="onblue" role="Website, brand and the whole signed-in product, 2026." link={["Visit onblue.ai", "https://onblue.ai"]} />

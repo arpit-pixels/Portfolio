@@ -50,14 +50,14 @@ export default function Page() {
       <Intro facts={[["Lead designer", "Discovery, game pages, player"], ["2019 to 2024", "Five years"], ["100M+ users", "PR Newswire, March 2024"], ["Under 30 seconds", "To your first game"]]}>
         now.gg runs phone games inside a browser tab. No download, no install. Other cloud gaming services sold speed, and assumed you already knew what to play. I designed for everyone who does not.
       </Intro>
-      <Part title={<>We tried search. People <span className="tone">wandered.</span></>} text="The first homepage was one big, clean search box. People stared at it. A bored person does not know the name of the game they want. So I went back to the PM, and the page became shelves you can walk along. Drag the line.">
+      <Part title={<>Bored people <span className="tone">don’t search.</span></>} text="A bored person does not know the name of the game they want. So instead of one clean search box, the page became shelves you can walk along. Drag the line.">
         <Compare a="nowgg/search" b="nowgg/shelf" r="2000 / 1023" says={["Search, as a sketch", "Shelves"]} start={56} />
       </Part>
       <Part title={<>Three rows, <span className="tone">then stop.</span></>} text="An endless feed keeps you scrolling. We wanted you playing.">
         <Grid><Pic n="nowgg/live" pat="0 0" kind="site" r="2000 / 830" at="50% 0" note={<><b>Home, live today</b> The side panel came later.</>} /></Grid>
         <List items={[["Hot, in circles.", "Borrowed from stories. Everybody already knows how to tap one."], ["Top, then popular.", "Big pictures, short names. Nothing to read before you pick."], ["Categories at the bottom.", "Most people are not filtering. They are bored. So the filter waits."]]} />
       </Part>
-      <Part side title={<>One pink <span className="tone">button.</span></>} text="The first game page tried to do seven jobs at once, and Play got lost in the noise. I did not redesign it. I deleted. Now the game fills the page, and the one big pink button is always Play.">
+      <Part side title={<>One pink <span className="tone">button.</span></>} text="A game page can try to do seven jobs at once. This one does one. The game fills the page, and the one big pink button is always Play.">
         <Clear /></Part>
       <Part side flip title={<>Then get out of <span className="tone">the way.</span></>} text="Press it, and the game is running in the same tab. No launcher. No second screen.">
         <Pic n="nowgg/running" pat="50% 50%" kind="site" r="16 / 10" /></Part>
@@ -67,8 +67,8 @@ export default function Page() {
       }}>{["p-home", "p-game"].map((n) => <img key={n} src={`/c/nowgg/${n}.webp`} alt="" />)}</Pin>
       <Part side title={<>A thousand games, <span className="tone">one frame.</span></>} text="The page around the game stays dark and quiet, and nothing in it moves from one game to the next. The game brings the colour.">
         <Pic n="nowgg/game2" full kind="site" r="16 / 10" /></Part>
-      <Part title={<>Then more games <span className="tone">got started.</span></>} text="Once shelves replaced search, more people started a game. Once the game page made one offer, more of them pressed Play. Other things were changing too, so I claim the direction and not a percentage." />
-      <Proof items={[["<30s", "to your first game"], ["100M+", "people on the platform"], ["10M", "visits a month, roughly"]]} />
+      <Part title={<>Then more games <span className="tone">got started.</span></>} text="Once shelves replaced search, more people started a game. Once the game page made one offer, more of them pressed Play." />
+      <Proof items={[["<30s", "to your first game"], ["100M+", "people on the platform"], ["~10M", "visits a month"]]} />
       <Part title={<>Two years later, I rebuilt it <span className="tone">in code.</span></>} text={<>In June 2026 I went back and made a design copy of now.gg for developers: the homepage, the game player, and a live guide to every colour, button and pattern. My Designer Agent helps me keep it up to date.<span className="ng-go"><a className="btn btn-volt" href="https://nowgg-screen-library.vercel.app/style-guide" target="_blank" rel="noreferrer">Open the guide <Arrow /></a><Go to="/work/designer-agent" className="btn btn-ghost">Meet the agent</Go></span></>}>
         <Grid>
           <Pic n="nowgg/guide-colours" full s={7} kind="site" r="2000 / 1066" note={<><b>Colours</b> The company's own system, written down as working code.</>} />

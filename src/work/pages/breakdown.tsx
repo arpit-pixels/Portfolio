@@ -36,22 +36,22 @@ export default function Page() {
       <Part title={<>First it watches, <span className="tone">properly.</span></>} text="Every shot is found, named and kept in a list, so the editor never has to guess what is in the film.">
         <Grid className="shots">{["s1", "w-town", "s4", "w-robot", "s6", "w-truck", "s5", "s11"].map((n, i) => <Pic key={n} n={`breakdown/${n}`} s={3} half r="16 / 9" d={i % 4} />)}</Grid>
       </Part>
-      <Part title={<>Then it edits like it <span className="tone">cares.</span></>} text="Each rule began as a mistake I saw. Now a check stops the film if one is broken."><List items={[["Never cut mid scene.", "A shot is slowed to fit the line. It is not chopped."], ["Never spoil the monster.", "The big reveal waits for its moment."], ["Never repeat by accident.", "If a shot has to come back, it is marked so you know."], ["Never miss the beat.", "The picture lands on the word that names it."]]} /></Part>
-      <Part side flip className="bd-pair" title={<>It passed every check. <span className="tone">It was wrong.</span></>} text="21 claims out of 21, proven. Then I watched it. The voice says “an island called Madripoor”, and the picture is a road in Canada. I threw it out. Drag to see the fix.">
-        <Compare a="breakdown/said-old" b="breakdown/said-new" r="16 / 9" says={["Passed", "Right"]} start={70} />
+      <Part title={<>Then it edits like it <span className="tone">cares.</span></>} text="The rules a good editor lives by, each one checked by code."><List items={[["Never cut mid scene.", "A shot is slowed to fit the line. It is not chopped."], ["Never spoil the monster.", "The big reveal waits for its moment."], ["Never repeat by accident.", "If a shot has to come back, it is marked so you know."], ["Never miss the beat.", "The picture lands on the word that names it."]]} /></Part>
+      <Part side flip className="bd-pair" title={<>The picture proves <span className="tone">the word.</span></>} text="When the voice says “an island called Madripoor”, you see Madripoor. Drag from the draft to the final.">
+        <Compare a="breakdown/said-old" b="breakdown/said-new" r="16 / 9" says={["Draft", "Final"]} start={70} />
       </Part>
-      <Part title={<>So I built a checker that <span className="tone">trusts nobody.</span></>}>
-        <List items={[["The old one asked the writer.", "It only looked at the claims the writer had listed. What nobody listed, nobody checked."], ["The new one listens.", "It goes through every spoken line itself: 74 facts in this film. Each one needs a matching picture, a card, or a written reason."], ["Then I tested it on the bad film.", "It found 17 faults where the old checks found none. The new film had zero, with the same voice recording."]]} />
+      <Part title={<>A checker that <span className="tone">trusts nobody.</span></>}>
+        <List items={[["It listens to every line.", "74 facts in this film alone, each one found and checked."], ["It asks for proof.", "Each fact needs a matching picture, a card, or a written reason."], ["It holds the door.", "The film is done when nothing is left open. This one finished with zero faults."]]} />
       </Part>
-      <Part side title={<>I threw out a <span className="tone">finished film.</span></>} text="It always stops for me twice: before the voice is recorded, and before the film is called done. At that second stop I watched all of my GTA VI film and said no. One line about the price ran almost ten seconds over a man waving his hands. I started again.">
+      <Part side title={<>I have the <span className="tone">last word.</span></>} text="It always stops for me twice: before the voice is recorded, and before the film is called done. On GTA VI the first cut was good. I wanted great, so it grew from 4:42 to 8:50.">
         <Pic n="breakdown/gta-road" r="16 / 9" />
-        <div className="bd-cut" data-rise><div><i style={{ "--l": "53.2%" } as CSSProperties} /><span><b>4:42</b> Out</span></div><div><i style={{ "--l": "100%" } as CSSProperties} /><span><b>8:50</b> Kept</span></div></div>
+        <div className="bd-cut" data-rise><div><i style={{ "--l": "53.2%" } as CSSProperties} /><span><b>4:42</b> First cut</span></div><div><i style={{ "--l": "100%" } as CSSProperties} /><span><b>8:50</b> Final</span></div></div>
       </Part>
-      <Part title={<>573 lessons it <span className="tone">cannot forget.</span></>} text="When something went wrong, I fixed the engine, not only the film. One tick is one lesson, tied to the code that enforces it."><Wall /></Part>
+      <Part title={<>573 lessons it <span className="tone">cannot forget.</span></>} text="Whatever I learn on one film goes into the engine, so every next film starts better. One tick is one lesson, tied to the code that enforces it."><Wall /></Part>
       <Part title={<>Five games, <span className="tone">one engine.</span></>} text="It is on its second version now. The engine knows nothing about any one game. All of that lives in a folder beside it.">
         <Grid className="films">{GAMES.map(([n, name, long, s], i) => <Pic key={n} n={`breakdown/g-${n}`} s={s} r="16 / 9" d={i % 3} note={<><b>{name}</b> {long}</>} />)}</Grid>
       </Part>
-      <Part side flip title={<>Then I gave it <span className="tone">away.</span></>} text="First, four AI agents tried it as strangers. They found three things that would have stopped a new person. I fixed those, then made the first engine free for anyone. The second one learned from it.">
+      <Part side flip title={<>Then I gave it <span className="tone">away.</span></>} text="The first engine is free for anyone. Four AI agents set it up as strangers before it went out.">
         <div className="bd-term" data-rise><p>git clone https://github.com/arpityadav-bst/gameplay-trailer-breakdown-generator</p><p>pip install -r requirements.txt</p><p>python setup.py</p><p className="bd-say">Make a breakdown for Elden Ring.</p></div>
       </Part>
       <End id="breakdown" role="Both engines, the editing rules and the open source release, 2026. Footage: trailers of the games named above." link={LINK} />
