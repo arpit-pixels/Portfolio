@@ -2,7 +2,8 @@
 // already playing.
 import { useEffect, useRef, useState } from "react";
 import { Shell } from "../Shell";
-import { Draw, End, Open, Pin, Say, clamp, mix, seg, smooth, usePointer } from "../kit";
+import { clamp, mix, seg, smooth, usePointer, Draw, Pin, Open, End } from "../kit";
+import { Intro, Part, Pic, Grid } from "../story";
 
 const S = "/shots/nowgg/";
 // a game's picture with its corners already cut: cutting a hundred of them on every frame is what made this slow
@@ -43,9 +44,19 @@ export default function Page() {
   return (
     <Shell>
       <Open title={<>1,000 games.<br />Now <span className="tone">what?</span></>} hint="Drag to wander. Click one to play."><Field /></Open>
-      <Say imgs={[...Array(16)].map((_, i) => `/shots/nowgg/g${i + 1}.webp`)} r="1 / 1">{"When everything is one click away, *choosing* is the *game.*"}</Say>
-      <Pin h={360} className="phones" draw={(p, st, t) => {
-        st.querySelectorAll<HTMLElement>("img").forEach((e, i) => { const n = i - 1, k = smooth(seg(p, -0.1 + i * 0.07, 0.34 + i * 0.07)), z = seg(p, 0.6, 1); e.style.transform = `translate(-50%,-50%) perspective(1300px) translate3d(${mix(0, n * 25, k)}vw,${mix(90, n ? 3 : -2, k) - z * (i + 1) * 3 + Math.sin(t / 1300 + i) * 0.8}vh,0) rotateY(${mix(0, n * -24, k)}deg) rotateZ(${n * k * 4}deg)`; });
+      <Intro link={["Visit now.gg", "https://now.gg"]} facts={[["Lead designer", "Discovery, game pages, player"], ["2019 to 2024", "Five years"], ["100M+ users", "PR Newswire, March 2024"], ["1,000+ games", "Nothing to install"]]}>
+        now.gg runs phone games inside a browser tab. No download, no waiting. That took away the oldest wall in gaming, and put up a new one: too much to choose from.
+      </Intro>
+      <Part title={<>We tried search. People <span className="tone">wandered.</span></>} text="The first homepage was a search box. But a bored person does not know the name of the game they want. So the page became shelves you can walk along.">
+        <Grid><Pic n="nowgg/home" pat="10% 0" kind="site" r="16 / 9.4" at="50% 0" note={<><b>Home</b> Games first, then more games. What is new, down the side.</>} /></Grid>
+      </Part>
+      <Part side title={<>One pink <span className="tone">button.</span></>} text="On a game page, everything that was not Play became quieter. Rating, maker, type: one line. Then the button.">
+        <Pic n="nowgg/game" full kind="site" r="1430 / 1010" /></Part>
+      <Part side flip title={<>Then get out of <span className="tone">the way.</span></>} text="Press it, and the game is running in the same tab. No launcher. No second screen.">
+        <Pic n="nowgg/running" pat="50% 50%" kind="site" r="16 / 10" /></Part>
+      <Part title={<>Browse, pick, <span className="tone">play.</span></>} text="The same three steps in one hand. The shelf, the pink button, and the games you left behind." />
+      <Pin h={220} className="phones" draw={(p, st, t) => {
+        st.querySelectorAll<HTMLElement>("img").forEach((e, i) => { const n = i - 1, k = smooth(seg(p, -0.3 + i * 0.05, 0.14 + i * 0.05)), z = seg(p, 0.6, 1); e.style.transform = `translate(-50%,-50%) perspective(1300px) translate3d(${mix(0, n * 25, k)}vw,${mix(90, n ? 3 : -2, k) - z * (i + 1) * 3 + Math.sin(t / 1300 + i) * 0.8}vh,0) rotateY(${mix(0, n * -24, k)}deg) rotateZ(${n * k * 4}deg)`; });
       }}>{["m-home", "m-detail", "m-profile"].map((n) => <img key={n} src={`${S}${n}.webp`} alt="" />)}</Pin>
       <End id="nowgg" role="Lead product designer: discovery, game pages and the in-browser player, 2019 to 2024." link={["Visit now.gg", "https://now.gg"]} />
     </Shell>

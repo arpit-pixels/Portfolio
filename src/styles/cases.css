@@ -1,0 +1,59 @@
+/* scenes that belong to one project's story */
+
+/* Utsav Kamboj: the brick house */
+.front-u { --fw: min(108vw, max((100svh - 7rem) * 2.3, 60rem)); position: relative; left: 50%; display: flex; width: var(--fw); margin-top: calc(var(--fw) * -0.035); translate: -50% 0; overflow: hidden; }
+.front-half { position: relative; flex: 1; } .front-half > img { width: calc(100% + 1px); max-width: none; height: auto; }
+.front-u::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(var(--bg), rgb(var(--bg-rgb) / 0) 26%), linear-gradient(0deg, var(--bg), rgb(var(--bg-rgb) / 0) 18%), linear-gradient(90deg, var(--bg), rgb(var(--bg-rgb) / 0) 9%, rgb(var(--bg-rgb) / 0) 91%, var(--bg)); }
+.win-u { position: absolute; z-index: 2; top: 26.96%; height: 43.96%; perspective: 60rem; }
+.win-u::before { content: ""; position: absolute; inset: -34% -62% -62%; opacity: var(--lit, 0); background: radial-gradient(closest-side, rgba(255, 176, 92, 0.6), rgba(255, 150, 70, 0.24) 52%, rgba(255, 150, 70, 0)); }
+.win-u span { position: absolute; inset: 0; overflow: hidden; background: #1a0f08; } .win-u img { width: 100%; height: 100%; object-fit: cover; }
+.win-u i { position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--s) * 1%); background: var(--leaf) 0 0 / calc(10000% / var(--s)) 100%; transform-origin: 0 50%; will-change: transform; }
+.win-u i + i { left: auto; right: 0; width: calc(100% - var(--s) * 1%); background-position: 100% 0; background-size: calc(10000% / (100 - var(--s))) 100%; transform-origin: 100% 50%; }
+.win-u p { position: absolute; left: 0; top: 117%; white-space: nowrap; color: #d9d2c8; font-size: var(--small); } .win-u b { display: block; margin-bottom: 0.35em; font: 500 calc(var(--fw) * 0.041)/0.9 var(--display); letter-spacing: -0.05em; color: #ffc583; }
+
+/* her podcast studio */
+.studio-u { position: relative; margin-top: clamp(1rem, 2vw, 3rem); }
+.studio-room { position: relative; left: 50%; width: min(100vw, 176vh); translate: -50% 0; } .studio-room > img { width: 100%; height: auto; }
+.studio-room::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--bg), rgb(var(--bg-rgb) / 0) 12%), linear-gradient(0deg, var(--bg), rgb(var(--bg-rgb) / 0) 18%), linear-gradient(90deg, var(--bg), rgb(var(--bg-rgb) / 0) 12%, rgb(var(--bg-rgb) / 0) 88%, var(--bg)); }
+.studio-screen { position: absolute; left: 31.3%; top: 13.9%; width: 37.6%; height: 37.9%; overflow: hidden; background: #000; box-shadow: 0 0 5rem rgba(130, 165, 255, 0.2); }
+.studio-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s; } .studio-screen .is-on { opacity: 1; }
+.studio-pick { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 2.2vw; margin-top: -2.5vw; padding: 0 var(--pad); }
+.studio-pick button { min-height: 2.75rem; color: var(--ink-3); font-size: var(--small); transition: color 0.2s; } .studio-pick button:hover { color: var(--ink-1); } .studio-pick .is-on { color: var(--accent); }
+
+/* a plan that becomes a house. The night blue comes and goes softly at both ends */
+.build { background: #0d1424; } .build::before, .build::after { content: ""; position: absolute; left: 0; right: 0; z-index: 3; height: 34vh; pointer-events: none; }
+.build::before { top: 0; background: linear-gradient(var(--bg), rgb(var(--bg-rgb) / 0)); } .build::after { bottom: 0; background: linear-gradient(0deg, var(--bg), rgb(var(--bg-rgb) / 0)); }
+.build-art { position: absolute; left: 58%; top: 50%; width: max(84vw, 149vh); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
+.build-art img { width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.build .big { position: absolute; left: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad))); top: 50%; z-index: 2; width: 5em; margin: 0; translate: 0 -50%; font-size: clamp(2.25rem, 4.5vw, 7.25rem); }
+.build-b { opacity: 0; }
+
+/* the wall of her work */
+.wall-u { display: grid; gap: clamp(0.5rem, 0.9vw, 1.5rem); margin-top: var(--between); overflow: hidden; rotate: -3deg; scale: 1.06; opacity: 0.8; }
+.wall-u div { display: flex; width: max-content; animation: slide 90s linear infinite; } .wall-u div:nth-child(2) { animation-direction: reverse; } .wall-u img { width: var(--ww, 104vw); height: auto; max-width: none; }
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .front-u { --fw: 100vw; left: 0; translate: none; flex-direction: column; margin-top: 0; } .front-half { overflow: hidden; } .front-half + .front-half { margin-top: -3%; }
+  .front-u::before { background: linear-gradient(var(--bg), rgb(var(--bg-rgb) / 0) 10%), linear-gradient(0deg, var(--bg), rgb(var(--bg-rgb) / 0) 8%); } .win-u b { font-size: 11vw; }
+  .studio-room { width: 100vw; overflow: hidden; } .studio-room > img { width: 190vw; max-width: none; margin-left: -45vw; } .studio-screen { left: 14.5vw; width: 71.4vw; }
+  .studio-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; margin-top: 1rem; } .studio-pick button { text-align: left; }
+  .build-art { left: 50%; width: auto; height: 42svh; height: min(42svh, 82vw); top: 42%; transform: translate(-64.5%, -50%); }
+  .build .big { top: auto; right: var(--pad); bottom: calc(var(--under) + 2rem); width: auto; translate: none; }
+  .wall-u img { width: calc(var(--ww, 104vw) * 2.5); }
+}
+@media (prefers-reduced-motion: reduce) { .wall-u div { animation: none; } }
+
+/* content studio: the deck you can slide through */
+.slide { height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: clamp(0.875rem, 1.1vw, 1.75rem); }
+
+/* 6labs: the look that won */
+.won { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(1.75rem, 2.6vw, 4rem); padding: clamp(1.5rem, 3vw, 4.5rem) clamp(1rem, 3vw, 4.5rem) 0; border-radius: clamp(0.875rem, 1.1vw, 1.75rem); background: #e9ecf1; } .won img { width: 100%; max-width: 300px; margin: 0 auto; }
+@media (max-width: 760px) { .won { gap: 0.25rem; padding-inline: 0.5rem; } }
+/* reddit: what each gate asks; the count stays readable over the arrows */
+.tunnel-q { display: block; margin-top: 0.5em; color: var(--ink-2); font: 400 var(--body)/1.3 var(--font); letter-spacing: 0; }
+.karma-copy { z-index: 2; isolation: isolate; }
+.karma-copy::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(40rem, 100vw); height: 15rem; translate: -50% 35%; background: radial-gradient(closest-side, rgb(var(--bg-rgb) / 0.95) 35%, rgb(var(--bg-rgb) / 0)); }
+.cut .open-copy { text-shadow: 0 0 1.5rem #000, 0 0 0.5rem #000; }
+@media (max-width: 760px) { .phones img:nth-child(2) { z-index: 2; } }
+.said { display: grid; gap: 1rem; } .said figure { margin: 0; padding: 1.25rem; border-radius: 1rem; background: #1b2226; } .said blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.5; } .said figcaption { margin-top: 1rem; color: var(--ink-3); } .said b { color: #ff5a1f; font-weight: 550; }
+@media (max-width: 760px) { .karma-copy::before { height: 17rem; translate: -50% -12%; } }

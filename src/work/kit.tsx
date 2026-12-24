@@ -102,13 +102,15 @@ export function Dots({ src, vert, frag, make, each, className = "" }: { src?: st
   return <canvas ref={ref} className={"fill " + className} aria-hidden="true" />;
 }
 
-/** A scene that holds the screen while you scroll through it. draw gets 0..1. */
+/** A scene that holds the screen while you scroll through it. draw gets 0..1.
+    It follows the scroll closely and by the clock, so it feels the same at 60 and at 240 pictures a
+    second, and it is finished a little before the page lets go of it. */
 export function Pin({ h = 300, draw, className = "", children }: { h?: number; draw?: (p: number, stage: HTMLElement, t: number) => void; className?: string; children: ReactNode }) {
   const track = useRef<HTMLElement>(null), stage = useRef<HTMLDivElement>(null), s = useRef(-1);
-  useFrame(track, (t) => {
-    const el = track.current!, room = el.offsetHeight - window.innerHeight;
+  useFrame(track, (t, dt) => {
+    const el = track.current!, room = (el.offsetHeight - window.innerHeight) * 0.94;
     const goal = room <= 0 ? 1 : clamp(-el.getBoundingClientRect().top / room);
-    s.current = s.current < 0 || calm() ? goal : s.current + (goal - s.current) * 0.14;
+    s.current = s.current < 0 || calm() || Math.abs(goal - s.current) < 0.0002 ? goal : s.current + (goal - s.current) * (1 - Math.exp(-(dt || 8) / (TOUCH ? 28 : 55)));
     draw?.(s.current, stage.current!, t);
   });
   return (
@@ -199,13 +201,15 @@ export function End({ id, role, link, more }: { id: string; role: string; link?:
   return (
     <>
       <section className="end wrap">
-        <p>{role}</p>
-        {link && <a className="btn btn-volt" href={link[1]} target="_blank" rel="noreferrer">{link[0]} <Arrow /></a>}
-        {more && <a className="btn btn-ghost" href={more[1]} target="_blank" rel="noreferrer">{more[0]}</a>}
+        <p data-rise>{role}</p>
+        {(link || more) && <div data-rise>
+          {link && <a className="btn btn-volt" href={link[1]} target="_blank" rel="noreferrer">{link[0]} <Arrow /></a>}
+          {more && <a className="btn btn-ghost" href={more[1]} target="_blank" rel="noreferrer">{more[0]}</a>}
+        </div>}
       </section>
       <Go className="door" to={`/work/${n.id}`}>
-        {n.image && <img src={lite(n.image)} alt="" loading="lazy" />}
-        <span><em>Next</em><strong className="big">{n.name}</strong></span>
+        {n.image ? <img src={lite(n.image)} alt="" loading="lazy" /> : <span className="door-fan" aria-hidden="true">{n.fan?.slice(0, 5).map((f) => <img key={f} src={f} alt="" loading="lazy" />)}</span>}
+        <span className="door-in"><em>Next</em><strong className="big">{n.name}</strong></span>
       </Go>
     </>
   );

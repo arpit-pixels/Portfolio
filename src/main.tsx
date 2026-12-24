@@ -8,6 +8,8 @@ import "./styles/note-work.css";
 import "./styles/rest.css";
 import "./styles/work.css";
 import "./styles/scenes.css";
+import "./styles/story.css";
+import "./styles/cases.css";
 import "./theme/themes.css";
 import "./theme/dock.css";
 import App from "./App";

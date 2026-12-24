@@ -1,9 +1,10 @@
 // Hoichoi: a detective case. Search the dark with a torch, find the clues,
 // open the door.
-import { useRef, useState } from "react";
 import { PHONE } from "../../phone";
+import { useRef, useState } from "react";
 import { Shell } from "../Shell";
-import { End, Film, Open, Pin, Say, mix, seg, smooth, useFrame, usePointer } from "../kit";
+import { mix, seg, smooth, useFrame, usePointer, Pin, Open, End } from "../kit";
+import { Intro, Part, Pic, Grid, Wide, Compare, List } from "../story";
 
 const CLUES: [string, number, number][] = [["“I paid. It still says subscribe.”", 17, 30], ["Loved: 4.2 stars, 238K ratings", 71, 22], ["Best price ₹83 a month. Nobody finds it.", 63, 66]];
 function Dark() {
@@ -50,18 +51,14 @@ export default function Page() {
   return (
     <Shell>
       <Open title={<>The case of the<br /><span className="tone">locked door.</span></>} hint="Take the torch. Three clues are hiding."><Dark /></Open>
+      <Intro link={["Try the new plans", "https://hoichoi-beta.vercel.app/plans/"]} more={["Try the new home", "https://hoichoi-nine.vercel.app/home/"]} facts={[["Independent study", "Not made for or with hoichoi"], ["2026", "Research, redesign, demo, film"], ["4.2 stars", "From 238K ratings"], ["₹83 a month", "The best price, and hard to find"]]}>
+        hoichoi is the home of Bengali films and series. People love the shows and trip over the door: some pay and are still asked to subscribe, and the best price is one nobody finds. So I designed a better door.
+      </Intro>
+      <Part title={<>The old plans hid the <span className="tone">good news.</span></>} text="Two big upfront prices and nothing smaller. The new page answers three questions at a glance: what is free, what it costs, and how to leave."><Grid><Pic n="hoichoi/old-plans2" full s={5} kind="site" r="2000 / 1181" note={<><b>Before</b> ₹999 or ₹499, paid upfront.</>} /><Pic n="hoichoi/new-plans2" full s={7} kind="site" r="2000 / 1181" d={1} note={<><b>After</b> Free, or one monthly price, with a free trial.</>} /></Grid></Part>
+      <Part title="Three fixes."><List items={[["Let people start small.", "A monthly plan, and a cancel button inside the app."], ["Remember what they came for.", "Press Watch, pay, and the film starts. Not the homepage."], ["Put the free shelf in front.", "Let them fall for a show before asking for money."]]} /></Part>
+      <Part title={<>The front page now says <span className="tone">come in.</span></>} text="Same shows, same art. The free row moved from nowhere to first. Drag the line to see."><Compare a="hoichoi/old-home2" b="hoichoi/new-home2" r="2000 / 1181" /></Part>
       <Stage />
-      <Pin h={360} className="doors" draw={(p, st) => {
-        const o = smooth(seg(p, 0.12, 0.6)), q = (c: string) => st.querySelector<HTMLElement>(c)!;
-        q(".door-l").style.transform = `rotateY(${-o * 105}deg)`; q(".door-r").style.transform = `rotateY(${o * 105}deg)`;
-        q(".doors-in").style.transform = `scale(${0.72 + smooth(seg(p, 0.2, 0.85)) * 0.28})`;
-        q(".doors-say").style.opacity = String(1 - seg(p, 0.1, 0.22));
-      }}>
-        <div className="doors-in"><Film src="/hero/hoichoi.mp4" /></div>
-        <i className="door-l" /><i className="door-r" />
-        <p className="big doors-say">And a door worth opening.</p>
-      </Pin>
-      <Say film="/hero/hoichoi.mp4">{"48 hours, from complaint to *working* *redesign.*"}</Say>
+      <Wide film="/hero/hoichoi-plans.mp4" note="The working demo: free, or one monthly price." />
       <End id="hoichoi" role="An independent study: research, redesign, working demo and a narrated film, 2026." link={["Walk through the demo", "https://hoichoi-beta.vercel.app/plans/"]} />
     </Shell>
   );

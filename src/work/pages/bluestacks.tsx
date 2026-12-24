@@ -1,7 +1,8 @@
 // BlueStacks: old and new site on top of each other; the pointer is the seam.
 import { useRef } from "react";
 import { Shell } from "../Shell";
-import { End, Pin, Say, seg, smooth, usePointer } from "../kit";
+import { seg, smooth, usePointer, Pin, End } from "../kit";
+import { Intro, Part, Pic, Grid, Glide } from "../story";
 
 const S = "/shots/bluestacks/";
 function Seam({ a, b, title, h = 420 }: { a: string; b: string; title?: boolean; h?: number }) {
@@ -31,8 +32,18 @@ export default function Page() {
   return (
     <Shell>
       <Seam a="home-before.webp" b="home-after.webp" title />
-      <Say imgs={[1, 4, 2, 5, 3, 1, 4, 2].map((n) => `/shots/nowgg/p${n}.webp`)}>{"Nobody wants an emulator. They want *the* *game.*"}</Say>
-      <Seam a="app-before.webp" b="app-after.webp" h={340} />
+      <Intro link={["Visit bluestacks.com", "https://www.bluestacks.com"]} facts={[["Product designer", "Homepage, game pages, feature pages"], ["2020 to 2021", "Shipped"], ["300M+", "People have used it"], ["Thousands", "Of game pages on one template"]]}>
+        BlueStacks lets you play phone games on a computer. The site sold it like a machine: speed, memory, Android versions. But nobody wakes up wanting an emulator. They want the game.
+      </Intro>
+      <Part side title={<>From “6x faster” to <span className="tone">“play.”</span></>} text="The old headline compared it to a phone. The new one says what you get, and the first button gets you there. Categories and rewards follow, because the next question is always: what else is there?">
+        <Glide n="bluestacks/home-after" r="4 / 5" alt="The new homepage, top to bottom" note="Keep scrolling. The page moves with you." />
+      </Part>
+      <Part title={<>One page, thousands of <span className="tone">games.</span></>} text="Every game has its own page, and most people arrive there from Google. So one template had to suit any game, and keep every word that search needs.">
+        <Grid><Pic n="bluestacks/app-top" full kind="site" r="1800 / 1130" note="The top of the template: the game, its rating, and one button." /><Glide n="bluestacks/app-before" s={6} r="4 / 5" note={<><b>Before</b> The game, lost under banners and boxes.</>} /><Glide n="bluestacks/app-after" s={6} r="4 / 5" note={<><b>After</b> One template that takes its look from the game.</>} /></Grid>
+      </Part>
+      <Part side flip title={<>Features, shown as <span className="tone">play.</span></>} text="Multi-Instance sounds technical. Two games side by side does not.">
+        <Glide n="bluestacks/feature-after" r="4 / 5" alt="The new feature page" />
+      </Part>
       <End id="bluestacks" role="Product designer: homepage, game page template and feature pages. Shipped 2020 to 2021." link={["Visit bluestacks.com", "https://www.bluestacks.com"]} />
     </Shell>
   );

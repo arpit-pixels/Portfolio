@@ -2,14 +2,15 @@
 // the gates that keep the agent honest.
 import { useEffect, useRef } from "react";
 import { Shell } from "../Shell";
-import { Draw, End, Fly, Pin, clamp, rnd, say, seg, smooth, usePointer } from "../kit";
+import { clamp, seg, smooth, rnd, say, usePointer, Draw, Pin, End } from "../kit";
+import { Intro, Part, Pic, Grid, Proof } from "../story";
 import { PHONE, tapped } from "../../phone";
 import { theme } from "../../theme/theme";
 
 function Climb() {
   const box = useRef<HTMLDivElement>(null), ptr = usePointer(box), prog = useRef(0), pop = useRef<{ x: number; y: number; t: number }[]>([]), was = useRef(0);
   return (
-    <Pin h={320} draw={(p, st) => {
+    <Pin h={260} draw={(p, st) => {
       prog.current = p; const k = smooth(seg(p, 0.04, 0.82));
       say(st.querySelector(".karma")!, Math.round(1 + 1099 * k * k).toLocaleString("en-US"));
       say(st.querySelector(".karma-day")!, `Day ${Math.min(4, 1 + Math.floor(k * 4))}`);
@@ -33,17 +34,17 @@ function Climb() {
   );
 }
 
-const G = 18;
+const G = 18, ASKS = ["Is it too soon to post here?", "Has it said this before?", "Does it sound like a bot?", "Does it break a house rule?", "Is it worth reading?"];
 function Gates() {
   const flight = useRef({ cam: -300, bad: 0 }), rem = useRef(16);
   useEffect(() => { const f = () => { rem.current = parseFloat(getComputedStyle(document.documentElement).fontSize); }; f(); addEventListener("resize", f); return () => removeEventListener("resize", f); }, []);
   return (
-    <Pin h={480} className="tunnel" draw={(p, st, t) => {
+    <Pin h={360} className="tunnel" draw={(p, st, t) => {
       const cam = p * (G * 300 + 500) - 300, bad = seg(p, 0.42, 0.47), q = (c: string) => st.querySelector<HTMLElement>(c)!;
       flight.current = { cam, bad };
       q(".good").style.transform = `translate(-50%,-50%) translate3d(${Math.sin(t / 800) * 8}px,${Math.cos(t / 950) * 8 - 74}px,0)`;
       q(".spam").style.transform = `translate(-50%,-50%) translate3d(${bad * 34}vw,calc(74px + ${bad * bad * 62}vh),0) rotate(${bad * 75}deg)`;
-      q(".spam").style.opacity = String(1 - seg(p, 0.45, 0.5)); say(q(".tunnel-n"), String(clamp(Math.floor((cam + 250) / 300), 0, G)));
+      q(".spam").style.opacity = String(1 - seg(p, 0.45, 0.5)); const n = clamp(Math.floor((cam + 250) / 300), 0, G); say(q(".tunnel-n"), String(n)); say(q(".tunnel-q"), ASKS[Math.min(ASKS.length - 1, Math.floor((n * ASKS.length) / G))]);
     }}>
       <Draw draw={(c, w, h, t) => {
         const { cam, bad } = flight.current, a = (PHONE ? 34 : 46) * rem.current;
@@ -53,9 +54,9 @@ function Gates() {
           c.strokeStyle = i === 7 && bad > 0 ? "#ff4d3d" : theme().accent; c.lineWidth = 3 * s; c.beginPath(); c.roundRect((-a / 2) * s, (-a / 2) * s, a * s, a * s, a * 0.27 * s); c.stroke(); c.restore();
         }
       }} />
-      <div className="msg good">“Normalisation is the real product sony and microsoft are selling.” It earned 473 upvotes.</div>
+      <div className="msg good">“Normalisation is the real product sony and microsoft are selling.”</div>
       <div className="msg spam">Great post!! Check out our amazing product</div>
-      <p className="big tunnel-say"><b className="tunnel-n">0</b> gates passed</p>
+      <p className="big tunnel-say"><b className="tunnel-n">0</b> gates passed<span className="tunnel-q">{ASKS[0]}</span></p>
     </Pin>
   );
 }
@@ -64,7 +65,7 @@ function Gates() {
 function Lessons() {
   const lit = useRef(0), tall = useRef<number[]>(Array(200).fill(0.3));
   return (
-    <Pin h={300} className="lessons" draw={(p, st) => {
+    <Pin h={220} className="lessons" draw={(p, st) => {
       lit.current = Math.round(smooth(seg(p, 0.04, 0.75)) * 200); say(st.querySelector("b")!, String(lit.current));
     }}>
       <div><Draw draw={(c, w, h, t, dt) => {
@@ -81,13 +82,26 @@ function Lessons() {
   );
 }
 
+// on a phone the screenshots are too small to read, so the two comments are set as text
+const SAID = [
+  ["The wildest part is a whole generation of console gamers grew up thinking paying for online access is just how gaming works. They never had a PS3 era where it was free. Normalisation is the real product sony and microsoft are selling", "473", "r/pcmasterrace"],
+  ["Kickstarter mmos have like a 95 percent failure rate at this point. The moment you see private chefs and trading cards in the expenses you know the game was never the priority", "349", "r/pcgaming"],
+];
+
 export default function Page() {
   return (
     <Shell>
       <Climb />
+      <Intro facts={[["My own agent", "Built end to end, by me"], ["2026", "On a real phone"], ["14 communities", "Each with its own manners"], ["4 days", "From 1 karma to 1,100"]]}>
+        Reddit can smell a bot in one line. So this agent does what a good guest does: it reads the room, says something only when it has something to say, and learns from every reply.
+      </Intro>
       <Gates />
-      <Fly title="Then people answered." h={300} items={["reddit-comment1", "reddit-comment2", "reddit-top"].map((n) => ({ src: `/shots/reddit/${n}.webp`, w: 34, r: "1 / 1" }))} />
+      <Part title={<>Then people <span className="tone">answered.</span></>} text="Its best comment got 473 upvotes and a long argument underneath it. Nobody argues with spam.">
+        {PHONE ? <div className="said">{SAID.map(([t, n, r]) => <figure key={n} data-rise><blockquote>{t}</blockquote><figcaption><b>{n} upvotes</b> {r}</figcaption></figure>)}</div>
+          : <Grid><Pic n="reddit/a" s={6} r="932 / 340" note={<><b>473 upvotes</b> r/pcmasterrace</>} /><Pic n="reddit/b" s={6} r="932 / 340" d={1} note={<><b>349 upvotes</b> r/pcgaming</>} /></Grid>}
+      </Part>
       <Lessons />
+      <Proof items={[["1,100", "karma in four days"], ["95", "comments, across 14 communities"], ["473", "upvotes on the best one"]]} />
       <End id="reddit-agent" role="The loop, the safety system and the self-learning, built end to end, 2026." />
     </Shell>
   );

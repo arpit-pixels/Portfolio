@@ -1,7 +1,8 @@
 // onBlue: stand inside the film ring and spin it.
 import { useRef } from "react";
 import { Shell } from "../Shell";
-import { Dots, Draw, End, Film, Open, Pin, Say, calm, mix, seg, smooth, useFrame, usePointer } from "../kit";
+import { mix, seg, smooth, calm, useFrame, usePointer, Draw, Pin, Film, Open, End } from "../kit";
+import { Intro, Part, Pic, Grid, Phones, Quote } from "../story";
 import { TOUCH } from "../../phone";
 import { theme } from "../../theme/theme";
 import { Ugc } from "./onblue-ugc";
@@ -29,51 +30,34 @@ function Ring() {
   );
 }
 
-// the halftone keyword, alive: dots swell where the pointer is
-const TONE = `
-uniform vec2 size, p; uniform float d, t, g, on; out vec3 col; out float r;
-void main() {
-  float near = on * clamp(1.0 - distance(a.xy, p) / 280.0, 0.0, 1.0);
-  r = g * (0.2 + (0.5 + 0.5 * sin(a.x / 90.0 + a.y / 60.0 - t / 700.0)) * 0.16 + near * 0.32) * d;
-  col = mix(vec3(0.949, 0.949, 0.925), vec3(0.776, 0.957, 0.196), min(1.0, near * 3.0));
-  gl_Position = vec4(a.x / size.x * 2.0 - 1.0, 1.0 - a.y / size.y * 2.0, 0.0, 1.0); gl_PointSize = r * 2.0 + 2.0;
-}`;
-const ROUND = `in vec3 col; in float r; void main() { float k = clamp(r + 0.5 - length(gl_PointCoord - 0.5) * (r * 2.0 + 2.0), 0.0, 1.0); o = vec4(col * k, k); }`;
-function Halftone() {
-  const box = useRef<HTMLElement>(null), ptr = usePointer(box, true), g = useRef(8);
-  return (
-    <section className="tone-play" ref={box} aria-label="millions">
-      <Dots vert={TONE} frag={ROUND} make={(cloud, w, h) => {
-        const o = document.createElement("canvas"), W = Math.floor(w), H = Math.floor(h); o.width = W; o.height = H;
-        const x = o.getContext("2d", { willReadFrequently: true })!;
-        x.font = `600 100px "Geist Variable", sans-serif`; const fs = 100 * (W * 0.9) / x.measureText("millions").width;
-        x.font = `600 ${fs}px "Geist Variable", sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("millions", W / 2, H / 2);
-        const im = x.getImageData(0, 0, W, H).data, s = Math.max(6, W / 170), d: number[] = []; g.current = s;
-        for (let y = 0, r = 0; y < H; y += s * 0.86, r++) for (let q = (r % 2) * s / 2; q < W; q += s) if (im[(Math.floor(y) * W + Math.floor(q)) * 4 + 3] > 120) d.push(q, y, 0, 0, 0, 0, 0, 0);
-        cloud.data(new Float32Array(d));
-      }} each={() => ({ p: [ptr.current.x, ptr.current.y], on: ptr.current.inside ? 1 : 0, g: g.current })} />
-    </section>
-  );
-}
-
-let flood = 0;   // how far the one colour has spread; drawn, because an element that big would fill the graphics memory
+let flood = 0.012;   // how far the green has spread
 export default function Page() {
   return (
     <Shell>
       <Open title={<>Step inside the <span className="tone">ring.</span></>} hint="Drag to spin it."><Ring /></Open>
+      <Intro link={["Visit onblue.ai", "https://onblue.ai"]} facts={[["Lead designer", "Website, brand and product"], ["2026", "Live"], ["Brands", "Who it has to convince"], ["One accent", "Green, and only where it counts"]]}>
+        onBlue is UGC marketing that runs itself. It makes the videos, creators post them, and the views come in. I designed the site that sells it and the product behind the sign in. That part is private, so here is the site.
+      </Intro>
       <Ugc />
-      <Say imgs={FILMS.map((f) => `/shots/onblue/${f}.jpg`)} r="9 / 16">{"A site that sells UGC videos should *feel* *like* *one.*"}</Say>
-      <Pin h={320} className="flood" draw={(p, st) => {
+      <Part title={<>The videos <span className="tone">do the selling.</span></>} text="No stock photos and no promises. The first thing you see is the work, turning in a ring.">
+        <Grid>
+          <Pic n="onblue/home" pat="50% 50%" kind="site" r="16 / 9.4" />
+          <Pic n="onblue/learn2" full s={6} kind="site" r="1640 / 850" note={<><b>It learns your brand</b> One step, one phone, one sentence.</>} />
+          <Pic n="onblue/post2" full s={6} kind="site" r="1640 / 850" d={1} note={<><b>Creators post</b> The same phone, now full of channels.</>} />
+          <Pic n="onblue/wall" pat="50% 50%" kind="site" r="2000 / 900" note={<><b>Every style</b> The wall moves, so nobody has to scroll it.</>} />
+        </Grid>
+      </Part>
+      <Pin h={190} className="flood" draw={(p, st) => {
         const q = (c: string) => st.querySelector<HTMLElement>(c)!; flood = mix(0.012, 1, smooth(seg(p, 0.12, 0.52)));
         q(".flood-a").style.opacity = String(1 - seg(p, 0.2, 0.34));
         q(".flood-b").style.opacity = String(seg(p, 0.4, 0.5));
       }}>
         <Draw draw={(c, w, h) => { c.fillStyle = theme().accent; c.beginPath(); c.arc(w / 2, h / 2, flood * 1.2 * Math.max(w, h), 0, 7); c.fill(); }} />
         <p className="big flood-a">One colour.</p>
-        <p className="big flood-b">Used like a match.</p>
+        <p className="big flood-b">So you know where to press.</p>
       </Pin>
-      <Halftone />
-      <Say film="/hero/onblue.mp4">{"“The *best* *design* I have seen in 15 years.” Rosen\u00a0Sharma,\u00a0CEO"}</Say>
+      <Quote who="Rosen Sharma, CEO, BlueStacks">“The best design I have seen in <span className="tone">15 years.”</span></Quote>
+      <Part title={<>Built for the <span className="tone">thumb.</span></>} text="Every section has its own phone layout. The ring still turns, the table still compares, and the button is always one thumb away."><Phones n={["onblue/m1", "onblue/m2", "onblue/m3"]} alt="onBlue on a phone" /></Part>
       <End id="onblue" role="Website, brand and the whole signed-in product, 2026." link={["Visit onblue.ai", "https://onblue.ai"]} />
     </Shell>
   );

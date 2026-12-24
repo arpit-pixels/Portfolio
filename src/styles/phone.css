@@ -105,7 +105,7 @@
   .big, .say p { font-size: clamp(1.75rem, 8.4vw, 3rem); line-height: 1.08; text-wrap: balance; }
   .open-copy { right: var(--pad); } .open-copy h1 { font-size: clamp(2.125rem, 11vw, 3.5rem); line-height: 1; text-wrap: balance; } .open-copy p { margin-top: 0.875rem; text-wrap: pretty; }
   .say p { max-width: 74vw; } .fly-title { width: min(16ch, 76vw); }
-  .flood p, .bend p, .stage3 p, .lights p, .slam p, .doors-say { width: 78vw; } .doors-say { inset: 0 auto; left: 11vw; }
+  .flood p, .bend p, .lights p, .slam p, .doors-say { width: 78vw; } .doors-say { inset: 0 auto; left: 11vw; }
   .ugc-say p { left: var(--pad); right: var(--pad); }
   .karma-copy { padding-inline: 2.5rem; } .karma-copy p { text-wrap: balance; }
   .shatter .pin-stage, .lights .pin-stage { padding-top: 4rem; }

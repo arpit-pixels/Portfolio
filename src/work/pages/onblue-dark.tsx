@@ -2,7 +2,8 @@
 // scatters them; at the touch, a spark.
 import { useRef } from "react";
 import { Shell } from "../Shell";
-import { Dots, End, Pin, clamp, mix, seg, smooth, usePointer } from "../kit";
+import { clamp, mix, seg, smooth, usePointer, Dots, Pin, End } from "../kit";
+import { Intro, Part, Wide } from "../story";
 
 // a: place, brightness, which hand. b.x: a number of its own. The last 70 points are the spark.
 const VERT = `
@@ -29,7 +30,7 @@ const FRAG = `in vec4 col; in float dotSize; void main() { vec2 e = clamp(dotSiz
 function Hands() {
   const box = useRef<HTMLDivElement>(null), ptr = usePointer(box), prog = useRef(0);
   return (
-    <Pin h={330} draw={(p, s) => {
+    <Pin h={230} draw={(p, s) => {
       prog.current = p;
       s.querySelector<HTMLElement>(".hands-a")!.style.opacity = String(1 - seg(p, 0.12, 0.3));
       s.querySelector<HTMLElement>(".hands-b")!.style.opacity = String(seg(p, 0.72, 0.86));
@@ -58,6 +59,11 @@ export default function Page() {
   return (
     <Shell>
       <Hands />
+      <Intro facts={[["Concept", "Idea, art direction and build"], ["2026", "Before the green one"], ["Seven workers", "Drawn as one set"], ["Particles", "Drawn live, and they move when you do"]]}>
+        The first, dark version of the onBlue site: a night world where people and AI workers meet halfway. The site opens on two hands made of nothing but points of light.
+      </Intro>
+      <Wide film="/hero/blueai.mp4" />
+      <Part title={<>Seven workers, <span className="tone">one family.</span></>} text="A robotaxi and a research tool have nothing in common. The same white shell, the same blue light and the same angle make them a team." />
       <Pin h={420} className="rail" draw={(p, st) => {
         const r = st.querySelector<HTMLElement>(".rail-row")!;
         r.style.transform = `translate3d(${-p * (r.scrollWidth - window.innerWidth)}px,0,0)`;

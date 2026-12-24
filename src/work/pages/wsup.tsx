@@ -1,7 +1,8 @@
 // WSUP: the case study is a chat. Pick what to ask, then fly through the cast.
 import { useEffect, useRef, useState } from "react";
 import { Shell } from "../Shell";
-import { End, Fly, Open, Pin, clamp, rnd, seg, smooth, mix } from "../kit";
+import { clamp, mix, seg, smooth, rnd, Pin, Open, End } from "../kit";
+import { Intro, Part, Pic, Grid, Proof, List } from "../story";
 import { PHONE } from "../../phone";
 
 const S = "/shots/wsup/";
@@ -60,7 +61,32 @@ export default function Page() {
         <div className="cast fill" aria-hidden="true">{[0, 1, 2, 3].map((r) => <div key={r} className="cast-row">{[...Array(16)].map((_, i) => <img key={i} src={`${S}c${((i * 3 + r * 5) % 16) + 1}.webp`} alt="" />)}</div>)}</div>
         <Chat />
       </Open>
-      <Fly title="Four screens became a world." items={["chat-desktop", "c1", "stories-desktop", "c7", "profile-desktop", "c12", "imagegen-desktop", "c3", "gifts-desktop", "c9", "explore-desktop"].map((n) => n[0] === "c" && n.length < 4 ? { src: S + n + ".webp", w: 15, r: "3 / 4" } : { src: S + n + ".webp", w: 40, r: "1600 / 865" })} />
+      <Intro link={["See the design system", "https://github.com/arpityadav-bst/wsup-screen-library"]} more={["Read the research", "/wsup-competitive-analysis.pdf"]} facts={[["Founding designer", "Then lead, for the whole product"], ["2024 to 2026", "November to June"], ["Web, iOS, Android", "One system under all three"], ["1.79M", "Visits a month, Semrush, March 2026"]]}>
+        WSUP was a place to talk to AI characters. I joined when it was an idea, designed it from the first screen to the last, and stayed until the lights went out.
+      </Intro>
+      <Part title={<>It launched with <span className="tone">four screens.</span></>} text="Sign up, explore, meet a character, talk. Everything else had to earn its place.">
+        <Grid>
+          <Pic n="wsup/explore" pat="62% 0" kind="site" note={<><b>Explore</b> Faces first. You pick who, then what to say.</>} />
+          <Pic n="wsup/talk" pat="100% 0" s={8} kind="site" r="16 / 10" note={<><b>Chat</b> The character stays in the room with you.</>} at="100% 50%" />
+          <Pic n="wsup/p-chat" s={4} kind="phone" r="10 / 15.2" at="50% 0" d={1} note={<><b>On a phone</b> The character is the background.</>} />
+        </Grid>
+      </Part>
+      <Part side title={<>Twenty minutes in Discord, <span className="tone">every day.</span></>} text="For 18 months I read what people complained about. One person is an opinion. Three in a week is a pattern, and a pattern went on the board.">
+        <List items={[["Creators got a stage.", "Profiles, a leaderboard, and gifts from people who like their characters."], ["Regulars got a reason to return.", "50 free credits a day, and a streak that grows."], ["Chats got pictures.", "Characters can answer with more than words."]]} />
+      </Part>
+      <Part title={<>So four screens became a <span className="tone">world.</span></>}>
+        <Grid>
+          <Pic n="wsup/profile" pat="38% 0" s={8} kind="site" r="16 / 10" at="50% 0" note={<><b>Creator profile</b> Your characters, and what needs attention.</>} />
+          <Pic n="wsup/p-leaderboard" s={4} kind="phone" r="10 / 15.2" at="50% 0" d={1} note={<><b>Leaderboard</b> Ranked by messages, not by followers.</>} />
+          <Pic n="wsup/p-credits" s={4} kind="phone" r="10 / 15.2" at="50% 0" note={<><b>Credits</b> The streak pays more each day.</>} />
+          <Pic n="wsup/gifts" pat="58% 0" s={8} kind="site" r="16 / 10" d={1} note={<><b>Gifts</b> Send a banana. The character reacts to it.</>} />
+          <Pic n="wsup/stories" pat="60% 0" s={6} kind="site" r="16 / 9" at="0 0" note={<><b>Stories</b> Characters post too.</>} />
+          <Pic n="wsup/imagegen" pat="62% 0" s={6} kind="site" r="16 / 9" at="0 0" d={1} note={<><b>Image maker</b> A tool, and a way in for new people.</>} />
+        </Grid>
+      </Part>
+      <Part side flip title={<>The call I got <span className="tone">wrong.</span></>} text="We removed reference images from the character maker because few people used them. Those few were our best creators. Now I ask who uses it, before how many.">
+        <Pic n="wsup/maker" full kind="site" r="704 / 372" />
+      </Part>
       <Pin h={340} className="shatter" draw={(p, st) => {
         const q = smooth(seg(p, 0.08, 0.72));
         st.querySelectorAll<HTMLElement>(".bit").forEach((b, i) => {
@@ -72,6 +98,10 @@ export default function Page() {
         <div className="bits">{[...Array(COLS * ROWS)].map((_, i) => <i key={i} className="bit" style={{ backgroundImage: `url(${WHOLE})`, backgroundPosition: `${((i % COLS) / (COLS - 1)) * 100}% ${(Math.floor(i / COLS) / (ROWS - 1)) * 100}%` }} />)}</div>
         <p className="big shatter-a">132 components.</p>
       </Pin>
+      <Part title={<>One system held it <span className="tone">together.</span></>} text="Tokens, components and patterns, written down in a live style guide so designers, engineers and AI agents all build the same thing.">
+        <Grid><Pic n="wsup/tokens" pat="35% 0" s={6} kind="site" r="16 / 10" at="0 0" note={<b>Colours</b>} /><Pic n="wsup/components" pat="35% 0" s={6} kind="site" r="16 / 10" at="0 0" d={1} note={<b>Components</b>} /></Grid>
+      </Part>
+      <Proof items={[["1.79M", "visits a month"], ["17 min", "in an average visit"], ["71%", "of visitors came back"]]} />
       <Goodbye />
       <End id="wsup" role="Founding and lead product designer, web, iOS and Android, November 2024 to June 2026." link={["See the design system", "https://github.com/arpityadav-bst/wsup-screen-library"]} more={["Read the research", "/wsup-competitive-analysis.pdf"]} />
     </Shell>

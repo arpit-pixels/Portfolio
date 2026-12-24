@@ -1,8 +1,9 @@
 // 6labs: a floor of players. Touch one and it becomes its model; click and a
 // wave converts the whole floor.
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { Shell } from "../Shell";
-import { Draw, End, Film, Fly, Open, Pin, clamp, seg, smooth, usePointer } from "../kit";
+import { clamp, seg, smooth, usePointer, Draw, Pin, Open, End } from "../kit";
+import { Intro, Part, Pic, Grid, Wide } from "../story";
 
 const S = "/shots/sixlabs/", N = 27;
 function Floor() {
@@ -47,7 +48,7 @@ function Floor() {
 function Bend() {
   const k = useRef(0);
   return (
-    <Pin h={360} className="bend" draw={(p, st) => {
+    <Pin h={240} className="bend" draw={(p, st) => {
       k.current = 1 - smooth(seg(p, 0.42, 0.62));
       st.querySelector<HTMLElement>(".bend-a")!.style.opacity = String(1 - seg(p, 0.36, 0.44));
       st.querySelector<HTMLElement>(".bend-b")!.style.opacity = String(seg(p, 0.6, 0.68));
@@ -70,9 +71,24 @@ export default function Page() {
   return (
     <Shell solid>
       <Open className="on-light" title={<>Touch a player.<br />Make a model.</>} hint="Then click, and convert everyone."><Floor /></Open>
+      <Intro link={["Open the live site", "https://sixlabs-screen-library.vercel.app/6labs-fullview"]} facts={[["Design and build", "Idea, art direction, front end"], ["2026", "A working site"], ["Game studios", "Who it speaks to"], ["WebGL", "The floor you just touched"]]}>
+        6labs makes AI models of human players, so a studio can see how a game lands before anyone plays it. Hard to explain. Easy to show: touch a person, and get their model.
+      </Intro>
+      <Wide pat="0 50%" film="/hero/sixlabs.mp4" />
       <Bend />
-      <Fly title="Eight ways to draw an AI." items={[1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ src: `${S}s${i}.webp`, w: 26, r: "1 / 1" }))} h={420} />
-      <Pin h={260} className="grow" draw={(p, st) => { const e = st.querySelector<HTMLElement>("video")!; e.style.transform = `scale(${0.4 + 0.6 * smooth(seg(p, 0, 0.7))})`; e.style.borderRadius = `${(1 - seg(p, 0.4, 0.7)) * 3}rem`; }}><Film src="/hero/sixlabs.mp4" /></Pin>
+      <Part title={<>Eight ways to draw <span className="tone">an AI.</span></>} text="It could not look like a robot, or like a ghost. It had to read as the same person, made of something else. None of these eight did. Clear blue glass did.">
+        <Grid className="eight">{[1, 2, 3, 4, 5, 6, 7, 8].map((i) => <figure key={i} className="pic half" data-rise style={{ "--s": 3, "--d": i % 4 } as CSSProperties}><div className="pic-in" style={{ aspectRatio: 1 }}><img src={`${S}s${i}.webp`} alt="" loading="lazy" /></div></figure>)}</Grid>
+        <div className="won" data-rise>{["h5", "a5", "h12", "a12"].map((n) => <img key={n} src={`${S}${n}.webp`} alt={n[0] === "h" ? "A player" : "The same player as a model"} loading="lazy" />)}</div>
+      </Part>
+      <Part title={<>Meet the players, <span className="tone">one by one.</span></>} text="Each has a face, a habit and a switch. Flip it and the person becomes the model.">
+        <Grid>
+          <Pic n="sixlabs/explorer" full s={8} kind="site" r="16 / 10" note={<><b>The explorer</b> Opens every menu. Walks the wrong way on purpose.</>} />
+          <Pic n="sixlabs/m2" s={4} kind="phone" r="10 / 15.2" d={1} note={<><b>On a phone</b> One player fills the screen.</>} />
+          <Pic n="sixlabs/words" pat="50% 50%" s={6} kind="site" r="16 / 10" note="The whole idea, in one paragraph." />
+          <Pic n="sixlabs/versus" full s={6} kind="site" r="16 / 10" d={1} note="What a chat model knows, and what this one knows." />
+        </Grid>
+      </Part>
+      <Wide n="sixlabs/end" r="2000 / 1240" note="The footer: people walk in, models walk out." />
       <End id="sixlabs" role="Concept, art direction, WebGL floor and front end, 2026." link={["Open the live site", "https://sixlabs-screen-library.vercel.app/6labs-fullview"]} />
     </Shell>
   );

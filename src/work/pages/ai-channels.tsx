@@ -1,7 +1,8 @@
 // Four AI channels: a television. Click, scroll or use the arrow keys to zap.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Shell } from "../Shell";
-import { Draw, End, Film, Open, Pin, clamp, seg, smooth } from "../kit";
+import { clamp, seg, smooth, Draw, Pin, Film, Open, End } from "../kit";
+import { Intro, Part, Grid, Proof, List, Drift } from "../story";
 import { PHONE } from "../../phone";
 
 const CH = [
@@ -36,13 +37,13 @@ function TV() {
 function Typed() {
   const W = "run today";
   return (
-    <Pin h={300} className="typed" draw={(p, st, t) => {
-      const n = Math.round(seg(p, 0.05, 0.5) * W.length), go = smooth(seg(p, 0.58, 0.95));
-      const e = st.querySelector<HTMLElement>("p")!; if (e.firstChild!.textContent !== W.slice(0, n)) e.firstChild!.textContent = W.slice(0, n); e.style.opacity = String(1 - seg(p, 0.62, 0.75));
+    <Pin h={210} className="typed" draw={(p, st, t) => {
+      const n = Math.round(seg(p, -0.12, 0.4) * W.length), go = smooth(seg(p, 0.6, 0.95));
+      const e = st.querySelector<HTMLElement>("p")!; if (e.firstChild!.textContent !== W.slice(0, n)) e.firstChild!.textContent = W.slice(0, n); e.style.opacity = String(1 - seg(p, 0.52, 0.66));
       st.querySelector<HTMLElement>("p i")!.style.opacity = Math.floor(t / 420) % 2 ? "1" : "0";
       st.querySelectorAll<HTMLElement>("img").forEach((m, i) => { const a = i * 0.785 + go * 0.8, d = go * (PHONE ? 16 + (i % 3) * 6 : 26 + (i % 3) * 9); m.style.transform = `translate(-50%,-50%) translate3d(${Math.cos(a) * d}vw,${Math.sin(a) * d * (PHONE ? 1.05 : 0.75)}vh,0) rotate(${(i % 2 ? 1 : -1) * go * 14}deg) scale(${go})`; });
     }}>
-      {[...Array(8)].map((_, i) => <img key={i} src={["/shots/channels/nani.jpg", "/shots/channels/block.jpg", "/shots/channels/spotlight.jpg", "/shots/channels/redpen.jpg", "/videos/ramayan.jpg", "/videos/blockmasti.jpg"][i % 6]} alt="" />)}
+      {[...Array(8)].map((_, i) => <img key={i} src={`/c/channels/${["nani1", "block1", "spotlight2", "redpen0", "nani4", "block7", "spotlight5", "redpen9"][i]}.webp`} alt="" />)}
       <p>{" "}<i /></p>
     </Pin>
   );
@@ -52,15 +53,16 @@ export default function Page() {
   return (
     <Shell>
       <Open className="tv-open" title={<>Four channels.<br />No <span className="tone">crew.</span></>} hint="Click the television to change channel."><TV /></Open>
+      <Intro facts={[["My own channels", "Ideas, art, agents and rules"], ["2026", "Publishing now"], ["Four audiences", "Each with its own look"], ["Three reviewers", "Who never saw it being made"]]}>
+        What if a whole TV network was one person and a team of agents? I gave four channels a look, a voice and a rulebook. Then I stopped making the videos and started directing them.
+      </Intro>
       <Typed />
-      <Pin h={360} className="wall4" draw={(p, st) => {
-        st.querySelectorAll<HTMLElement>(".w4").forEach((e, i) => {
-          const k = smooth(seg(p, -0.12 + i * 0.13, 0.2 + i * 0.13)), x = PHONE ? (i % 2) - 0.5 : i - 1.5;
-          e.style.opacity = String(k); e.style.transform = `perspective(1400px) translate3d(0,${(1 - k) * 60}vh,0) rotateY(${x * -13}deg) rotateX(${(1 - k) * 50}deg)`;
-        });
-      }}>
-        <div className="w4-row">{CH.map((c, i) => <figure key={c.id} className="w4"><Film src={`/shots/channels/${c.id}.mp4`} /><figcaption>{["It picks.", "It makes.", "It judges.", "It schedules."][i]}</figcaption></figure>)}</div>
-      </Pin>
+      <Part title={<>Four worlds that never <span className="tone">mix.</span></>} text="Each channel has its own art, its own voice and one audience. You should know which one you are on with the sound off.">
+        <Grid className="films">{CH.map((c, i) => <figure key={c.id} className="pic half" data-rise style={{ "--s": 3, "--d": i } as CSSProperties}><div className="pic-in" style={{ aspectRatio: "9 / 16" }}><Film src={`/shots/channels/${c.id}.mp4`} poster={`/shots/channels/${c.id}.jpg`} /></div><figcaption><b>{c.name}</b> {["Stories a grandmother would tell", "Blocky comedy", "Why things work the way they do", "AI news, marked in red"][i]}</figcaption></figure>)}</Grid>
+      </Part>
+      <Part side title={<>Two words start <span className="tone">the day.</span></>} text="I type “run today”. The rest happens without me."><List items={[["They pick.", "What is new, matched with what people want."], ["They make.", "Script, art, voice, music."], ["They judge.", "A viewer, a bug hunter and a fact checker, all seeing it for the first time."], ["They schedule.", "And I get a short report."]]} /></Part>
+      <Proof items={[["4", "channels"], ["130", "finished episodes across the first three"], ["1", "person"]]} />
+      <Drift n={["channels/block", "channels/nani", "channels/spotlight"]} w="120vw" />
       <End id="ai-channels" role="Channel ideas, art direction, agents, review rules and the daily run, 2026." />
     </Shell>
   );
