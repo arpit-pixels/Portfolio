@@ -39,10 +39,12 @@ export function Part({ title, text, children, side, flip, className = "" }: { ti
 }
 
 /** One piece of work with its caption under it. `s` is its width out of twelve columns. */
+/** The picture's own shape, so a frame never closes to nothing around it. */
+const shape = (n?: string) => { const p = n && (SIZES as unknown as Record<string, number[]>)[n]; return p ? `${p[0]} / ${p[1]}` : undefined; };
 export function Pic({ n, film, alt = "", s = 12, r, note, at, pat, half, full, kind = "", d }: { n?: string; film?: string; alt?: string; s?: number; r?: string; note?: ReactNode; at?: string; pat?: string; half?: boolean; full?: boolean; kind?: "" | "site" | "phone" | "bare"; d?: number }) {
   return (
     <figure className={`pic${half ? " half" : ""}${full ? " full" : ""} ${kind && "pic--" + kind}`} data-rise style={{ "--s": s, "--d": d ?? 0 } as CSSProperties}>
-      <div className="pic-in" style={{ aspectRatio: r, "--at": at, "--pat": pat } as CSSProperties}>
+      <div className="pic-in" style={{ aspectRatio: r ?? shape(n), "--at": at, "--pat": pat } as CSSProperties}>
         {film ? <Film src={film} /> : <Img n={n!} alt={alt} wide={`(max-width: 760px) ${kind === "phone" ? 92 : 150}vw, ${Math.round(s * 6.4)}vw`} />}
       </div>
       {note && <figcaption>{note}</figcaption>}

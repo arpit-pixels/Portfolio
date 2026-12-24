@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Shell } from "../Shell";
 import { clamp, seg, smooth, rnd, say, usePointer, Draw, Pin, End } from "../kit";
-import { Intro, Part, Pic, Grid, Proof } from "../story";
+import { Intro, Part, Pic, Grid, Proof, List } from "../story";
 import { PHONE, tapped } from "../../phone";
 import { theme } from "../../theme/theme";
 
@@ -29,7 +29,7 @@ function Climb() {
           pop.current.forEach((o, i) => { const q = (t - o.t) / 900, a = i * 0.39; arrow(o.x + Math.cos(a) * q * 190, o.y + Math.sin(a) * q * 190 - q * 60, 12 * (1 - q) + 2, "#c6f432"); });
         }} />
       </div>
-      <div className="karma-copy"><h1 className="karma">1</h1><p className="karma-day">Day 1</p><p>{tapped("Karma, earned by an agent. Click to help it.")}</p></div>
+      <div className="karma-copy"><h1 className="karma">1</h1><p className="karma-day">Day 1</p><p>{tapped("A Reddit agent I built: 1,100 karma in four days. Click to help it.")}</p></div>
     </Pin>
   );
 }
@@ -101,6 +101,7 @@ export default function Page() {
           : <Grid><Pic n="reddit/a" s={6} r="932 / 340" note={<><b>473 upvotes</b> r/pcmasterrace</>} /><Pic n="reddit/b" s={6} r="932 / 340" d={1} note={<><b>349 upvotes</b> r/pcgaming</>} /></Grid>}
       </Part>
       <Lessons />
+      <Part side title={<>Every link <span className="tone">was removed.</span></>} text="For three months it reported its promotions as posted. They were. Then moderators took them down, and nobody had checked. I checked, and changed what it is for."><List items={[["With a link", "12 of the 12 I could check were gone."], ["Without a link", "1 of 27 was gone."], ["So it goes back and looks.", "Later it rereads its own comments, and what was removed becomes a rule."]]} /></Part>
       <Proof items={[["1,100", "karma in four days"], ["95", "comments, across 14 communities"], ["473", "upvotes on the best one"]]} />
       <End id="reddit-agent" role="The loop, the safety system and the self-learning, built end to end, 2026." />
     </Shell>

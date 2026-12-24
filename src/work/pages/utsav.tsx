@@ -1,41 +1,12 @@
-// Utsav Kamboj: she turns to the pointer, a floor plan becomes a house, and
+// Utsav Kamboj: a brick wall opens on her, a floor plan becomes a house, and
 // four shutters open on her series, her podcast plays in its studio. The house is the one drawn on her own site.
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { House } from "../house.js";
 import { Shell } from "../Shell";
-import { Draw, End, Open, Pin, calm, clamp, mix, seg, smooth, useFrame, usePointer } from "../kit";
+import { Draw, End, Open, Pin, calm, mix, seg, smooth, useFrame } from "../kit";
 import { Grid, Img, Intro, Part, Phones, Pic, Proof, Wide } from "../story";
 import { PHONE } from "../../phone";
-
-const RING = ["tedxstage", "visionary", "conclavestage", "cleanup", "baicstage", "council", "foaid", "home"];
-const picture = (src: string) => { const i = new Image(); i.src = src; return i; };
-const ready = (i?: HTMLImageElement) => !!i?.complete && i.naturalWidth > 0;
-
-// turn.webp: 24 heads, 6 across, from her left to her right, the same distance apart (tools/utsav.py)
-function Turn() {
-  const box = useRef<HTMLDivElement>(null), ptr = usePointer(box, true), at = useRef(11), pics = useRef<HTMLImageElement[]>([]);
-  useEffect(() => { pics.current = [picture(PHONE ? "/shots/utsav/turn.webp" : "/c/utsav/turn.webp"), ...RING.map((n) => picture(`${PHONE ? "/shots" : "/c"}/utsav/ring-${n}.webp`))]; }, []);
-  return (
-    <div className="fill" ref={box}>
-      <Draw draw={(c, w, h, t, dt) => {
-        const P = ptr.current, [her, ...ring] = pics.current, look = P.inside ? clamp(P.nx * 1.25, -1, 1) : 0;
-        at.current += (11 + look * (look < 0 ? 11 : 12) - at.current) * Math.min(1, dt / 130);
-        // her pictures stand on a wall that curves around her
-        const rw = PHONE ? w * 0.36 : Math.min(w * 0.14, h * 0.27), rh = rw * 1.25, y = h * (PHONE ? 0.3 : 0.27), n = ring.length;
-        for (let i = 0; i < n; i++) {
-          const x = (((i / n + t / 60000 - look * 0.02) % 1 + 1) % 1 - 0.5) * n * rw * 1.18, far = Math.abs(x) / (w / 2), im = ring[i];
-          if (!ready(im) || Math.abs(x) > w / 2 + rw) continue;
-          const s = 0.8 + 0.42 * far * far; c.globalAlpha = 0.85 * clamp((1.3 - far) / 0.5); c.drawImage(im, w / 2 + x * (1 + 0.12 * far * far) - (rw * s) / 2, y - (rh * s) / 2, rw * s, rh * s);
-        }
-        if (!ready(her)) return;
-        const U = her.naturalWidth / 6, V = her.naturalHeight / 4;
-        // two neighbouring heads, mixed, so she turns without steps
-        const H = PHONE ? Math.min(h * 0.68, w * 1.5) : h * 0.86, W = H * 0.75, a = Math.floor(at.current), k = at.current - a, head = (i: number, o: number) => { c.globalAlpha = o; c.drawImage(her, (i % 6) * U, Math.floor(i / 6) * V, U, V, (w - W) / 2, h - H, W, H); };
-        head(a, 1); if (k > 0.02 && a < 23) head(a + 1, k);
-      }} />
-    </div>
-  );
-}
+import { Wall } from "../heroes/Wall";
 
 function Build() {
   const prog = useRef(0);
@@ -107,8 +78,8 @@ const LINK: [string, string] = ["Open her media kit", "https://utsavkamboj.pages
 export default function Page() {
   return (
     <Shell>
-      <Open className="turn" title={<>She turns <span className="tone">to you.</span></>} hint="Move over her, left to right."><Turn /></Open>
-      <Intro link={LINK} facts={[["Design and code", "What I did, start to finish"], ["2026", "Live and in use"], ["Brands", "Who it has to win over"], ["No framework", "Plain HTML, CSS and JavaScript"]]}>
+      <Open className="wall-open" title={<>Brick by <span className="tone">brick.</span></>} hint="A site and media kit for architect Utsav Kamboj. Move the lamp across the wall." link={LINK}><Wall /></Open>
+      <Intro facts={[["Design and code", "What I did, start to finish"], ["2026", "Live and in use"], ["Brands", "Who it has to win over"], ["No framework", "Plain HTML, CSS and JavaScript"]]}>
         Utsav Kamboj is an architect who explains how India builds to 640K+ followers. She needed one page to send to brands. Most creators send a PDF. I built her a place.
       </Intro>
       <Wide film="/hero/utsav.mp4" />

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Shell } from "../Shell";
 import { clamp, mix, seg, smooth, usePointer, Draw, Pin, Open, End } from "../kit";
-import { Intro, Part, Pic, Grid } from "../story";
+import { Intro, Part, Pic, Grid, List } from "../story";
 
 const S = "/shots/nowgg/";
 // a game's picture with its corners already cut: cutting a hundred of them on every frame is what made this slow
@@ -42,22 +42,28 @@ function Field() {
 
 export default function Page() {
   return (
-    <Shell>
-      <Open title={<>1,000 games.<br />Now <span className="tone">what?</span></>} hint="Drag to wander. Click one to play."><Field /></Open>
-      <Intro link={["Visit now.gg", "https://now.gg"]} facts={[["Lead designer", "Discovery, game pages, player"], ["2019 to 2024", "Five years"], ["100M+ users", "PR Newswire, March 2024"], ["1,000+ games", "Nothing to install"]]}>
+    <Shell solid>
+      <Open title={<>1,000 games.<br />Now <span className="tone">what?</span></>} hint="now.gg, phone games in a browser tab. Drag to wander, click one to play." link={["Visit now.gg", "https://now.gg"]}><Field /></Open>
+      <Intro facts={[["Lead designer", "Discovery, game pages, player"], ["2019 to 2024", "Five years"], ["100M+ users", "PR Newswire, March 2024"], ["1,000+ games", "Nothing to install"]]}>
         now.gg runs phone games inside a browser tab. No download, no waiting. That took away the oldest wall in gaming, and put up a new one: too much to choose from.
       </Intro>
-      <Part title={<>We tried search. People <span className="tone">wandered.</span></>} text="The first homepage was a search box. But a bored person does not know the name of the game they want. So the page became shelves you can walk along.">
-        <Grid><Pic n="nowgg/home" pat="10% 0" kind="site" r="16 / 9.4" at="50% 0" note={<><b>Home</b> Games first, then more games. What is new, down the side.</>} /></Grid>
+      <Part title={<>We tried search. People <span className="tone">wandered.</span></>} text="The first homepage was one big, clean search box. People stared at it. A bored person does not know the name of the game they want. So I went back to the PM, and the page became shelves you can walk along.">
+        <Grid><Pic n="nowgg/live" pat="0 0" kind="site" r="2000 / 830" at="50% 0" note={<><b>Home, live today</b> Games first, then more games. What is new, down the side.</>} /></Grid>
       </Part>
-      <Part side title={<>One pink <span className="tone">button.</span></>} text="On a game page, everything that was not Play became quieter. Rating, maker, type: one line. Then the button.">
-        <Pic n="nowgg/game" full kind="site" r="1430 / 1010" /></Part>
+      <Part title={<>Three rows, <span className="tone">then stop.</span></>} text="An endless feed keeps you scrolling. We wanted you playing.">
+        <Grid><Pic n="nowgg/shelf" full kind="site" r="2000 / 1023" /></Grid>
+        <List items={[["Hot, in circles.", "Borrowed from stories. Everybody already knows how to tap one."], ["Top, then popular.", "Big pictures, short names. No scores to compare, no lists to read."], ["Categories at the bottom.", "Most people are not filtering. They are bored. So the filter waits."]]} />
+      </Part>
+      <Part side title={<>One pink <span className="tone">button.</span></>} text="The first game page had seven things to do: specs, reviews, chat, more games. The next one had a single thing to do. The game fills the page, and pink is only ever used for Play.">
+        <Pic n="nowgg/game1" full kind="site" r="16 / 10" /></Part>
       <Part side flip title={<>Then get out of <span className="tone">the way.</span></>} text="Press it, and the game is running in the same tab. No launcher. No second screen.">
         <Pic n="nowgg/running" pat="50% 50%" kind="site" r="16 / 10" /></Part>
-      <Part title={<>Browse, pick, <span className="tone">play.</span></>} text="The same three steps in one hand. The shelf, the pink button, and the games you left behind." />
+      <Part title={<>Browse, pick, <span className="tone">play.</span></>} text="The same steps in one hand. The circles stay, the shelf gets narrower, and the button gets closer to your thumb." />
       <Pin h={220} className="phones" draw={(p, st, t) => {
-        st.querySelectorAll<HTMLElement>("img").forEach((e, i) => { const n = i - 1, k = smooth(seg(p, -0.3 + i * 0.05, 0.14 + i * 0.05)), z = seg(p, 0.6, 1); e.style.transform = `translate(-50%,-50%) perspective(1300px) translate3d(${mix(0, n * 25, k)}vw,${mix(90, n ? 3 : -2, k) - z * (i + 1) * 3 + Math.sin(t / 1300 + i) * 0.8}vh,0) rotateY(${mix(0, n * -24, k)}deg) rotateZ(${n * k * 4}deg)`; });
-      }}>{["m-home", "m-detail", "m-profile"].map((n) => <img key={n} src={`${S}${n}.webp`} alt="" />)}</Pin>
+        st.querySelectorAll<HTMLElement>("img").forEach((e, i) => { const n = i - 0.5, k = smooth(seg(p, -0.3 + i * 0.05, 0.14 + i * 0.05)), z = seg(p, 0.6, 1); e.style.transform = `translate(-50%,-50%) perspective(1300px) translate3d(${mix(0, n * 25, k)}vw,${mix(90, 0, k) - z * (i + 1) * 3 + Math.sin(t / 1300 + i) * 0.8}vh,0) rotateY(${mix(0, n * -20, k)}deg) rotateZ(${n * k * 4}deg)`; });
+      }}>{["p-home", "p-game"].map((n) => <img key={n} src={`/c/nowgg/${n}.webp`} alt="" />)}</Pin>
+      <Part side title={<>A thousand games, <span className="tone">one frame.</span></>} text="The page around the game stays dark and quiet, and nothing in it moves from one game to the next. The game brings the colour.">
+        <Pic n="nowgg/game2" full kind="site" r="16 / 10" /></Part>
       <End id="nowgg" role="Lead product designer: discovery, game pages and the in-browser player, 2019 to 2024." link={["Visit now.gg", "https://now.gg"]} />
     </Shell>
   );

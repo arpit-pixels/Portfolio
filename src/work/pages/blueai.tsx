@@ -3,7 +3,8 @@ import { useRef } from "react";
 import { PHONE } from "../../phone";
 import { Shell } from "../Shell";
 import { seg, smooth, usePointer, Dots, Pin, Open, End } from "../kit";
-import { Intro, Part, Pic, Grid, Phones } from "../story";
+import { Tries, Score } from "../tries";
+import { Intro, Part, Pic, Grid, Phones, List } from "../story";
 
 // every sign is one point: the picture of all the signs goes to the graphics chip once, and the
 // chip picks, colours and moves them. a: column, row, brightness. b: colour of the photo there.
@@ -51,11 +52,20 @@ function Ascii() {
 export default function Page() {
   return (
     <Shell>
-      <Open title={<>There is a person<br />behind the <span className="tone">machine.</span></>} hint="Move over the type to find him."><Ascii /></Open>
-      <Intro link={["Visit bluestacks.ai", "https://bluestacks.ai"]} facts={[["Lead designer", "Homepage, sign up, dashboard, cash out"], ["2026", "Live"], ["Everyday people", "Not developers"], ["One new idea", "Own an AI that earns"]]}>
+      <Open title={<>There is a person<br />behind the <span className="tone">machine.</span></>} hint="BlueAI, a site where you own an AI agent. Move over the type to find him." link={["Visit bluestacks.ai", "https://bluestacks.ai"]}><Ascii /></Open>
+      <Intro facts={[["Lead designer", "Homepage, sign up, dashboard, cash out"], ["2026", "Live"], ["Everyday people", "Not developers"], ["One new idea", "Own an AI that earns"]]}>
         BlueAI lets you own an AI agent, give it skills, and get paid when it works. My job was to make something that new feel normal in ten seconds. The app is behind a sign in, so this is the public side.
       </Intro>
-      <Part title={<>From night <span className="tone">to day.</span></>} text="The first version was dark and dramatic. The live one starts in the light, with one plain sentence and one button." />
+      <Part title={<>One sentence, <span className="tone">five faces.</span></>} text="The idea hardly changed. What it should look like took five tries.">
+        <Tries items={[
+          { n: "blueai/t-dark", name: "Two hands in the dark", why: "Beautiful, and a little scary. This was onBlue Dark, where the idea was born." },
+          { n: "blueai/t-robot", name: "A friendly robot", why: "Drawn in letters, and waving. Charming, but it was not doing any work." },
+          { n: "blueai/t-light", name: "The same hands, lights on", why: "Easier to trust, but still very quiet." },
+          { n: "blueai/t-blue", name: "A working arm", why: "Letters again, but now a machine that does something. Right idea, quiet colour." },
+          { n: "blueai/home", name: "Live: the arm, in green", why: "One green, one plain sentence, one button.", won: true },
+        ]} />
+      </Part>
+      <Part title={<>From night <span className="tone">to day.</span></>} text="Turn the blinds: the page it came from, and the page that is live." />
       <Pin h={PHONE ? 190 : 260} className="blinds" draw={(p, st) => {
         st.querySelectorAll<HTMLElement>(".blind").forEach((b, i) => { b.style.transform = `rotateY(${smooth(seg(p, 0.12 + i * 0.045, 0.42 + i * 0.045)) * 180}deg)`; });
         st.querySelector<HTMLElement>(".blinds-in")!.style.transform = `rotateX(${10 - p * 10}deg) scale(${0.82 + p * 0.18})`;
@@ -75,6 +85,12 @@ export default function Page() {
           <Pic n="blueai/economy" full s={6} kind="site" r="16 / 10" note={<><b>What it is</b> Two kinds of worker: software and machines.</>} />
           <Pic n="blueai/how" full s={6} kind="site" r="16 / 10" d={1} note={<><b>How it works</b> Choose, make it yours, get paid.</>} />
         </Grid>
+      </Part>
+      <Part title={<>The old site won. <span className="tone">At first.</span></>} text="I put the old and new design side by side, sixteen screens, in front of AI reviewers who did not know which was which. They preferred the old one. I kept the look, fixed how it was carried out, told them which parts were final, and asked again.">
+        <Score rows={[["First round", 4], ["After the rework", 12]]} />
+      </Part>
+      <Part title={<>The parts nobody <span className="tone">notices.</span></>}>
+        <List items={[["Thirty times lighter.", "Seven 3D machines weighed 99 MB. Now 3.3, and they look the same."], ["The swap you never see.", "The next machine is made ready out of sight, and changes places behind a band of letters."], ["A headline that knows its column.", "On wide screens the type outgrew its space and broke into four lines. Now the column sets the size."]]} />
       </Part>
       <Part side title={<>Then turn off <span className="tone">the lights.</span></>} text="Halfway down, the page goes from day to night. Light for understanding it, dark for wanting it.">
         <Pic n="blueai/companies" full kind="site" r="16 / 10" /></Part>

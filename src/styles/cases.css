@@ -53,7 +53,6 @@
 .tunnel-q { display: block; margin-top: 0.5em; color: var(--ink-2); font: 400 var(--body)/1.3 var(--font); letter-spacing: 0; }
 .karma-copy { z-index: 2; isolation: isolate; }
 .karma-copy::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: min(40rem, 100vw); height: 15rem; translate: -50% 35%; background: radial-gradient(closest-side, rgb(var(--bg-rgb) / 0.95) 35%, rgb(var(--bg-rgb) / 0)); }
-.cut .open-copy { text-shadow: 0 0 1.5rem #000, 0 0 0.5rem #000; }
 @media (max-width: 760px) { .phones img:nth-child(2) { z-index: 2; } }
 .said { display: grid; gap: 1rem; } .said figure { margin: 0; padding: 1.25rem; border-radius: 1rem; background: #1b2226; } .said blockquote { margin: 0; font-size: 1.0625rem; line-height: 1.5; } .said figcaption { margin-top: 1rem; color: var(--ink-3); } .said b { color: #ff5a1f; font-weight: 550; }
 @media (max-width: 760px) { .karma-copy::before { height: 17rem; translate: -50% -12%; } }

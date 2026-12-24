@@ -120,8 +120,6 @@
   .msg { width: 78vw; }
   .door img { opacity: 0.14; }
   /* the two sites stand in a frame, like a browser on the page */
-  .seam .pin-stage > .fill { inset: 5rem var(--pad) auto; width: var(--in); height: calc(100svh - 6.5rem); overflow: hidden; border-radius: 1rem; }
-  .seam-line i { top: 1rem; } .seam .open-copy { left: calc(var(--pad) + 0.75rem); right: calc(var(--pad) + 0.75rem); bottom: calc(var(--under) + 2.25rem); padding: 1.25rem 1.5rem; }
 
   /* a wide film stands whole, with the words under it */
   .say--film .pin-stage { align-content: center; gap: 2.25rem; padding: 4rem 0 0; }
@@ -132,10 +130,6 @@
   .grow .pin-stage { display: grid; place-items: center; padding-top: 4rem; }
   .grow video { border-radius: 1rem !important; width: var(--in); height: auto; aspect-ratio: 4 / 5; object-position: 86% 50%; }
 
-  .chat { top: 42%; height: min(60svh, 34rem); }
-  .chat-face { height: 20%; flex: none; }
-  .chat-log { min-height: 0; }
-  .chat-ask { gap: 0.375rem; padding: 0.625rem 1rem 0.875rem; min-height: 0; }
   .chat-ask button { min-height: 2.5rem; padding: 0 0.875rem; }
   .bits { width: min(var(--in), 58svh); aspect-ratio: 537 / 643; grid-template: repeat(12, 1fr) / repeat(11, 1fr); }
   /* whole pixels for every piece, so no hairlines show once they have come together */
@@ -145,8 +139,6 @@
 
   .blinds-in { width: var(--in); width: round(down, var(--in), 10px); }
   .marks img { width: min(var(--in), 58svh); }
-  .cut-film { top: 42%; width: var(--in); } .cut-film video { border-radius: 1rem; }
-  .cut-head { bottom: 3.25rem; }
   .work-page .slam p { font-size: clamp(2.25rem, 10.5vw, 3.5rem); }
   .tunnel-say { bottom: calc(var(--under) + 4rem); }
   .lessons .pin-stage > div { inset: 5rem var(--pad) calc(var(--under) + 1rem); }
@@ -155,23 +147,14 @@
   .w4-row { flex-wrap: wrap; align-content: center; gap: 1rem; padding-top: 3rem; }
   .w4 { width: min(38vw, 19svh); } .w4 figcaption { margin-top: 0.625rem; font-size: 1.0625rem; }
   .typed img { width: min(24vw, 20svh); }
-  .tv-nav button { min-height: 2.75rem; }
-  .tv-nav { top: 4.25rem; } .tv { top: 43.5%; } .tv-screen { height: 37svh; }
   .slot-reels { --s: calc((var(--in) - 1.5rem) / 3); } .slot-reel { width: var(--s); padding-top: calc(50vh - var(--s) * 0.89); }
   .slot-form { right: var(--pad); } .slot-form input { flex: 1; width: 0; }
 
   .fold img { width: min(27vw, 32svh); }
   .fold-film { top: 58%; width: min(48vw, 22svh); }
   .fold-say { top: 5.5rem; left: 0; right: 0; text-align: center; font-size: 2rem; }
-  .hand-card, .hand-card:hover, .hand-card:focus-visible { width: min(28vw, 25svh); transform: translate(-50%, -50%) rotate(calc(var(--k) * 10deg)); }
   .phones img { height: 42svh; border-width: 4px; border-radius: 1.5rem; }
   /* the card hangs under the header and its picture gives way on a short phone; the file shows the newest rule */
-  .teach { top: calc(5.25rem + max(0px, (100svh - 664px) * 0.35)); transform: translateX(50%) scale(0.76); transform-origin: 50% 0; }
-  .teach > .ui > .ui-pic { height: clamp(5rem, calc(14rem - (700px - 100svh) * 1.6), 14rem); }
-  .teach-file { min-height: 6.75rem; } .teach-file p + .wait, .teach-file p:has(+ p:not(.wait)) { display: none; }
-  .deal { display: flex; align-items: center; gap: 0.75rem; padding: 0 19vw 24svh; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .deal img { position: static; flex: none; width: min(62vw, 46svh); margin: 0; transform: none; scroll-snap-align: center; }
-  .hand-open .open-copy { z-index: 5; }
 }
 
 /* short phones (SE): the hero gives the height back to the words */
@@ -201,29 +184,19 @@
 
 /* the scenes of the project pages, on the same two screens */
 @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
-  .teach { right: 50%; top: 42%; transform: translate(50%, -50%) scale(0.95); transform-origin: 50% 50%; gap: 1.25rem; } .teach-file { width: 15rem; }
   .doors-in { display: grid; place-items: center; } .doors-in video { height: auto; aspect-ratio: 16 / 10; }
-  .tv, .tv:hover { right: 50%; top: 40%; transform: translate(50%, -50%); } .tv-screen { height: 42vh; } .tv-nav { top: 40%; }
   .grow video { object-position: 96% 50%; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .chat { right: 7vw; top: calc(50% + 1.75rem); width: min(46vw, 24rem); height: calc(100svh - 5rem); transform: translateY(-50%); }
-  .chat-face { height: 24%; flex: none; } .chat-log { min-height: 0; padding: 0.75rem; }
   .chat-ask { gap: 0.375rem; padding: 0.5rem 0.75rem 0.75rem; min-height: 0; }
   .case-count { left: auto; right: var(--pad); bottom: 1.25rem; }
-  .teach { right: var(--pad); top: calc(50% + 1.75rem); flex-direction: row; align-items: flex-start; gap: 0.75rem; transform: translateY(-50%) scale(0.82); transform-origin: 100% 50%; }
-  .teach > .ui { width: 15rem; padding: 1.125rem; } .teach > .ui > .ui-pic { height: 5.25rem; } .teach-file { width: 12.5rem; min-height: 0; padding: 1rem; }
-  .teach-more { width: 29rem; top: 50%; gap: 0.625rem; grid-template-columns: repeat(4, 1fr); transform: translateY(-50%); } .teach-more .ui { width: 13.5rem; padding: 1rem; } .teach-more .ui-pic { height: 7rem; } .teach-open .open-copy { max-width: 38vw; }
-  .tv, .tv:hover { right: 24vw; top: calc(50% + 1.75rem); transform: translateY(-50%); padding: 0.625rem 0.625rem 1.75rem; border-radius: 1.5rem; } .tv-screen { height: 58vh; border-radius: 1rem; }
-  .tv::after { right: 1.25rem; bottom: 0.5rem; width: 0.75rem; height: 0.75rem; }
-  .tv-nav { left: auto; right: var(--pad); top: calc(50% + 1.75rem); transform: translateY(-50%); display: grid; gap: 0; }
   .w4-row { flex-wrap: nowrap; align-content: normal; gap: 1.5rem; padding-top: 3.5rem; } .w4 { width: 27vh; } .w4 figcaption { margin-top: 0.625rem; font-size: 1rem; white-space: nowrap; }
   .doors-in { display: block; } .doors-in video { height: calc(100% - 3.5rem); margin-top: 3.5rem; aspect-ratio: auto; object-position: 50% 0; }
   .wins { grid-template-columns: repeat(7, 1fr); width: min(86vw, 112vh); margin-top: 3.5rem; } .bits { margin-top: 3.5rem; }
   .karma-copy { padding-top: 3.5rem; } .karma { font-size: 40vh; } .karma-copy .karma-day { margin-top: 1rem; } .karma-copy p { margin-top: 0.5rem; }
   .msg { top: 57%; } .tunnel-say { bottom: 0.75rem; font-size: 1.5rem; }
   .blinds-in { width: min(76vw, 118vh); margin-top: 3.5rem; }
-  .cut-film { top: 43%; width: 76vh; } .cut-film video { border-radius: 0.75rem; } .cut-head { bottom: 0.75rem; height: 7rem; }
   .grow video { height: calc(100% - 3.5rem); margin-top: 3.5rem; object-position: 50% 0; }
   .fold img, .fold-film { width: 32vh; } .fold-film { top: 50%; margin-top: 1.75rem; }
   .fold-say { left: 6vw; right: auto; top: 50%; transform: translateY(-50%); text-align: left; font-size: 2rem; }

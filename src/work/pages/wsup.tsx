@@ -25,7 +25,7 @@ function Chat() {
   };
   return (
     <div className="chat">
-      <img className="chat-face" src={S + "c5.webp"} alt="" />
+      <img className="chat-face" src={S + "duke.webp"} alt="" />
       <div className="chat-log" ref={box} aria-live="polite">
         {log.map(([me, m], i) => <p key={i} className={me ? "me" : ""}>{m}</p>)}
         {busy && <p className="typing"><i /><i /><i /></p>}
@@ -56,12 +56,12 @@ const COLS = PHONE ? 11 : 12, ROWS = 132 / COLS; // 132 pieces, one per componen
 const WHOLE = PHONE ? "/m/shots/wsup/explore.webp" : S + "explore-desktop.webp"; // a phone gets three characters, close up
 export default function Page() {
   return (
-    <Shell>
-      <Open className="chat-open" title={<>Talk to <span className="tone">it.</span></>} hint="This case study answers back.">
+    <Shell solid>
+      <Open className="chat-open" title={<>Talk to <span className="tone">it.</span></>} hint={PHONE ? "WSUP.ai, an app for AI characters." : "WSUP.ai, an app for talking to AI characters. This one answers back."} link={["See the design system", "https://github.com/arpityadav-bst/wsup-screen-library"]} more={["Read the research", "/wsup-competitive-analysis.pdf"]}>
         <div className="cast fill" aria-hidden="true">{[0, 1, 2, 3].map((r) => <div key={r} className="cast-row">{[...Array(16)].map((_, i) => <img key={i} src={`${S}c${((i * 3 + r * 5) % 16) + 1}.webp`} alt="" />)}</div>)}</div>
         <Chat />
       </Open>
-      <Intro link={["See the design system", "https://github.com/arpityadav-bst/wsup-screen-library"]} more={["Read the research", "/wsup-competitive-analysis.pdf"]} facts={[["Founding designer", "Then lead, for the whole product"], ["2024 to 2026", "November to June"], ["Web, iOS, Android", "One system under all three"], ["1.79M", "Visits a month, Semrush, March 2026"]]}>
+      <Intro facts={[["Founding designer", "Then lead, for the whole product"], ["2024 to 2026", "November to June"], ["Web, iOS, Android", "One system under all three"], ["1.79M", "Visits a month, Semrush, March 2026"]]}>
         WSUP was a place to talk to AI characters. I joined when it was an idea, designed it from the first screen to the last, and stayed until the lights went out.
       </Intro>
       <Part title={<>It launched with <span className="tone">four screens.</span></>} text="Sign up, explore, meet a character, talk. Everything else had to earn its place.">
@@ -73,6 +73,10 @@ export default function Page() {
       </Part>
       <Part side title={<>Twenty minutes in Discord, <span className="tone">every day.</span></>} text="For 18 months I read what people complained about. One person is an opinion. Three in a week is a pattern, and a pattern went on the board.">
         <List items={[["Creators got a stage.", "Profiles, a leaderboard, and gifts from people who like their characters."], ["Regulars got a reason to return.", "50 free credits a day, and a streak that grows."], ["Chats got pictures.", "Characters can answer with more than words."]]} />
+      </Part>
+      <Proof items={[["1,812", "Discord messages studied, a whole year"], ["620+", "screenshots of nine rivals"], ["5", "kinds of people, instead of one average user"]]} />
+      <Part title={<>They came to chat. They stayed to <span className="tone">show off.</span></>} text="About three months in, people were posting their characters to get a reaction. It was not a chatbot any more. It was a stage, so I designed one.">
+        <Grid><Pic n="wsup/creator" pat="0 50%" kind="site" r="1436 / 560" note={<><b>Creator mode</b> Finish a few small tasks, and your profile turns into a studio.</>} /></Grid>
       </Part>
       <Part title={<>So four screens became a <span className="tone">world.</span></>}>
         <Grid>
@@ -86,6 +90,9 @@ export default function Page() {
       </Part>
       <Part side flip title={<>The call I got <span className="tone">wrong.</span></>} text="We removed reference images from the character maker because few people used them. Those few were our best creators. Now I ask who uses it, before how many.">
         <Pic n="wsup/maker" full kind="site" r="704 / 372" />
+      </Part>
+      <Part title={<>Three ideas I <span className="tone">let go.</span></>}>
+        <List items={[["A tidy menu.", "Twenty categories, folded into one dropdown. People opened the top three and never saw the rest. Sideways tabs brought them back within a week."], ["Glass popups.", "Lovely in Figma. On top of real characters, nobody could read them. Solid ones shipped, and I now test on three backgrounds."], ["A game pass.", "Streaks, tiers, gems. My PM said it looked like a mobile game, not a companion. I argued, then agreed."]]} />
       </Part>
       <Pin h={340} className="shatter" draw={(p, st) => {
         const q = smooth(seg(p, 0.08, 0.72));
@@ -101,7 +108,10 @@ export default function Page() {
       <Part title={<>One system held it <span className="tone">together.</span></>} text="Tokens, components and patterns, written down in a live style guide so designers, engineers and AI agents all build the same thing.">
         <Grid><Pic n="wsup/tokens" pat="35% 0" s={6} kind="site" r="16 / 10" at="0 0" note={<b>Colours</b>} /><Pic n="wsup/components" pat="35% 0" s={6} kind="site" r="16 / 10" at="0 0" d={1} note={<b>Components</b>} /></Grid>
       </Part>
-      <Proof items={[["1.79M", "visits a month"], ["17 min", "in an average visit"], ["71%", "of visitors came back"]]} />
+      <Proof items={[["1.79M", "visits a month"], ["17 min", "in an average visit"], ["71%", "typed the address or came straight in"]]} />
+      <Part title={<>Closing it <span className="tone">kindly.</span></>} text="When the end was decided, the goodbye became a design job too. Three warnings became one, in plain words.">
+        <List items={[["Stop taking money.", "Paid plans went first, so nobody paid for something that was leaving."], ["Give people time.", "Weeks to keep talking, then weeks to come back and read."], ["Leave a door.", "At the very end, a page that points to other places to go."]]} />
+      </Part>
       <Goodbye />
       <End id="wsup" role="Founding and lead product designer, web, iOS and Android, November 2024 to June 2026." link={["See the design system", "https://github.com/arpityadav-bst/wsup-screen-library"]} more={["Read the research", "/wsup-competitive-analysis.pdf"]} />
     </Shell>

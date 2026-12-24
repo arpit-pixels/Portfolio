@@ -3,7 +3,8 @@
 import { useRef } from "react";
 import { Shell } from "../Shell";
 import { clamp, mix, seg, smooth, usePointer, Dots, Pin, End } from "../kit";
-import { Intro, Part, Wide } from "../story";
+import { Intro, Part, Pic, Grid, Wide, Compare, List } from "../story";
+import { Arrow, Go } from "../../router";
 
 // a: place, brightness, which hand. b.x: a number of its own. The last 70 points are the spark.
 const VERT = `
@@ -48,7 +49,7 @@ function Hands() {
           return { p: [p.x, p.y], on: p.inside ? 1 : 0, gap: mix(0.24, -0.004, smooth(seg(prog.current, 0.05, 0.7))) * w, sz: Math.max(w * 1.05, h * 1.2), touch: seg(prog.current, 0.66, 0.74), cy: h * 0.46 };
         }} />
       </div>
-      <div className="open-copy hands-a"><h1>Close the <span className="tone">gap.</span></h1><p>Scroll slowly. Or scatter them.</p></div>
+      <div className="open-copy hands-a"><h1>Close the <span className="tone">gap.</span></h1><p>onBlue Dark, a concept for a site where people hire AI workers. Scroll slowly.</p></div>
       <p className="big hands-b">Work, for both of us.</p>
     </Pin>
   );
@@ -59,11 +60,11 @@ export default function Page() {
   return (
     <Shell>
       <Hands />
-      <Intro facts={[["Concept", "Idea, art direction and build"], ["2026", "Before the green one"], ["Seven workers", "Drawn as one set"], ["Particles", "Drawn live, and they move when you do"]]}>
+      <Intro facts={[["Concept", "Idea, art direction and build"], ["2026", "Before the green one"], ["Eight workers", "Drawn as one set"], ["Particles", "Drawn live, and they move when you do"]]}>
         The first, dark version of the onBlue site: a night world where people and AI workers meet halfway. The site opens on two hands made of nothing but points of light.
       </Intro>
       <Wide film="/hero/blueai.mp4" />
-      <Part title={<>Seven workers, <span className="tone">one family.</span></>} text="A robotaxi and a research tool have nothing in common. The same white shell, the same blue light and the same angle make them a team." />
+      <Part title={<>Many workers, <span className="tone">one family.</span></>} text="A robotaxi and a research tool have nothing in common. The same white shell, the same blue light and the same angle make them a team." />
       <Pin h={420} className="rail" draw={(p, st) => {
         const r = st.querySelector<HTMLElement>(".rail-row")!;
         r.style.transform = `translate3d(${-p * (r.scrollWidth - window.innerWidth)}px,0,0)`;
@@ -72,6 +73,17 @@ export default function Page() {
       }}>
         <div className="rail-row"><p className="big">Some have hands.<br />Some have code.</p>{JOBS.map((j) => <figure key={j}><img src={`/shots/onblue-dark/${j}.webp`} alt={j.replace("-", " ")} /></figure>)}</div>
       </Pin>
+      <Part title={<>Light is not a <span className="tone">negative.</span></>} text="Turning the colours round made it look like an inverted photo. So I started again with one rule. On black, a card stands out by being lighter. On white, it has to be raised. Drag the line.">
+        <Compare a="onblue-dark/dark" b="onblue-dark/light" says={["Dark", "Light"]} r="16 / 10" />
+      </Part>
+      <Part title={<>Every worker owns <span className="tone">two outfits.</span></>} text="A dark screen on a white page is a black slab. So the pictures were redrawn for daylight, in the same pose, from the same camera.">
+        <Grid>{["physical-ai", "growth-agent", "delivery-drone"].map((n) => <div key={n} className="span4"><Compare a={`onblue-dark/${n}-d`} b={`onblue-dark/${n}-l`} says={["Dark", "Light"]} r="1000 / 1339" /></div>)}</Grid>
+      </Part>
+      <Part title={<>Four tries at one <span className="tone">spark.</span></>} text="Where the fingers nearly touch, the light splits into colour. On white, that is surprisingly hard.">
+        <List items={[["Red and cyan.", "It looked like a printing mistake."], ["Black and white.", "It looked like a dirty shadow."], ["Soft colour.", "Better, but blue has almost no red in it, so one copy came out black."], ["Painted.", "The colours are now drawn on purpose, not pulled out of the picture."]]} />
+      </Part>
+      <Part side title={<>It never launched. It <span className="tone">grew up.</span></>} text={<>This page became the light one, and the light one became the BlueAI site that is live today. Same headline, same bones. <Go className="btn btn-ghost go-on" to="/work/blueai">See what it became <Arrow /></Go></>}>
+        <Pic n="blueai/home" full kind="site" r="16 / 10" /></Part>
       <End id="onblue-dark" role="Concept, art direction and build, 2026." />
     </Shell>
   );

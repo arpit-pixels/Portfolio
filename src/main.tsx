@@ -13,6 +13,8 @@ import "./styles/cases.css";
 import "./theme/themes.css";
 import "./theme/dock.css";
 import App from "./App";
-import "./styles/phone.css";   // last, so it wins
+import "./styles/phone.css";   // after the pages, so it wins
+import "./styles/heroes.css";
+import "./styles/tries.css"; // its own phone rules are inside
 
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);

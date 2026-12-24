@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
   {
     id: "wsup", name: "WSUP.ai", kind: "Lead UX, design system", year: "2025", size: "tall",
     line: "AI character platform. Design system of 132 components that a designer agent now reads from.",
-    video: "/hero/wsup.mp4", image: "/hero/wsup.jpg", stat: ["1M+", "monthly visits"],
+    video: "/hero/wsup.mp4", image: "/hero/wsup.jpg", stat: ["1.79M", "visits a month"],
   },
   {
     id: "sixlabs", name: "6labs", kind: "Website, WebGL", year: "2026", size: "half",
@@ -38,29 +38,29 @@ export const PROJECTS: Project[] = [
     video: "/hero/bluestacksai.mp4", image: "/hero/bluestacksai.jpg", href: "https://bluestacks.ai",
   },
   {
+    id: "utsav", name: "Utsav Kamboj", kind: "Website, media kit", year: "2026", size: "hero",
+    line: "An architect's media kit, built as a place: she turns to you, a floor plan rises into a house.",
+    video: "/hero/utsav.mp4", image: "/hero/utsav.jpg", href: "https://utsavkamboj.pages.dev",
+  },
+  {
+    id: "hoichoi", name: "Hoichoi", kind: "Conversion study, redesign", year: "2026", size: "tall",
+    line: "Why a loved Bengali streaming product leaks at the paywall, with a connected demo and a narrated film.",
+    image: "/c/hoichoi/card.webp", href: "https://hoichoi-beta.vercel.app/plans/",
+  },
+  {
     id: "onblue-dark", name: "onBlue Dark", kind: "Landing page", year: "2026", size: "third",
     line: "Two hands, one human and one machine, drawn in particles. The work economy for digital and physical AI.",
     video: "/hero/blueai.mp4", image: "/hero/blueai.jpg",
   },
   {
-    id: "hoichoi", name: "Hoichoi", kind: "Conversion study, redesign", year: "2026", size: "third",
-    line: "Why a loved Bengali streaming product leaks at the paywall, with a connected demo and a narrated film.",
-    video: "/hero/hoichoi.mp4", image: "/hero/hoichoi.jpg", href: "https://hoichoi-beta.vercel.app/plans/",
-  },
-  {
-    id: "utsav", name: "Utsav Kamboj", kind: "Website, media kit", year: "2026", size: "third",
-    line: "An architect's media kit, built as a place: she turns to you, a floor plan rises into a house.",
-    video: "/hero/utsav.mp4", image: "/hero/utsav.jpg", href: "https://utsavkamboj.pages.dev",
-  },
-  {
-    id: "bluestacks", name: "BlueStacks", kind: "Website redesign", year: "", size: "half",
+    id: "bluestacks", name: "BlueStacks", kind: "Website redesign", year: "", size: "third",
     line: "The homepage and the game page template of the world's #1 Android emulator.",
-    image: "/img/bluestacks.jpg",
+    image: "/c/bluestacks/home-after-top.webp",
   },
   {
-    id: "nowgg", name: "now.gg", kind: "Product design", year: "", size: "half",
+    id: "nowgg", name: "now.gg", kind: "Product design", year: "", size: "third",
     line: "Cloud gaming for 100M+ users: game discovery, detail pages and instant browser play.",
-    fan: ["/shots/nowgg/p4.webp", "/shots/nowgg/p2.webp", "/shots/nowgg/p1.webp", "/shots/nowgg/p5.webp", "/shots/nowgg/p3.webp"],
+    image: "/c/nowgg/card.webp",
   },
   {
     id: "designer-agent", agent: true, name: "Designer Agent", kind: "AI agent", year: "2025", size: "third",

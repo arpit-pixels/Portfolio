@@ -43,12 +43,12 @@ function Machine() {
   );
 }
 
-const STEPS = ["It scouts.", "It writes.", "It films.", "Strangers judge."];
+const STEPS = [["It scouts.", "It watches what works now, frame by frame, with the sound on."], ["It writes.", "The product sits inside the story, not after it."], ["It films.", "Characters, camera and voice, built in code."], ["Strangers judge.", "Fresh readers who never saw the script."]];
 export default function Page() {
   return (
     <Shell>
-      <Open className="slot-open" title={<>A brand in.<br />A <span className="tone">film</span> out.</>} hint="Try the toy version. The real one writes, voices and builds a new film."><Machine /></Open>
-      <Intro link={["Get the skill", "https://github.com/arpityadav-bst/blueai-shorts-maker"]} facts={[["Skill design", "Rules, renderer, reviewers"], ["2026", "Open to use"], ["Any brand", "A name and a number go in"], ["Finished films", "With title and description"]]}>
+      <Open className="slot-open" title={<>A brand in.<br />A <span className="tone">film</span> out.</>} hint="Try the toy version. The real one writes, voices and builds a new film." link={["Get the skill", "https://github.com/arpityadav-bst/blueai-shorts-maker"]}><Machine /></Open>
+      <Intro facts={[["Skill design", "Rules, renderer, reviewers"], ["2026", "Open to use"], ["Any brand", "A name and a number go in"], ["Finished films", "With title and description"]]}>
         Brands ask for ten videos. What they need is one that somebody finishes. This skill finds what people are watching now, writes a story around the product, and films it.
       </Intro>
       <Pin h={330} className="gates" draw={(p, st) => {
@@ -60,12 +60,13 @@ export default function Page() {
         const f = st.querySelector<HTMLElement>(".gates-film")!, q = smooth(seg(p, 0.8, 1)); f.style.transform = `translate(-50%,-50%) scale(${0.55 + q * 0.45})`; f.style.opacity = String(seg(p, 0.8, 0.88));
       }}>
         <div className="gates-film"><Film src="/videos/blueai.mp4" /></div>
-        {STEPS.map((s) => <div key={s} className="gate"><p className="big">{s}</p></div>)}
+        {STEPS.map(([s, w]) => <div key={s} className="gate"><div><p className="big">{s}</p><p className="gate-why">{w}</p></div></div>)}
       </Pin>
       <Part title={<>Different worlds, <span className="tone">same maker.</span></>} text="It picks the look that suits the idea, not the one it used yesterday.">
         <Grid className="films">{[0, 1, 3, 5].map((i) => <figure key={F[i]} className="pic half" data-rise style={{ "--s": 3, "--d": i % 4 } as CSSProperties}><div className="pic-in" style={{ aspectRatio: "9 / 16" }}><Film src={`/shots/onblue/${F[i]}.mp4`} poster={`/shots/onblue/${F[i]}.jpg`} /></div><figcaption>{IDEA[i]}</figcaption></figure>)}</Grid>
       </Part>
       <Part side title={<>Strangers have the <span className="tone">last word.</span></>} text="Fresh agents that never saw the script watch the film cold. If they get lost or bored, it goes back."><List items={[["Would a 12 year old follow it?", "If not, it is too clever."], ["Would you watch to the end?", "If not, the start is wrong."], ["Is every claim true?", "If not, it never ships."]]} /></Part>
+      <Part side title={<>It kept telling the <span className="tone">same joke.</span></>} text="One film was easy. A whole order was not: the same kind of person, the same twist, a new title."><List items={[["53 scripts sent back.", "Mostly because two of them read like the same video."], ["28 films sent back.", "A prop that looked like something else was enough."], ["Now it remembers.", "A new idea is checked against the films already made."]]} /></Part>
       <End id="shorts-maker" role="Skill design, story rules, renderer and the blind reviewers, 2026." link={["Get the skill", "https://github.com/arpityadav-bst/blueai-shorts-maker"]} />
     </Shell>
   );

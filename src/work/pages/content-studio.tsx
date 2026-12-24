@@ -1,28 +1,18 @@
-// Content Studio: a hand of seven topics. Pick one and it deals itself out,
-// then the deck folds into a film.
-import { useState } from "react";
+// Content Studio: a headline goes in, a post comes out, then the deck folds into a film.
 import { Shell } from "../Shell";
 import { mix, seg, smooth, Pin, Film, Open, End } from "../kit";
 import { Img, Intro, Part, Pic, Grid, Row, List } from "../story";
 import { PHONE } from "../../phone";
+import { Press } from "../heroes/Press";
 
-const D: [string, number][] = [["qwen-37-max", 5], ["chatgpt-1b-users", 6], ["openai-dreaming-v3", 5], ["china-295b-ai", 6], ["shazeer-openai", 5], ["microsoft-mai", 6], ["great-american-ai-act", 5]];
 const src = (d: string, i: number) => `/shots/studio/${d}-${i}.webp`;
-function Hand() {
-  const [on, setOn] = useState<number | null>(null);
-  return (
-    <div className={"hand fill" + (on !== null ? " is-dealt" : "")}>
-      {D.map(([d], i) => <button key={d} className={"hand-card" + (on === i ? " is-on" : "")} style={{ ["--k" as string]: i - 3 }} onClick={() => setOn(on === i ? null : i)} aria-label={`Deal the ${d.replaceAll("-", " ")} carousel`}><img src={src(d, 1)} alt="" /></button>)}
-      {on !== null && <div className="deal" key={on} onClick={() => setOn(null)}>{[...Array(D[on][1])].map((_, i) => <img key={i} src={src(D[on][0], i + 1)} alt="" style={{ ["--n" as string]: i - (D[on][1] - 1) / 2, animationDelay: `${i * 80}ms` }} />)}</div>}
-    </div>
-  );
-}
+const LINK: [string, string] = ["Watch the channel", "https://www.youtube.com/@appydecodes"];
 
 export default function Page() {
   return (
     <Shell>
-      <Open className="hand-open" title={<>Pick a <span className="tone">topic.</span></>} hint="It deals the whole carousel."><Hand /></Open>
-      <Intro link={["Watch the channel", "https://www.youtube.com/@appydecodes"]} facts={[["My own studio", "Brand, tools and checks"], ["2026", "Runs on my computer"], ["$0 a post", "Everything is made locally"], ["18 covers", "Studied, then turned into patterns"]]}>
+      <Open className="press-open" title={<>Headline in.<br />Post <span className="tone">out.</span></>} hint="An agent that turns AI news into posts. Click the post to turn the slide." link={LINK}><Press /></Open>
+      <Intro facts={[["My own studio", "Brand, tools and checks"], ["2026", "Runs on my computer"], ["$0 a post", "Everything is made locally"], ["18 covers", "Studied, then turned into patterns"]]}>
         Give it one news story about AI. It gives back a finished carousel and a narrated film, in one style, with the facts checked. The style is mine. The late nights are not.
       </Intro>
       <Part title={<>One story, <span className="tone">told properly.</span></>} text="A cover that stops you, then one idea per slide, then the question everybody asks. Slide through it.">
@@ -42,7 +32,7 @@ export default function Page() {
         <Grid>{["qwen-37-max-1", "openai-dreaming-v3-1", "chatgpt-1b-users-1", "microsoft-mai-1"].map((n, i) => <Pic key={n} n={`studio/${n}`} s={3} half r="4 / 5" d={i} />)}</Grid>
       </Part>
       <Part side title={<>And nothing leaves <span className="tone">unchecked.</span></>} text="A second agent, which did not make it, looks at every slide and every frame."><List items={[["Is it true?", "Each claim needs a source."], ["Is it clear?", "Someone should be able to name the point of each slide."], ["Would you stop?", "If not, the cover starts again."]]} /></Part>
-      <End id="content-studio" role="Brand system, image, voice, motion and the quality gate, built end to end, 2026." link={["Watch the channel", "https://www.youtube.com/@appydecodes"]} />
+      <End id="content-studio" role="Brand system, image, voice, motion and the quality gate, built end to end, 2026." link={LINK} />
     </Shell>
   );
 }

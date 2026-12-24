@@ -186,11 +186,15 @@ export function Film({ src, poster, style, className, fly, led }: { src: string;
 }
 
 /** The first screen: the thing you can play with, a title over it, one hint. */
-export function Open({ title, hint, children, className = "", stage }: { title: ReactNode; hint: string; children: ReactNode; className?: string; stage?: RefObject<HTMLElement | null> }) {
+export type Out = [string, string];
+/** The main way out of a page, big and where the eye already is; the second one stands beside it. */
+export const Leave = ({ link, more }: { link?: Out; more?: Out }) => (link || more ? <div className="open-go">{link && <a className="btn btn-volt btn-live" href={link[1]} target="_blank" rel="noreferrer">{link[0]} <Arrow /></a>}{more && <a className="btn btn-ghost" href={more[1]} target="_blank" rel="noreferrer">{more[0]}</a>}</div> : null);
+
+export function Open({ title, hint, children, className = "", stage, link, more }: { title: ReactNode; hint: string; children: ReactNode; className?: string; stage?: RefObject<HTMLElement | null>; link?: Out; more?: Out }) {
   return (
     <section ref={stage} className={"open " + className}>
       {children}
-      <div className="open-copy"><h1>{title}</h1><p>{tapped(hint)}</p></div>
+      <div className="open-copy"><h1>{title}</h1><p>{tapped(hint)}</p><Leave link={link} more={more} /></div>
     </section>
   );
 }
@@ -202,10 +206,7 @@ export function End({ id, role, link, more }: { id: string; role: string; link?:
     <>
       <section className="end wrap">
         <p data-rise>{role}</p>
-        {(link || more) && <div data-rise>
-          {link && <a className="btn btn-volt" href={link[1]} target="_blank" rel="noreferrer">{link[0]} <Arrow /></a>}
-          {more && <a className="btn btn-ghost" href={more[1]} target="_blank" rel="noreferrer">{more[0]}</a>}
-        </div>}
+        {(link || more) && <div data-rise><Leave link={link} more={more} /></div>}
       </section>
       <Go className="door" to={`/work/${n.id}`}>
         {n.image ? <img src={lite(n.image)} alt="" loading="lazy" /> : <span className="door-fan" aria-hidden="true">{n.fan?.slice(0, 5).map((f) => <img key={f} src={f} alt="" loading="lazy" />)}</span>}
