@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { Shell } from "../Shell";
 import { mix, seg, smooth, calm, useFrame, usePointer, Draw, Pin, Film, Open, End } from "../kit";
-import { Intro, Part, Pic, Grid, Phones, Quote, List, Proof, Compare } from "../story";
+import { Intro, Part, Pic, Grid, Phones, List, Proof, Compare } from "../story";
 import { PHONE, TOUCH } from "../../phone";
 import { theme } from "../../theme/theme";
 import { Ugc } from "./onblue-ugc";
@@ -90,7 +90,6 @@ export default function Page() {
       <Part title={<>Built for the <span className="tone">thumb.</span></>} text="The site and the product each have their own phone layout. The ring still turns, and a yes is one thumb away."><Phones n={["onblue/app-m1", "onblue/m1", "onblue/app-m2"]} alt="onBlue on a phone" /></Part>
       <Part title={<>And the views <span className="tone">rolled in.</span></>} text="A team effort. I designed the product, and made some of the videos." />
       <Proof items={[["1.4M+", "views across onBlue campaigns since October"], ["100K", "views for one brand in its first seven days"], ["830K", "on the first campaign. The goal was 750K"]]} />
-      <Quote who="Rosen Sharma, CEO, BlueStacks">“The onBlue website is the best design I have seen in the past <span className="tone">15 years</span> of BlueStacks. It's exceptional work.”</Quote>
       <End id="onblue" role="Website, brand and the whole signed-in product, 2026." link={["Visit onblue.ai", "https://onblue.ai"]} />
     </Shell>
   );

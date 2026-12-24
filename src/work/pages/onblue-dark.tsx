@@ -4,7 +4,7 @@ import { useRef } from "react";
 import "../../styles/pages/onblue-dark.css";
 import { Shell } from "../Shell";
 import { clamp, mix, seg, smooth, usePointer, Dots, Pin, End } from "../kit";
-import { Intro, Part, Pic, Grid, Wide, Compare } from "../story";
+import { Intro, Part, Pic, Grid, Wide, Compare, Quote } from "../story";
 import { Arrow, Go } from "../../router";
 import { Names } from "./onblue-dark-parts";
 
@@ -85,6 +85,7 @@ export default function Page() {
       <Part title={<>One spark, <span className="tone">painted by hand.</span></>} text="Where the fingers nearly touch, the light splits into colour. On white that is surprisingly hard, so I drew every colour on purpose." />
       <Part side title={<>The idea <span className="tone">lives on.</span></>} text={<>Open bluestacks.ai today and the first thing you read is this headline: the work economy for digital and physical AI. <Go className="btn btn-ghost go-on" to="/work/blueai">See what it became <Arrow to="next" /></Go></>}>
         <Pic n="blueai/home" full kind="site" r="16 / 10" /></Part>
+      <Quote who="Rosen Sharma, CEO, BlueStacks, about onBlue Dark, now the BlueAI website">“The onBlue website is the best design I have seen in the past <span className="tone">15 years</span> of BlueStacks. It's exceptional work.”</Quote>
       <End id="onblue-dark" role="Concept, art direction and build, 2026." link={["Visit bluestacks.ai", "https://bluestacks.ai"]} />
     </Shell>
   );

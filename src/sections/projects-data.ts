@@ -20,12 +20,13 @@ export const PROJECTS: Project[] = [
     id: "onblue", group: "blue", name: "onBlue", kind: "Website, brand, product", year: "2026", size: "hero",
     line: "UGC marketing platform: it makes the videos, creators post them. I designed the brand, the site and the whole signed-in product.",
     video: "/hero/onblue.mp4", image: "/hero/onblue.jpg",
-    stat: ["Best in 15 years", "the CEO's words"], href: "https://onblue.ai",
+    href: "https://onblue.ai",
   },
   {
     id: "onblue-dark", group: "blue", name: "onBlue Dark", kind: "Landing page", year: "2026", size: "tall",
     line: "Two hands, one human and one machine, drawn in particles. The work economy for digital and physical AI.",
     video: "/hero/blueai.mp4", image: "/hero/blueai.jpg",
+    stat: ["Best in 15 years", "the CEO's words"],
   },
   {
     id: "blueai-app", group: "blue", name: "BlueAI desktop app", kind: "Desktop app", year: "2026", size: "half",
@@ -36,6 +37,7 @@ export const PROJECTS: Project[] = [
     id: "blueai", group: "blue", name: "BlueAI website", kind: "Website, signed-in product", year: "2026", size: "half",
     line: "bluestacks.ai on the Volt design: homepage, application, dashboard and cash out.",
     video: "/hero/bluestacksai.mp4", image: "/hero/bluestacksai.jpg", href: "https://bluestacks.ai",
+    stat: ["Best in 15 years", "the CEO's words"],
   },
   {
     id: "utsav", group: "products", name: "Utsav Kamboj", kind: "Website, media kit", year: "2026", size: "hero",

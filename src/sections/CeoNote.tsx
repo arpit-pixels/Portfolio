@@ -51,7 +51,7 @@ export function CeoNote() {
 
   const done = lit >= WORDS.length;
   return (
-    <section data-glimpse ref={track} className="note" id="note" aria-label={`${LINE} Rosen Sharma, CEO, BlueStacks`}>
+    <section data-glimpse ref={track} className="note" id="note" aria-label={`${LINE} Rosen Sharma, CEO, BlueStacks, about onBlue Dark, now the BlueAI website`}>
       <div className="note-stage">
         <div ref={body} className={"note-body wrap" + (done ? " is-read" : "")} aria-hidden="true">
           <p className="note-line">
@@ -64,7 +64,7 @@ export function CeoNote() {
             <span className="note-avatar">R</span>
             <span>
               <strong>Rosen Sharma</strong>
-              <em>CEO, BlueStacks</em>
+              <em>CEO, BlueStacks, about onBlue Dark, now the BlueAI website</em>
             </span>
           </div>
           <div className={"note-proof" + (done ? " is-in" : "")}>
