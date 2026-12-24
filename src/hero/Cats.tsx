@@ -1,22 +1,28 @@
 // Cats behind him. They come up on the beat, dance on it and drop back, all timed by the
 // music's own clock. Every world has its own cats, and they move the way its song does: pop bounces, the
-// ocarina sways, the solo violin creeps and stares, the bells jump. Without music, one looks out and offers it.
+// ocarina sways, the solo violin is followed note by note, the bells jump. Without music, one looks out and offers it.
 import { useEffect, useRef } from "react";
 import { ASKER, ASK_STAY, askWords, useAsk } from "../theme/Ask";
 import { beat, toggleMusic, useMusic } from "../theme/music";
 import { useTheme, type ThemeId } from "../theme/theme";
+import { ACCENTS, LOUD, TUNE } from "./violin";
 import "./cats.css";
 
 // Only round his shoulders, where there is room. Where a cat's feet are, as a share of his box: out in the open, and tucked in behind him
 type Spot = { x: number; y: number; r: number; hx: number; hy: number };
 const SPOT = {
   left: { x: 0.27, y: 0.7, r: -7, hx: 0.42, hy: 1.05 },
-  right: { x: 0.81, y: 0.7, r: 7, hx: 0.66, hy: 1.05 },
-  sign: { x: 0.83, y: 0.62, r: 7, hx: 0.66, hy: 1.05 },
-  backR: { x: 0.83, y: 0.78, r: 28, hx: 0.6, hy: 1.05 },
+  right: { x: 0.745, y: 0.7, r: 7, hx: 0.66, hy: 1.05 },
+  sign: { x: 0.77, y: 0.575, r: 5, hx: 0.66, hy: 1.05 },
+  backR: { x: 0.76, y: 0.74, r: 24, hx: 0.6, hy: 1.05 },
 } satisfies Record<string, Spot>;
 // a phone has no room to lean out sideways: they stay nearer and more upright
 const TIGHT: Partial<Record<keyof typeof SPOT, Spot>> = { backR: { ...SPOT.right, y: 0.74, r: 12 } };
+// the edge of his shoulders, [how far down, left, right], the tightest of his four looks. No cat's lower corner
+// ever goes past it, whatever the dance: the cut under a cat is never seen.
+const BODY = [[0.5, 0.275, 0.743], [0.54, 0.202, 0.803], [0.58, 0.174, 0.825], [0.62, 0.151, 0.84], [0.66, 0.137, 0.85], [0.7, 0.126, 0.86], [0.75, 0.114, 0.874], [0.8, 0.103, 0.887], [0.9, 0.091, 0.904], [2, 0.091, 0.904]];
+const edge = (y: number, side: 1 | 2) => { const i = Math.max(1, BODY.findIndex((e) => e[0] > y)), a = BODY[i - 1], b = BODY[i] ?? a, k = Math.max(0, Math.min(1, (y - a[0]) / (b[0] - a[0] || 1))); return a[side] + (b[side] - a[side]) * k; };
+const FOOT = [0.215, 0.255, 0.1, 0.29];   // half as wide as each cat is at its cut edge, as a share of its picture
 type Place = keyof typeof SPOT;
 // cat (0 peeks, 1 thumbs up, 2 sign, 3 waves) and place. Every three bars someone comes up for two of
 // them, one cat at a time, and now and then a pair, one on each side.
@@ -24,7 +30,7 @@ const DANCE: [cat: number, at: Place][][] = [
   [[0, "left"]], [[1, "right"]], [[3, "left"]], [[2, "sign"]], [[1, "left"]], [[0, "left"], [3, "right"]],
   [[3, "right"]], [[1, "left"]], [[2, "sign"]], [[0, "left"]], [[1, "backR"]], [[3, "left"], [1, "right"]],
 ];
-const FIRST = 4, STAY = 8;
+const STAY = 8;
 // said in a new order each visit, none twice until all have been said; every third time they only dance
 const ANY = ["Hire him!", "My song!", "Paws up!", "Do the paw!", "One more time!", "He designs. I nap.", "Encore!", "Meow means yes.", "Feel that beat?", "I taught him this.", "Tail check. Good."];
 const SAY: Record<ThemeId, string[]> = {
@@ -33,7 +39,7 @@ const SAY: Record<ThemeId, string[]> = {
   rain: ["He is the one.", "Case closed.", "I own the night.", "Trust the cat.", "I am watching.", "Hire him. Now.", "Good. Hire him.", "Nine lives. One pick.", "I work nights.", "...", "Hire him.", "Approved.", "Shh."],
   xmas: ["Ho ho ho.", "Best gift.", "Jingle that!", "Top of the list.", "All I want: him.", "Snow? I said fish.", "Unwrap him.", ...ANY],
 };
-const SIGN = ["Hire him", "This one", "Pick him", "Say yes"];
+const SIGN = ["Hire him", "This one", "Pick him", "Say yes"], SHORT = ["Him.", "Yes.", "Hire."];   // his collar in the night theme leaves room for one word
 const mix = (a: string[]) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
 
 // the dances, each from the beat alone: sideways and up as a share of the cat, lean in degrees, height, and turn of the picture
@@ -53,21 +59,33 @@ const [BOUNCE, SIDE, BANG, SHIMMY, JUMP, TURN] = MOVES;
 const SWAY = (b: number): Step => ({ x: wave(b, 4) * 0.09, y: Math.abs(wave(b, 4)) * 0.03, r: wave(b, 4) * 11 });
 const FLOAT = (b: number): Step => ({ x: wave(b, 8) * 0.05, y: 0.05 + wave(b, 4) * 0.06, r: wave(b + 1, 8) * 6 });
 const PIPE = (b: number): Step => ({ r: wave(b, 4) * 7 + wave(b, 0.5) * 1.2, y: Math.max(0, wave(b, 2)) * 0.05, h: 1 + wave(b, 2) * 0.03 });   // the one with the flute plays along
-// the night: hardly moves, and that is the joke
-const STARE = (b: number): Step => { const k = out3(Math.max(0, ((b + 4) % 8) - 5) * 0.6); return { r: k * 12, h: 1 - (b % 4 > 3.8 ? 0.02 : 0) }; };   // still, still, then slowly tilts the head
-const CREEP = (b: number): Step => ({ y: -0.3 + 0.32 * out3(((b + 4) % 8) / 4), x: wave(b, 8) * 0.03 });   // eyes first
-const NOD = (b: number): Step => { const d = (1 - ((b % 2) / 2)) ** 4; return { h: 1 - d * 0.09, r: d * 3 }; };
+// the night: they are played by the violin. A lean lands on every note it presses, they rise with the tune, and
+// when it falls silent they hold still (violin.ts, measured from the recording)
+const soft = (k: number) => { const c = Math.max(0, Math.min(1, k)); return c * c * (3 - 2 * c); };
+const along = (list: number[], b: number) => { const p = (b * 2) % list.length, i = Math.floor(p); return (list[i] + (list[(i + 1) % list.length] - list[i]) * soft(p - i)) / 99; };
+const violin = (beatNow: number) => {
+  const b = ((beatNow % 96) + 96) % 96, n = ACCENTS.length; let i = n - 1;
+  while (i >= 0 && ACCENTS[i] > b) i--;
+  const from = i < 0 ? ACCENTS[n - 1] - 96 : ACCENTS[i], to = i === n - 1 ? ACCENTS[0] + 96 : ACCENTS[i + 1], q = (b - from) / (to - from), s = i % 2 ? 1 : -1, slow = Math.floor((i + 2) / 2) % 2 ? 1 : -1;
+  // q: how far from one pressed note to the next. side: over on one side at each note. half: the same, every second note
+  return { side: s * Math.cos(Math.PI * q), half: slow * (i % 2 ? Math.cos(Math.PI * soft(q)) : 1), press: ((1 + Math.cos(2 * Math.PI * q)) / 2) ** 2, loud: along(LOUD, b), tune: along(TUNE, b) };
+};
+const BOW = (b: number): Step => { const v = violin(b); return { x: v.side * 0.075 * v.loud, r: v.side * 9 * v.loud, y: v.tune * 0.09 * v.loud, h: 1 - v.press * 0.045 * v.loud }; };
+const SWOON = (b: number): Step => { const v = violin(b); return { x: v.half * 0.05 * v.loud, r: v.half * 13 * v.loud, y: (v.tune * 0.07 + (1 - v.press) * 0.025) * v.loud }; };
+const SOAR = (b: number): Step => { const v = violin(b); return { r: v.side * 5 * v.loud, y: v.tune * 0.17 * v.loud, h: 1 + (v.tune * 0.05 - v.press * 0.07) * v.loud }; };
 // the bells: small quick shakes on top of every jump
 const JINGLE = (b: number): Step => { const m = BOUNCE(b); return { ...m, r: (m.r ?? 0) * 0.6 + wave(b, 0.25) * 2.4 }; };
 
-/** every: beats from one visit to the next. moves: danced in turn. sign: what the one with the card does. dance: who and where */
-type Show = { every: number; moves: ((b: number) => Step)[]; sign: ((b: number) => Step)[]; dance: typeof DANCE };
+/** first: the beat the first one lands on. every: beats from one visit to the next. rise: beats it takes to come up, slowly if more than one. moves: danced in turn. sign: what the one with the card does. dance: who and where */
+type Show = { first: number; every: number; rise: number; moves: ((b: number) => Step)[]; sign: ((b: number) => Step)[]; dance: typeof DANCE };
 const SHOW: Record<ThemeId, Show> = {
-  volt: { every: 12, moves: MOVES, sign: [BOUNCE, JUMP], dance: DANCE },
-  temple: { every: 16, moves: [SWAY, FLOAT, PIPE, TURN], sign: [FLOAT, SWAY], dance: [[[3, "right"]], [[0, "left"]], [[2, "sign"]], [[1, "right"]], [[3, "left"]], [[0, "left"], [1, "right"]]] },
-  rain: { every: 16, moves: [CREEP, STARE, NOD, STARE], sign: [NOD, STARE], dance: [[[0, "left"]], [[1, "right"]], [[2, "sign"]], [[3, "left"]], [[1, "left"]], [[0, "right"]]] },
-  xmas: { every: 12, moves: [JINGLE, JUMP, SHIMMY, SIDE, BANG], sign: [JINGLE, JUMP], dance: [[[0, "left"], [1, "right"]], [[3, "right"]], [[2, "sign"]], [[1, "left"]], [[3, "left"], [0, "right"]], [[1, "right"]]] },
+  volt: { first: 4, every: 12, rise: 0.5, moves: MOVES, sign: [BOUNCE, JUMP], dance: DANCE },
+  temple: { first: 4, every: 16, rise: 0.5, moves: [SWAY, FLOAT, PIPE, TURN], sign: [FLOAT, SWAY], dance: [[[3, "right"]], [[0, "left"]], [[2, "sign"]], [[1, "right"]], [[3, "left"]], [[0, "left"], [1, "right"]]] },
+  rain: { first: 7, every: 16, rise: 2, moves: [BOW, SOAR, SWOON, BOW, SOAR, SWOON], sign: [BOW, SOAR], dance: [[[0, "left"]], [[1, "right"]], [[2, "sign"]], [[3, "left"]], [[1, "left"]], [[0, "right"]]] },
+  xmas: { first: 4, every: 12, rise: 0.5, moves: [JINGLE, JUMP, SHIMMY, SIDE, BANG], sign: [JINGLE, JUMP], dance: [[[0, "left"], [1, "right"]], [[3, "right"]], [[2, "sign"]], [[1, "left"]], [[3, "left"], [0, "right"]], [[1, "right"]]] },
 };
+// one move turns into the next, it never jumps there
+const blend = (a: Step, b: Step, k: number): Step => { const m = (p: number, q: number) => p + (q - p) * k; return { x: m(a.x ?? 0, b.x ?? 0), y: m(a.y ?? 0, b.y ?? 0), r: m(a.r ?? 0, b.r ?? 0), h: m(a.h ?? 1, b.h ?? 1), turn: a.turn === undefined && b.turn === undefined ? undefined : m(a.turn ?? 1, b.turn ?? 1) }; };
 const back = (k: number) => 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2;   // comes up a little too far, then settles
 
 export function Cats() {
@@ -77,7 +95,7 @@ export function Cats() {
     if (!on && !asks) return;
     const cats = [...box.current!.children] as HTMLElement[], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, tight = innerWidth <= 760, nth = -1, quiet = false, lines: string[] = [];
-    const { every: EVERY, moves, sign, dance } = SHOW[id];
+    const { first: FIRST, every: EVERY, rise: RISE, moves, sign, dance } = SHOW[id];
     const t0 = performance.now(), write = (c: number, t: string) => { const e = cats[c].querySelector(".cat-says, .cat-sign")!; if (e.textContent !== t) e.textContent = t; };
     let w = 0, h = 0, tall = 0;   // measured once, not on every frame
     const size = () => { tight = innerWidth <= 760; w = box.current!.clientWidth; h = box.current!.clientHeight; tall = cats[0].clientHeight; };
@@ -85,7 +103,9 @@ export function Cats() {
     const pose = (el: HTMLElement, s: Spot, k: number, m: Step, k2: number, says: boolean) => {
       if (still) { k = 1; m = {}; }   // no travel and no dance, it only fades
       const z = 0.72 + 0.28 * k2, me = tall;
-      const x = (s.hx + (s.x - s.hx) * k) * w + (m.x ?? 0) * me * k2, y = (s.hy + (s.y - s.hy) * k) * h - (m.y ?? 0) * me * k2;
+      let x = (s.hx + (s.x - s.hx) * k) * w + (m.x ?? 0) * me * k2; const y = (s.hy + (s.y - s.hy) * k) * h - (m.y ?? 0) * me * k2;
+      const a = ((s.r * k + (m.r ?? 0) * k2) * Math.PI) / 180, foot = me * z * FOOT[cats.indexOf(el)], dx = foot * Math.cos(a), dy = foot * Math.sin(a);
+      x = s.x < 0.5 ? Math.max(x, (edge((y - dy) / h, 1) + 0.012) * w + dx) : Math.min(x, (edge((y + dy) / h, 2) - 0.012) * w - dx);
       el.style.visibility = "visible"; el.style.opacity = still ? String(k2) : "1"; el.dataset.side = s.x < 0.5 ? "l" : "r";
       el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%) rotate(${(s.r * k + (m.r ?? 0) * k2).toFixed(2)}deg) scale(${z.toFixed(3)}, ${(z * (1 + ((m.h ?? 1) - 1) * k2)).toFixed(3)})`;
       const img = el.querySelector("img"); if (img) img.style.scale = m.turn === undefined ? "" : `${m.turn.toFixed(3)} 1`;
@@ -101,21 +121,22 @@ export function Cats() {
         cats.forEach((el, n) => { if (n !== asker || k <= 0) hide(el); else pose(el, SPOT.left, t < 1 ? back(k) : k, { r: Math.sin(t * 2.2) * 4 }, k, true); });
         return;
       }
-      // from half a beat before it lands to a third of a beat after it leaves
-      const b = beat(), n = Math.floor((b - FIRST + 0.5) / EVERY), d = b - FIRST + 0.5 - n * EVERY, cast = b < 0 || n < 0 || d > STAY + 0.85 ? [] : dance[n % dance.length];
+      // d: beats since it set out
+      const b = beat(), n = Math.floor((b - FIRST + RISE) / EVERY), d = b - FIRST + RISE - n * EVERY, calm = RISE > 1, FALL = calm ? 1.6 : 0.35, cast = b < 0 || n < 0 || d > RISE + STAY + FALL ? [] : dance[n % dance.length];
       if (cast.length && n !== nth) {
         nth = n; quiet = n % 3 === 2;
         if (!quiet && cast[0][0] !== 2) { if (!lines.length) lines = mix(SAY[id].filter((l) => !tight || l.length < 12));   // a phone has room for the short ones
           write(cast[0][0], lines.pop()!); }
-        if (cast[0][0] === 2) write(2, SIGN[Math.floor(n / 2) % SIGN.length]);
+        if (cast[0][0] === 2) { const cards = id === "rain" ? SHORT : SIGN; write(2, cards[Math.floor(n / 2) % cards.length]); };
       }
-      const up = Math.min(1, d / 0.5), away = Math.max(0, (d - 0.5 - STAY) / 0.35), k2 = up * (1 - away);
+      const up = Math.min(1, d / RISE), away = Math.max(0, (d - RISE - STAY) / FALL), k2 = calm ? soft(up) * (1 - soft(away)) : up * (1 - away);
+      const way = calm ? k2 : away ? 1 - away * away : back(up);
       cats.forEach((el, c) => {
         const at = cast.findIndex(([who]) => who === c);
         if (at < 0) { hide(el); return; }
         // four beats of one dance, four of another; the one with the card keeps it in view
-        const half = d > 4.5 ? 1 : 0, move = c === 2 ? sign[half] : moves[(n * 2 + half) % moves.length], place = cast[at][1];
-        pose(el, (tight && TIGHT[place]) || SPOT[place], away ? 1 - away * away : back(up), move(b), k2, !at && !quiet && !half);
+        const half = d > RISE + 4 ? 1 : 0, turn = soft((d - RISE - 3.6) / 0.8), pick = (h: number): ((b: number) => Step) => (c === 2 ? (q) => { const m = sign[h](q); return { ...m, x: (m.x ?? 0) * 0.3, y: (m.y ?? 0) * 0.25 }; } : moves[(n * 2 + h) % moves.length]), place = cast[at][1];
+        pose(el, (tight && TIGHT[place]) || SPOT[place], way, turn <= 0 ? pick(0)(b) : turn >= 1 ? pick(1)(b) : blend(pick(0)(b), pick(1)(b), turn), k2, !at && !quiet && !half);
       });
     };
     raf = requestAnimationFrame(frame);

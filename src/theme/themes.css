@@ -32,6 +32,8 @@
 }
 [data-theme="xmas"] :is(.hero-h1, .sec-title, .closing-title, .voice-big, .chorus-big, .note-q, .big, .open-copy h1, .say p, .tile-name) { font-weight: 600; }
 [data-theme="rain"] :is(.hero-h1, .sec-title, .closing-title, .voice-big, .chorus-big, .note-q, .big, .open-copy h1, .say p, .tile-name):is(.hero-h1, .sec-title, .closing-title, .voice-big, .chorus-big, .note-q, .big, .open-copy h1, .say p, .tile-name) { text-transform: uppercase; line-height: 1.1; }
+[data-theme="rain"] .hero-h1.hero-h1.hero-h1 { line-height: 0.98; }   /* as tall as in the other themes, so his photo stands at the same height */
+@media (max-width: 760px) { [data-theme="rain"] .hero-h1.hero-h1.hero-h1 { line-height: 1.08; } }
 /* Christmas buttons are holly red, everything lit is lamp yellow */
 [data-theme="xmas"] .btn-volt { background: #d5372f; color: #fff8ec; }
 [data-theme="xmas"] .btn-volt:hover { background: #ea5147; }

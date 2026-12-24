@@ -7,7 +7,7 @@ export const W = 800, H = 1000;   // the photo
 export const PAD = 60;            // air round the figure (top and sides)
 export const CW = W + PAD * 2, CH = H + PAD;
 
-export type Touch = "dots" | "hatch" | "mesh" | "type" | "grain" | "dust";
+export type Touch = "dots" | "hatch" | "mesh" | "type" | "grain";
 export type Look = {
   left?: string; right?: string;  // light on each edge
   rim?: number;                   // how strong that light is, 0 to 1
@@ -76,15 +76,6 @@ const near = (px: number, py: number) => {
 function touch(out: Ctx, im: HTMLImageElement, kind: Touch, ink: string) {
   const [c, x] = sheet(), r = rnd(11);
   x.translate(PAD, PAD); x.fillStyle = ink; x.strokeStyle = ink;
-  if (kind === "dust") {
-    // a few grains leave his far shoulder
-    for (let k = 0; k < 420; k++) {
-      const t = r() * r(), px = 640 + r() * 130 + t * 80, py = 480 + r() * 330 - t * 130;
-      x.globalAlpha = 0.25 + r() * 0.65; const s = 1 + r() * 2.2; x.fillRect(px, py, s, s);
-    }
-    out.drawImage(c, 0, 0);
-    return;
-  }
   if (kind === "grain") {
     for (let k = 0; k < 26000; k++) { x.globalAlpha = r() * 0.16; x.fillStyle = r() > 0.5 ? "#fff" : "#000"; x.fillRect(r() * W, r() * H, 2, 2); }
   } else if (kind === "type") {
@@ -141,5 +132,5 @@ export const LOOKS: Look[] = [
   { left: "#2f8bff", right: "#a9dcff", touch: "mesh", ink: "#1769ff", reflect: "/hero/sixlabs.jpg" },
   { left: "#6f7780", right: "#8d959e", touch: "type", reflect: "/hero/bluestacksai.jpg" },
   { left: "#ff9a3d", right: "#ff2b3d", wash: "rgba(120, 38, 0, 0.16)", touch: "grain", reflect: "/hero/hoichoi.jpg" },
-  { left: "#5a7dff", right: "#cfdcff", wash: "rgba(16, 28, 80, 0.14)", touch: "dust", ink: "#dfe8ff", reflect: "/hero/blueai.jpg" },
+  { left: "#5a7dff", right: "#cfdcff", wash: "rgba(16, 28, 80, 0.14)", reflect: "/hero/blueai.jpg" },
 ];
