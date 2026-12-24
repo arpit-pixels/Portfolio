@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Shell } from "../Shell";
 import { clamp, mix, seg, smooth, rnd, Pin, Open, End } from "../kit";
 import { Intro, Part, Pic, Grid, Proof, List } from "../story";
-import { PHONE } from "../../phone";
+import { PHONE, rests } from "../../phone";
 
 const S = "/shots/wsup/";
 const ASK: [string, string[]][] = [
@@ -58,7 +58,7 @@ export default function Page() {
   return (
     <Shell solid>
       <Open className="chat-open" title={<>Talk to <span className="tone">it.</span></>} hint={PHONE ? "WSUP.ai, an app for AI characters." : "WSUP.ai, an app for talking to AI characters. This one answers back."} link={["See the design system", "https://github.com/arpityadav-bst/wsup-screen-library"]} more={["Read the research", "/wsup-competitive-analysis.pdf"]}>
-        <div className="cast fill" aria-hidden="true">{[0, 1, 2, 3].map((r) => <div key={r} className="cast-row">{[...Array(16)].map((_, i) => <img key={i} src={`${S}c${((i * 3 + r * 5) % 16) + 1}.webp`} alt="" />)}</div>)}</div>
+        <div ref={rests} className="cast fill" aria-hidden="true">{[0, 1, 2, 3].map((r) => <div key={r} className="cast-row">{[...Array(16)].map((_, i) => <img key={i} src={`${S}c${((i * 3 + r * 5) % 16) + 1}.webp`} alt="" />)}</div>)}</div>
         <Chat />
       </Open>
       <Intro facts={[["Founding designer", "Then lead, for the whole product"], ["2024 to 2026", "November to June"], ["Web, iOS, Android", "One system under all three"], ["1.79M", "Visits a month, Semrush, March 2026"]]}>
@@ -98,7 +98,7 @@ export default function Page() {
         const q = smooth(seg(p, 0.08, 0.72));
         st.querySelectorAll<HTMLElement>(".bit").forEach((b, i) => {
           const k = smooth(seg(q, rnd(i) * 0.4, 0.6 + rnd(i) * 0.4));
-          b.style.transform = k > 0.999 ? "none" : `translate3d(${mix((rnd(i + 9) - 0.5) * 130, 0, k)}vw,${mix((rnd(i + 5) - 0.5) * 130, 0, k)}vh,0) rotate(${mix((rnd(i + 2) - 0.5) * 220, 0, k)}deg) scale(${mix(0.5, 1, k)})`;
+          b.style.transform = k > 0.999 ? "none" : `translate(${mix((rnd(i + 9) - 0.5) * 130, 0, k)}vw,${mix((rnd(i + 5) - 0.5) * 130, 0, k)}vh) rotate(${mix((rnd(i + 2) - 0.5) * 220, 0, k)}deg) scale(${mix(0.5, 1, k)})`;
         });
         st.querySelector<HTMLElement>(".shatter-a")!.style.opacity = String(1 - seg(p, 0.3, 0.45));
       }}>

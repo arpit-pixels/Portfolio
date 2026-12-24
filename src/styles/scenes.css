@@ -8,7 +8,7 @@
 .ring-card video { width: 100%; height: 100%; object-fit: cover; }
 .ugc-all, .ugc-say { position: absolute; inset: 0; } .ugc-all { bottom: 16vh; will-change: transform; }
 .ugc-phone { --w: min(20rem, 34vh); position: absolute; left: 50%; top: 50%; width: var(--w); height: calc(var(--w) * 1.62); margin: calc(var(--w) * -0.81) 0 0 calc(var(--w) * -0.5); overflow: hidden; border-radius: calc(var(--w) * 0.1); border: 1px solid rgb(255 255 255 / 0.16); background: var(--surface); }
-.ugc-one { z-index: 21; } .ugc-phone :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
+.ugc-one { z-index: 21; } .ugc-phone { will-change: transform; }   /* each floats by itself: one layer each, so nothing is painted again */ .ugc-phone :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
 .ugc-phone svg { position: absolute; right: 7%; bottom: 5%; width: 15%; color: #fff; filter: none; }
 .ugc-phone i { position: absolute; inset: 60% 0 0; background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6)); }
 .ugc-say { z-index: 6; background: linear-gradient(0deg, var(--bg) 17%, rgb(var(--bg-rgb) / 0.8) 28%, rgb(var(--bg-rgb) / 0) 48%); }
@@ -25,6 +25,7 @@
 .cast-row { display: flex; gap: 1rem; width: max-content; animation: slide 80s linear infinite; }
 .cast-row:nth-child(even) { animation-direction: reverse; }
 .cast-row img { width: 11rem; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 1rem; }
+.is-away, .is-away::before, .is-away * { animation-play-state: paused !important; will-change: auto !important; }   /* see rests() in phone.ts */
 @keyframes slide { to { transform: translateX(-50%); } }
 .chat { position: absolute; z-index: 6; right: var(--edge); top: 50%; width: min(25rem, 88vw); height: min(39rem, 74vh); transform: translateY(-50%); display: flex; flex-direction: column; overflow: hidden; border-radius: 1.75rem; border: 1px solid var(--line-2); background: #131218; box-shadow: 0 3rem 7rem -1rem #000; }
 .chat-log { flex: 1; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; }

@@ -4,7 +4,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { PROJECTS } from "../sections/projects-data";
 import { Arrow, Go } from "../router";
-import { lite, PHONE, tapped, TOUCH } from "../phone";
+import { lite, PHONE, rests, tapped, TOUCH } from "../phone";
 import { points, type Values } from "../gl";
 
 export type Cloud = NonNullable<ReturnType<typeof points>>;
@@ -19,10 +19,10 @@ export const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").
 /** Writes a text only when it changed: writing it every frame makes the browser lay the page out again. */
 export const say = (e: Element, s: string) => { if (e.textContent !== s) e.textContent = s; };
 
-/** Runs fn every frame while the element is on screen. */
-export function useFrame(ref: RefObject<HTMLElement | null>, fn: (t: number, dt: number) => void) {
-  const f = useRef(fn);
-  useEffect(() => { f.current = fn; });
+/** Runs fn every frame while the element is on screen, and `off` once when it leaves. */
+export function useFrame(ref: RefObject<HTMLElement | null>, fn: (t: number, dt: number) => void, off?: () => void) {
+  const f = useRef(fn), z = useRef(off);
+  useEffect(() => { f.current = fn; z.current = off; });
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -30,7 +30,7 @@ export function useFrame(ref: RefObject<HTMLElement | null>, fn: (t: number, dt:
     const loop = (t: number) => { if (!on) return; f.current(t, Math.min(50, t - (last || t))); last = t; raf = requestAnimationFrame(loop); };
     const io = new IntersectionObserver(([en]) => {
       on = en.isIntersecting; cancelAnimationFrame(raf);
-      if (on) { last = 0; raf = requestAnimationFrame(loop); }
+      if (on) { last = 0; raf = requestAnimationFrame(loop); } else z.current?.();
     });
     io.observe(el);
     return () => { on = false; cancelAnimationFrame(raf); io.disconnect(); };
@@ -71,13 +71,15 @@ export function usePointer(ref: RefObject<HTMLElement | null>, roam = false) {
   return p;
 }
 
-/** A canvas that fits its box and draws every frame while on screen. */
-export function Draw({ draw, className = "" }: { draw: (c: CanvasRenderingContext2D, w: number, h: number, t: number, dt: number) => void; className?: string }) {
-  const ref = useRef<HTMLCanvasElement>(null);
+/** A canvas that fits its box and draws every frame while on screen. With `only`, a picture that depends only
+    on that value is drawn again only when it changes. */
+export function Draw({ draw, only, className = "" }: { only?: () => number | string; draw: (c: CanvasRenderingContext2D, w: number, h: number, t: number, dt: number) => void; className?: string }) {
+  const ref = useRef<HTMLCanvasElement>(null), was = useRef<number | string | undefined>(undefined);
   useFrame(ref, (t, dt) => {
     const el = ref.current!, d = Math.min(PHONE ? 2 : 1.5, window.devicePixelRatio || 1), w = el.clientWidth, h = el.clientHeight;
     if (!w || !h) return;
-    if (el.width !== Math.round(w * d) || el.height !== Math.round(h * d)) { el.width = Math.round(w * d); el.height = Math.round(h * d); }
+    if (el.width !== Math.round(w * d) || el.height !== Math.round(h * d)) { el.width = Math.round(w * d); el.height = Math.round(h * d); was.current = undefined; }
+    if (only) { const k = only(); if (k === was.current) return; was.current = k; }
     const c = el.getContext("2d")!;
     c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h);
     draw(c, w, h, t, dt);
@@ -107,6 +109,7 @@ export function Dots({ src, vert, frag, make, each, className = "" }: { src?: st
     second, and it is finished a little before the page lets go of it. */
 export function Pin({ h = 300, draw, className = "", children }: { h?: number; draw?: (p: number, stage: HTMLElement, t: number) => void; className?: string; children: ReactNode }) {
   const track = useRef<HTMLElement>(null), stage = useRef<HTMLDivElement>(null), s = useRef(-1);
+  useEffect(() => rests(track.current), []);
   useFrame(track, (t, dt) => {
     const el = track.current!, room = (el.offsetHeight - window.innerHeight) * 0.94;
     const goal = room <= 0 ? 1 : clamp(-el.getBoundingClientRect().top / room);

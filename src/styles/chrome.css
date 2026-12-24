@@ -51,17 +51,22 @@
 .night-say { display: flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0 1rem; text-align: center; text-wrap: balance; color: var(--ink-1); font: 500 max(1.125rem, 15px)/1.35 var(--font); }
 .night-tools { position: relative; display: flex; gap: 0.75rem; }
 .night-tools button, .night-hire {
-  --edge: 0.25rem;   /* corners cut by one pixel, like the picture */
-  clip-path: polygon(var(--edge) 0, calc(100% - var(--edge)) 0, calc(100% - var(--edge)) var(--edge), 100% var(--edge), 100% calc(100% - var(--edge)), calc(100% - var(--edge)) calc(100% - var(--edge)), calc(100% - var(--edge)) 100%, var(--edge) 100%, var(--edge) calc(100% - var(--edge)), 0 calc(100% - var(--edge)), 0 var(--edge), var(--edge) var(--edge));
-  display: flex; align-items: center; gap: 0.875rem; min-height: 4rem; padding: 0 1.5rem; background: color-mix(in srgb, var(--surface-2) 84%, #fff); color: var(--ink-1);
-  font: 600 max(1.0625rem, 14px)/1 var(--font); white-space: nowrap; touch-action: manipulation; user-select: none; box-shadow: inset 0 calc(var(--edge) * -1.5) 0 rgb(var(--bg-rgb) / 0.55);
+  /* corners cut by one pixel, like the picture. Painted, not clipped: a clipped shape that moves is slow on older Macs */
+  --edge: 0.25rem; --c: color-mix(in srgb, var(--surface-2) 84%, #fff); --low: rgb(var(--bg-rgb) / 0.55);
+  background:
+    linear-gradient(var(--low), var(--low)) var(--edge) 100% / calc(100% - 2 * var(--edge)) calc(1.5 * var(--edge)) no-repeat,
+    linear-gradient(90deg, var(--low) var(--edge), transparent 0 calc(100% - var(--edge)), var(--low) 0) 0 calc(100% - var(--edge)) / 100% calc(0.5 * var(--edge)) no-repeat,
+    linear-gradient(var(--c), var(--c)) var(--edge) 0 / calc(100% - 2 * var(--edge)) 100% no-repeat,
+    linear-gradient(90deg, var(--c) var(--edge), transparent 0 calc(100% - var(--edge)), var(--c) 0) 0 var(--edge) / 100% calc(100% - 2 * var(--edge)) no-repeat;
+  display: flex; align-items: center; gap: 0.875rem; min-height: 4rem; padding: 0 1.5rem; color: var(--ink-1);
+  font: 600 max(1.0625rem, 14px)/1 var(--font); white-space: nowrap; touch-action: manipulation; user-select: none;
 }
 .night-tools svg { height: 1.875rem; color: var(--tint); }
 .night-praise { --tint: #ff5d73; } .night-spill { --tint: #e0a06a; } .night-shout { --tint: #ff8a4d; } .night-paper { --tint: #f2f2ec; } .night-lamp { --tint: #8d8d86; } .night-lamp[aria-pressed="true"] { --tint: #ffb02e; }
-.night-tools button:hover { background: color-mix(in srgb, var(--surface-2) 72%, #fff); }
-.night-tools button:active { padding-top: var(--edge); box-shadow: none; }
+.night-tools button:hover { --c: color-mix(in srgb, var(--surface-2) 72%, #fff); }
+.night-tools button:active { padding-top: var(--edge); --low: transparent; }
 .night-tools button:focus-visible { outline-offset: -3px; }
-.night-hire { min-height: 3.5rem; background: var(--accent); color: var(--on-accent); }
+.night-hire { min-height: 3.5rem; --c: var(--accent); color: var(--on-accent); }
 /* until the first press they hop one after another */
 @media (prefers-reduced-motion: no-preference) {
   .night-tools.is-calling button { animation: night-hop 2.8s infinite; }

@@ -14,14 +14,14 @@ function Ring() {
   const box = useRef<HTMLDivElement>(null), drum = useRef<HTMLDivElement>(null), ptr = usePointer(box);
   const s = useRef({ a: 0, v: 0.05, x: 0, held: false, look: 0 });
   useFrame(box, (t, dt) => {
-    const o = s.current, p = ptr.current;
+    const o = s.current, p = ptr.current; if (o.look === Infinity) o.look = 0;   // back on screen: the films in sight start again
     if (p.down) { if (o.held) o.v = (p.x - o.x) * -0.055; o.held = true; o.x = p.x; }
     else { o.held = false; o.v += (0.05 - o.v) * 0.02; }
     o.a += o.v * (dt / 16);
     drum.current!.style.transform = `translateZ(calc(var(--r) * 0.72)) rotateX(${(p.ny * -2.5).toFixed(2)}deg) rotateY(${o.a}deg)`;
     // nothing should run fourteen films at once: only the ones in sight play
     if (!calm() && t > o.look && box.current!.getBoundingClientRect().bottom > 0) { o.look = t + 250; drum.current!.querySelectorAll("video").forEach((v, i) => { const d = (((i * 25.714 + o.a) % 360) + 540) % 360 - 180; if (Math.abs(d) < (TOUCH ? 34 : 62)) v.play().catch(() => {}); else v.pause(); }); }
-  });
+  }, () => { s.current.look = Infinity; drum.current?.querySelectorAll("video").forEach((v) => v.pause()); });
   return (
     <div className="ring-room fill" ref={box}>
       <div className="ring-drum" ref={drum}>
@@ -56,7 +56,7 @@ export default function Page() {
         q(".flood-a").style.opacity = String(1 - seg(p, 0.2, 0.34));
         q(".flood-b").style.opacity = String(seg(p, 0.4, 0.5));
       }}>
-        <Draw draw={(c, w, h) => { c.fillStyle = theme().accent; c.beginPath(); c.arc(w / 2, h / 2, flood * 1.2 * Math.max(w, h), 0, 7); c.fill(); }} />
+        <Draw only={() => flood.toFixed(4) + theme().accent} draw={(c, w, h) => { c.fillStyle = theme().accent; c.beginPath(); c.arc(w / 2, h / 2, flood * 1.2 * Math.max(w, h), 0, 7); c.fill(); }} />
         <p className="big flood-a">One colour.</p>
         <p className="big flood-b">So you know where to press.</p>
       </Pin>

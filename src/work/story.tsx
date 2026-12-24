@@ -3,7 +3,7 @@
 import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import SIZES from "./pics.json";
 import { Arrow } from "../router";
-import { PHONE } from "../phone";
+import { PHONE, rests } from "../phone";
 import { clamp, Film, useFrame, usePointer } from "./kit";
 
 const size = SIZES as unknown as Record<string, [number, number, number]>;
@@ -87,7 +87,7 @@ export function Compare({ a, b, r = "16 / 10", says = ["Before", "After"], start
   });
   return (
     <div className="cmp" ref={box} style={{ aspectRatio: r, "--v": `${v}%` } as CSSProperties} data-rise>
-      <Img n={b} alt={says[1]} wide="(max-width: 760px) 150vw, 92vw" /><Img n={a} alt={says[0]} wide="(max-width: 760px) 150vw, 92vw" className="cmp-a" />
+      <Img n={b} alt={says[1]} wide="(max-width: 760px) 150vw, 92vw" /><div className="cmp-a"><div><Img n={a} alt={says[0]} wide="(max-width: 760px) 150vw, 92vw" /></div></div>
       <span className="cmp-l" style={{ opacity: v < 14 ? 0 : 1 }}>{says[0]}</span><span className="cmp-r" style={{ opacity: v > 86 ? 0 : 1 }}>{says[1]}</span>
       <i /><input type="range" min={3} max={97} value={Math.round(v)} aria-label={`Slide between ${says[0]} and ${says[1]}`} onChange={(e) => { if (!held.current) { at.current = +e.target.value; setV(+e.target.value); } }} />
     </div>
@@ -107,4 +107,4 @@ export const List = ({ items }: { items: [ReactNode, ReactNode][] }) => <ol clas
 export const Quote = ({ children, who }: { children: ReactNode; who: string }) => <blockquote className="quote wrap" data-rise><p>{children}</p><cite>{who}</cite></blockquote>;
 
 /** Long strips of work drifting past each other. */
-export const Drift = ({ n, w = "104vw" }: { n: string[]; w?: string }) => <div className="wall-u" aria-hidden="true" style={{ "--ww": w } as CSSProperties}>{n.map((k) => <div key={k}><Img n={k} wide="170vw" /><Img n={k} wide="170vw" /></div>)}</div>;
+export const Drift = ({ n, w = "104vw" }: { n: string[]; w?: string }) => <div ref={rests} className="wall-u" aria-hidden="true" style={{ "--ww": w } as CSSProperties}>{n.map((k) => <div key={k}><Img n={k} wide="170vw" /><Img n={k} wide="170vw" /></div>)}</div>;

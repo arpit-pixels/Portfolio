@@ -45,7 +45,9 @@
 .proof:has(> :nth-child(4)) dd { font-size: clamp(2.5rem, 5vw, 8rem); }
 
 .cmp { position: relative; overflow: hidden; border-radius: clamp(0.875rem, 1.1vw, 1.75rem); border: 1px solid var(--line-2); touch-action: pan-y; cursor: ew-resize; user-select: none; background: var(--surface); }
-.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; pointer-events: none; } .cmp .cmp-a { clip-path: inset(0 calc(100% - var(--v)) 0 0); }
+.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; pointer-events: none; }
+/* the window slides one way and the picture in it the other, so no moving clip shape: those are slow on older Macs */
+.cmp-a { position: absolute; inset: 0; overflow: hidden; transform: translateX(calc(var(--v) - 100%)); pointer-events: none; } .cmp-a div { position: absolute; inset: 0; transform: translateX(calc(100% - var(--v))); }
 .cmp i { position: absolute; top: 0; bottom: 0; left: var(--v); width: 3px; margin-left: -1.5px; background: var(--accent); pointer-events: none; }
 .cmp i::after { content: ""; position: absolute; left: 50%; top: 50%; width: clamp(2.75rem, 3vw, 4.5rem); aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b0b0a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 7-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center / 52% no-repeat; }
 .cmp span { position: absolute; bottom: clamp(0.75rem, 1.4vw, 2rem); padding: 0.5em 0.9em; border-radius: 0.6em; background: rgb(var(--bg-rgb) / 0.88); font: 500 var(--small)/1 var(--font); pointer-events: none; transition: opacity 0.2s; } .cmp-l { left: clamp(0.75rem, 1.4vw, 2rem); } .cmp-r { right: clamp(0.75rem, 1.4vw, 2rem); }

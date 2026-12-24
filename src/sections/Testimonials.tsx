@@ -28,12 +28,13 @@ const rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5453; return 
 const far = (a: number, k: number, oz: number) => { const w = (0.3 + k * 0.5) * (1 + oz / 1400); return { ox: Math.cos(a) * w, oy: Math.sin(a) * w, oz }; };
 
 // stars of about the same brightness and width are drawn in one go: some 30 strokes a frame, not 190
+const SKY = [...Array(190)].map((_, k) => [rnd(k + 900) * 4200, (rnd(k + 300) - 0.5) * 3, (rnd(k + 600) - 0.5) * 3]);
 const heap = new Map<number, Path2D>();
 function paintStars(c: CanvasRenderingContext2D, vw: number, vh: number, cam: number, moved: number, sx: number, sy: number) {
   c.clearRect(0, 0, vw, vh); c.lineCap = "round"; heap.clear();
   for (let k = 0; k < 190; k++) {
-    const z = (((rnd(k + 900) * 4200 - cam) % 4200) + 4200) % 4200 + 60, s = 420 / z, s2 = 420 / (z + Math.min(700, Math.abs(moved) * 5));
-    const X = (rnd(k + 300) - 0.5) * vw * 3, Y = (rnd(k + 600) - 0.5) * vh * 3;
+    const z = (((SKY[k][0] - cam) % 4200) + 4200) % 4200 + 60, s = 420 / z, s2 = 420 / (z + Math.min(700, Math.abs(moved) * 5));
+    const X = SKY[k][1] * vw, Y = SKY[k][2] * vh;
     const x = vw / 2 + X * s - sx * 40 * s, y = vh / 2 + Y * s - sy * 26 * s;
     if (x < -40 || x > vw + 40 || y < -40 || y > vh + 40) continue;
     const id = Math.ceil(Math.min(1, (4260 - z) / 1400) * 8) * 100 + Math.round(Math.min(4, 1.3 + s * 1.1) * 4) * 2 + (k % 7 ? 0 : 1);

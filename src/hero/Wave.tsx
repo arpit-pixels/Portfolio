@@ -30,6 +30,7 @@ void main() {
   // the grid leans 45 degrees, as in print; everything below is asked once for the middle of the dot
   vec2 p = vec2(uv.x * 1.6 - 0.3, 1.0 - uv.y * 1.2) * box, g = vec2(p.x + p.y, p.y - p.x) * 0.70711 / CELL, m = (floor(g) + 0.5) * CELL * 0.70711, at = vec2(m.x - m.y, m.x + m.y);
   vec2 e = textureLod(him, (at / box + ${PAD}) / ${1 + 2 * PAD}, 0.0).rg; float d = e.x * box.x, s = e.y;   // pixels from his outline, and where along it
+  if (d > 66.0) discard;   // further out than the widest glow ever reaches
   bool left = at.x < box.x * 0.5;
   // the two shoulders take turns, so one of them is always lit; the arms come in between
   float live = left ? max(patchAt(s, 0.92, 0.13, 0.0, 0.12), patchAt(s, 1.16, 0.09, 4.7, 0.5)) : max(patchAt(s, 0.92, 0.13, 3.14, 0.3), patchAt(s, 1.16, 0.09, 1.57, 0.7));
@@ -120,11 +121,11 @@ export function Wave() {
       for (let k = 0; k < BANDS; k++) { const v = (sp[Math.round(1 + 90 * (k / BANDS) ** 1.8)] / 255) ** 1.6 * (1 + k / BANDS); level[k] = Math.max(v, level[k] * 0.92); }
       for (let k = 0; k < BANDS; k++) { let v = 0; for (let j = -2; j <= 2; j++) v += level[Math.min(BANDS - 1, Math.max(0, k + j))] * (3 - Math.abs(j)); bands[k] = Math.min(255, (v / 9) * 255); }
       gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, BANDS, 1, 0, gl.RED, gl.UNSIGNED_BYTE, bands);
-      gl.viewport(0, 0, cv.width, cv.height);
+      gl.viewport(0, 0, cv.width, cv.height); gl.scissor(0, 0, cv.width, Math.ceil(cv.height / 2)); gl.enable(gl.SCISSOR_TEST);   // the glow starts at his neck: nothing above is ever lit
       gl.uniform1f(kit.u("t"), (now / 1000) % 600); gl.uniform1f(kit.u("hit"), (1 - (b % 1)) ** 2 * (Math.floor(b) % 4 ? 0.55 : 1)); gl.uniform1f(kit.u("px"), cv.clientHeight / cv.height); gl.uniform1f(kit.u("show"), shown);
       gl.uniform2f(kit.u("box"), w, h);
       LIGHT[id].forEach((c, k) => gl.uniform3fv(kit.u("AB"[k]), c));
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
     };
     raf = requestAnimationFrame(frame);
     return () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); clear(); };

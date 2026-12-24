@@ -24,7 +24,7 @@ export function Sound() {
       raf = requestAnimationFrame(frame);
       const b = beat(), two = b < 0 ? 1 : (b % 2) / 2, go = 1 - (1 - two) ** 2.2;
       r.style.transform = `scale(${(1 + 0.55 * go).toFixed(3)})`; r.style.opacity = (0.75 * (1 - two) ** 1.4).toFixed(3);
-      w.forEach((p, k) => { const d = b < 0 ? 1 : (b + 1 - k * 0.22) % 1; p.style.opacity = (0.3 + 0.7 * (1 - d) ** 1.3).toFixed(2); });
+      w.forEach((p, k) => { const d = b < 0 ? 1 : (b + 1 - k * 0.22) % 1; const o = (0.3 + 0.7 * (1 - d) ** 1.3).toFixed(1); if (p.style.opacity !== o) p.style.opacity = o; });   // in steps nobody can see, not a new picture every frame
     };
     raf = requestAnimationFrame(frame);
     return () => { cancelAnimationFrame(raf); r.style.opacity = "0"; w.forEach((p) => { p.style.opacity = ""; }); };

@@ -5,7 +5,7 @@ import { House } from "../house.js";
 import { Shell } from "../Shell";
 import { Draw, End, Open, Pin, calm, mix, seg, smooth, useFrame } from "../kit";
 import { Grid, Img, Intro, Part, Phones, Pic, Proof, Wide } from "../story";
-import { PHONE } from "../../phone";
+import { PHONE, rests } from "../../phone";
 import { Wall } from "../heroes/Wall";
 
 function Build() {
@@ -17,7 +17,7 @@ function Build() {
       q(".build-a").style.opacity = String(1 - seg(p, 0.6, 0.68)); q(".build-b").style.opacity = String(seg(p, 0.72, 0.8));
     }}>
       <div className="build-art">
-        <Draw draw={(c, w, h) => { const p = prog.current; if (p < 0.76) House.draw(c, { x: 0, y: 0, w, h }, seg(p, -0.12, 0.26), seg(p, 0.3, 0.64), 1, 0.7); }} />
+        <Draw only={() => Math.min(prog.current, 0.76).toFixed(4)} draw={(c, w, h) => { const p = prog.current; if (p < 0.76) House.draw(c, { x: 0, y: 0, w, h }, seg(p, -0.12, 0.26), seg(p, 0.3, 0.64), 1, 0.7); }} />
         <img className="fill build-dusk" src="/shots/utsav/dusk.webp" alt="" /><img className="fill build-lit" src="/shots/utsav/lit.webp" alt="" />
       </div>
       <p className="big build-a">Working with her starts as a <span className="tone">plan.</span></p>
@@ -98,7 +98,7 @@ export default function Page() {
       <Build />
       <Part title={<>On a phone it is a <span className="tone">new layout,</span> not a smaller one.</>} text="Brands open links from chat. The windows stack two by two, the talks become a swipe, and every number stays readable."><Phones n={["utsav/m1", "utsav/m2", "utsav/m3"]} alt="Her media kit on a phone" /></Part>
       <Proof items={[["640K+", "people follow her"], ["50M+", "views on her Built Desi series"], ["100+", "brands she has worked with"]]} />
-      <div className="wall-u" aria-hidden="true">{["a", "b", "c"].map((n) => <div key={n}><Img n={`utsav/wall-${n}`} wide="170vw" /><Img n={`utsav/wall-${n}`} wide="170vw" /></div>)}</div>
+      <div ref={rests} className="wall-u" aria-hidden="true">{["a", "b", "c"].map((n) => <div key={n}><Img n={`utsav/wall-${n}`} wide="170vw" /><Img n={`utsav/wall-${n}`} wide="170vw" /></div>)}</div>
       <End id="utsav" role="Idea, design, art direction and every line of code, by me." link={LINK} />
     </Shell>
   );

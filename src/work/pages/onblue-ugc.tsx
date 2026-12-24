@@ -32,7 +32,7 @@ export function Ugc() {
         {SPOTS.map((_, k) => <div key={k} className="ugc-phone ugc-copy" style={{ zIndex: 20 - k }}><img src={STILL} alt="" loading="lazy" /><i /><svg viewBox="0 0 24 24" aria-hidden="true">{MARKS[k % 3]}</svg></div>)}
         <div className="ugc-phone ugc-one"><Film src={FILM} /><i /></div>
       </div>
-      <Draw draw={(c, w, h, t) => {
+      <Draw only={() => (rise <= 0 ? 0 : performance.now())} draw={(c, w, h, t) => {
         if (rise <= 0) return;
         c.fillStyle = theme().accent;
         for (let k = 0, n = PHONE ? 60 : 130; k < n; k++) {

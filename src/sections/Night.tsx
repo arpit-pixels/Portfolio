@@ -1,6 +1,7 @@
 // The last thing on the page: Appy at his desk at night, in pixels, and five things
 // you can do to him. The scene itself is in src/night/scene.ts.
 import { Mail } from "./Mail";
+import { rests } from "../phone";
 import { useEffect, useRef, useState } from "react";
 import { createScene, H, W, type State, type Tool } from "../night/scene";
 
@@ -73,7 +74,7 @@ export function Night() {
         <div className="night-say">
           {s.end === "win" ? <Mail className="night-hire">You won him over. Hire him</Mail> : <p>{s.end === "quit" ? "He walked out. Press anything to bring him back." : "He is working late. Cheer him up, or make it worse."}</p>}
         </div>
-        <div className={"night-tools" + (met && !played ? " is-calling" : "")}>
+        <div ref={rests} className={"night-tools" + (met && !played ? " is-calling" : "")}>
           {TOOLS.map(([k, name, map]) => (
             <button key={k} type="button" className={`night-${k}`} aria-pressed={k === "lamp" ? s.lamp : undefined} onClick={() => game.current?.(k)}>
               <Pixels map={map} /><span>{name}</span>

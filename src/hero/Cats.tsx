@@ -76,7 +76,7 @@ export function Cats() {
     const hide = (el: HTMLElement) => { if (el.style.visibility !== "hidden") { el.style.visibility = "hidden"; el.classList.remove("says"); } };
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      if (scrollY > innerHeight) return;
+      if (scrollY >= innerHeight) return;
       if (!on) {
         const t = (now - t0) / 1000, k = Math.min(1, t / 0.7) * Math.min(1, Math.max(0, (8.6 - t) / 0.4));
         write(0, "Music?");
