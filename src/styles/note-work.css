@@ -114,3 +114,4 @@
   .tile--hero, .tile--tall, .tile--half, .tile--third, .tile--small { grid-column: auto; }
   .tile--tall .tile-media { min-height: 0; }
 }
+.note-avatar { flex: none; }   /* a long line beside it never squashes the circle */
