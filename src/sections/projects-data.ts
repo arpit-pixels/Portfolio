@@ -23,7 +23,7 @@ export const PROJECTS: Project[] = [
     stat: ["Best in 15 years", "the CEO's words"], href: "https://onblue.ai",
   },
   {
-    id: "wsup", name: "WSUP.ai", kind: "Lead UX, design system", year: "2025", size: "tall",
+    id: "wsup", name: "WSUP.ai", kind: "Lead UX, design system", year: "2024 to 2026", size: "tall",
     line: "AI character platform. Design system of 132 components that a designer agent now reads from.",
     video: "/hero/wsup.mp4", image: "/hero/wsup.jpg", stat: ["1.79M", "visits a month"],
   },
