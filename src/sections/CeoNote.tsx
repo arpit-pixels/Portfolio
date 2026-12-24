@@ -16,7 +16,6 @@ export function CeoNote() {
   const track = useRef<HTMLElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const [lit, setLit] = useState(0);
-  const bar = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,7 +24,7 @@ export function CeoNote() {
       queued = false;
       const el = track.current;
       if (!el) return;
-      if (still) { setLit(WORDS.length); bar.current!.style.transform = "none"; return; }
+      if (still) { setLit(WORDS.length); return; }
       const room = el.offsetHeight - window.innerHeight;
       const prog = room <= 0 ? 1 : Math.min(1, Math.max(0, -el.getBoundingClientRect().top / room));
       const t = Math.min(1, prog / COMPLETE_AT) * WORDS.length;
@@ -33,7 +32,6 @@ export function CeoNote() {
       else shown = Math.max(0, Math.min(t, shown + (t - lastT) * BACK));
       lastT = t;
       setLit(Math.floor(shown));
-      bar.current!.style.transform = `scaleX(${Math.min(1, prog / COMPLETE_AT)})`;
     };
     const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
     onScroll();
@@ -74,7 +72,6 @@ export function CeoNote() {
             <figure className="note-mail"><img src="/certs/ceo-mail.webp" alt="" width={1020} height={250} /></figure>
           </div>
         </div>
-        <div className="note-bar" aria-hidden="true"><i ref={bar} /></div>
       </div>
     </section>
   );

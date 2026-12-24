@@ -39,7 +39,6 @@
   .note-mail { display: none; }
   .note-line { font-size: clamp(1.5rem, 6.7vw, 2.75rem); line-height: 1.16; }
   .note-award { width: min(18rem, 32svh, 66vw); }
-  .note-bar { bottom: var(--under); }
 
   /* rows you swipe: the next card always peeks in by 20px */
   .sec { padding: 5rem 0; }
