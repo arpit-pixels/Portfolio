@@ -87,7 +87,6 @@
   /* the voices: a narrower column, so the words never run along the edges */
   .voice { padding-inline: 2rem; }
   .voice-big { font-size: clamp(2rem, min(9.4vw, 6.4svh), 3.5rem); line-height: 1.04; } .voice-q { font-size: 1rem; text-wrap: pretty; }
-  .chorus { padding-inline: 2rem; }
 
   /* end of the page */
   .closing-card { gap: 1.25rem; padding: 3rem 1.5rem 2rem; } .closing-title { font-size: clamp(1.5rem, 7.2vw, 2.75rem); line-height: 1.12; text-wrap: balance; } .closing-actions { width: 100%; margin-top: 0.75rem; }
