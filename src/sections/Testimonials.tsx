@@ -1,13 +1,12 @@
 // A world of voices. The section is tall and its stage sticks. The words of each
-// quote hang scattered in the dark ahead of you; scrolling flies you in, they
-// gather into one sentence, hold still while you read, then rush past. One voice
-// at a time, nothing ever overlaps. Everything is set straight on the elements
-// (a transform and an opacity each), so nothing re-renders while you scroll.
-// It never stops half way: let go or turn back between two voices and it settles on a
-// whole one. It never rewinds either: turn back and all the voices gather in the same
-// window. Leave by the top before hearing one and it is ready to start again. Once you have gone
-// past, scrolling back finds all the voices together in the same window. A reload
-// starts the flight again.
+// quote hang scattered in the dark, gather into one sentence, hold still while you
+// read, then rush past. The scroll only says which voice is on; the move from one to
+// the next plays by itself on a spring, so it never stands half way, and turning back,
+// even in the middle of a move, plays the same move in reverse.
+// Once you have gone past, all the voices stand together in one window, already whole
+// before it comes back on screen. A reload starts the flight again.
+// Everything is set straight on the elements (a transform and an opacity each), so
+// nothing re-renders while you scroll.
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { PHONE } from "../phone";
@@ -15,23 +14,14 @@ import { theme } from "../theme/theme";
 import { QUOTES } from "./voices-data";
 
 const VIEW = 1000;                          // the viewer's distance, px
-const GATHER = 0.5, HOLD = 0.5, LEAVE = 0.4; // how much scroll each part takes (1 = one screen)
+const GATHER = 0.5, HOLD = 0.3, LEAVE = 0.4; // the parts of one voice: the hold is short, so a move starts almost at once
 const STEP = GATHER + HOLD + LEAVE - 0.18;   // the next voice sets off as this one is almost gone
 const FIRST = 0.38;                          // where the first voice sets off, behind the title
-const END = FIRST + (QUOTES.length - 1) * STEP + GATHER + 0.45;
+const REST = (k: number) => (k ? FIRST + (k - 1) * STEP + GATHER + HOLD / 2 : 0);   // voice k standing whole; 0 is the title
+const TITLE = 18, EACH = PHONE ? 55 : 42;    // the scroll each one is given, in hundredths of a screen
+const SPRING = 4.5;                          // how briskly one voice gives way to the next
 
 let heard = false;   // for this page load only
-
-// a whole picture closest to this moment: the title, or one voice standing still. way: 1 finishes
-// the move forwards, -1 backwards, 0 goes to whichever end is nearer
-function whole(t: number, way: number) {
-  for (let k = 0; k < QUOTES.length; k++) {
-    const to = FIRST + k * STEP + GATHER, from = k ? to - STEP + HOLD : 0.12;   // where the one before begins to leave
-    if (t <= from) return t;
-    if (t < to) return (way > 0 ? t > from + 0.05 : way < 0 ? t > to - 0.05 : t > (from + to) / 2) ? to : from;
-  }
-  return t;
-}
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const out = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -70,43 +60,29 @@ export function Testimonials() {
   return together ? <Together /> : <Flight onHeard={() => setTogether(true)} />;
 }
 
-// all five in the flight's own window: the words of every voice fly in at once and
-// find their places round the middle one, over the same stars
+// all five in the flight's own window, over the same stars, whole from the first moment
 const SEATS = [1, 0, 2, 3, 4];   // who sits in the middle first, then the four corners
 function Together() {
   const box = useRef<HTMLElement>(null), sky = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = box.current!, cv = sky.current!, c = cv.getContext("2d")!;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const voices = [...el.querySelectorAll<HTMLElement>("blockquote")].map((q, k) => ({
-      q, near: [1, 0.55, 0.7, 0.62, 0.5][k], rest: q.querySelector<HTMLElement>("footer")!,
-      words: [...q.querySelectorAll<HTMLElement>(".vw")].map((w, i) => { const n = k * 40 + i + 1; return { w, ...far(k * 1.3 + i * 2.4, rnd(n + 7), 1200 + rnd(n + 3) * 2600), r: (rnd(n + 5) - 0.5) * 50, lag: rnd(n + 11) * 0.3 + k * 0.05 }; }),
-    }));
-    let vw = 0, vh = 0, raf = 0, on = false, t0 = 0, done = false, cam = 0, px = 0, py = 0, sx = 0, sy = 0;
+    const voices = [...el.querySelectorAll<HTMLElement>("blockquote")].map((q, k) => ({ q, near: [1, 0.55, 0.7, 0.62, 0.5][k] }));
+    let vw = 0, vh = 0, raf = 0, on = false, cam = 0, px = 0, py = 0, sx = 0, sy = 0;
     const measure = () => { vw = el.clientWidth; vh = el.clientHeight; const q = Math.min(1.25, window.devicePixelRatio || 1); cv.width = vw * q; cv.height = vh * q; c.setTransform(q, 0, 0, q, 0, 0); if (still) paintStars(c, vw, vh, 0, 0.7, 0, 0); };
     const ro = new ResizeObserver(measure); ro.observe(el); measure();
     const frame = (now: number) => {
       raf = 0; if (!on) return;
-      t0 ||= now; const g = Math.min(1, (now - t0) / 1700), moved = 0.7 + 34 * (1 - g) ** 2;
-      sx += (px - sx) * 0.05; sy += (py - sy) * 0.05; cam += moved;
-      paintStars(c, vw, vh, cam, moved, sx, sy);
+      sx += (px - sx) * 0.05; sy += (py - sy) * 0.05; cam += 0.7;
+      paintStars(c, vw, vh, cam, 0.7, sx, sy);
       voices.forEach((v, k) => {
         v.q.style.transform = `translate3d(${(-sx * 22 * v.near).toFixed(1)}px,${(-sy * 14 * v.near + Math.sin(now / 2600 + k * 1.7) * 5 * v.near).toFixed(1)}px,0)`;
-        if (done) return;
-        for (const w of v.words) {
-          const e = out(clamp((g - w.lag) / 0.5)), s = VIEW / (VIEW + w.oz * (1 - e));
-          w.w.style.transform = `translate3d(${(w.ox * vw * (1 - e) * s).toFixed(1)}px,${(w.oy * vh * (1 - e) * s).toFixed(1)}px,0) scale(${s.toFixed(4)}) rotate(${(w.r * (1 - e)).toFixed(2)}deg)`;
-          w.w.style.opacity = clamp((g - w.lag) * 6).toFixed(3);
-        }
-        v.rest.style.opacity = clamp((g - 0.7) / 0.3).toFixed(3);
       });
-      if (g === 1) done = true;
       raf = requestAnimationFrame(frame);
     };
     const move = (e: PointerEvent) => { px = (e.clientX / vw - 0.5) * 2; py = (e.clientY / vh - 0.5) * 2; };
-    // they gather once a good part of the window is on screen, whichever way you come from
-    const io = new IntersectionObserver(([en]) => { on = en.isIntersecting && (t0 > 0 || en.intersectionRatio > 0.3); if (on && !raf) raf = requestAnimationFrame(frame); }, { threshold: [0, 0.35] });
-    if (!still) { voices.forEach((v) => { v.rest.style.opacity = "0"; v.words.forEach((w) => { w.w.style.opacity = "0"; }); }); io.observe(el); window.addEventListener("pointermove", move, { passive: true }); }
+    const io = new IntersectionObserver(([en]) => { on = en.isIntersecting; if (on && !raf) raf = requestAnimationFrame(frame); });
+    if (!still) { io.observe(el); window.addEventListener("pointermove", move, { passive: true }); }
     return () => { on = false; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); window.removeEventListener("pointermove", move); };
   }, []);
   return (
@@ -116,7 +92,7 @@ function Together() {
         <blockquote key={t.name} tabIndex={0}>
           <p className="chorus-big"><Words text={t.big} hit={t.hit} /></p>
           <footer>
-            <img className="voice-avatar" src={`/faces/${t.name.split(" ")[0].toLowerCase()}.webp`} alt="" width={240} height={240} loading="lazy" decoding="async" />
+            <img className="voice-avatar" src={`/faces/${t.name.split(" ")[0].toLowerCase()}.webp`} alt="" width={240} height={240} />
             <span><strong>{t.name}</strong><em>{t.role}</em></span>
           </footer>
           <p className="chorus-q">{t.q}</p>
@@ -157,36 +133,26 @@ function Flight({ onHeard }: { onHeard: () => void }) {
     const ro = new ResizeObserver(measure);
     voices.forEach((v) => ro.observe(v.box)); ro.observe(document.documentElement);
 
-    let raf = 0, on = false, t = -1, spent = 0, last = 0, idle = 0, most = 0, below = false, cam = 0, px = 0, py = 0, sx = 0, sy = 0, was = -1, moving = 0, peak = 0, touching = false;
+    let raf = 0, on = false, t = -1, v = 0, k = 0, last = 0, was = 0, idle = 0, cam = 0, px = 0, py = 0, sx = 0, sy = 0;
     const frame = (now: number) => {
       raf = 0;
       if (!on) return;
-      spent += Math.min(400, now - (last || now)); last = now;
-      const here = clamp(-el.getBoundingClientRect().top / (el.offsetHeight - vh)) * END;
-      if (t < 0) below = here > END * 0.9;            // first met from below (a reload further down): it plays backwards
-      if (below && here < FIRST) { below = false; most = 0; }
-      if (Math.abs(here - was) > 0.001) { moving = now; was = here; }
-      peak = Math.max(peak, here);                      // how far the hand has really gone; the words may be ahead of it
-      const held = now - moving > 220;                  // the scroll has stopped
-      most = below ? here : Math.max(most, here);
-      let goal = most;
-      if (below) goal = held ? whole(here, -1) : here;
-      else if (here < peak - 0.02) {                              // turned back: hold a whole voice, and once the hand rests bring all five
-        goal = whole(most, 0);
-        if (held && !touching && here < peak - 0.3 && t > FIRST + GATHER - 0.02) { join(); return; }
-      }
-      else if (held) goal = most = Math.max(most, whole(most, 1));
-      t = t < 0 ? goal : t + (goal - t) * (held ? 0.07 : 0.12);   // glides after the scroll
+      const dt = Math.min(0.034, (now - (last || now - 16)) / 1000); last = now;
+      const y = -el.getBoundingClientRect().top, at = ((y / vh) * 100 - TITLE) / EACH;   // 0 to 1 is the first voice, 1 to 2 the second
+      const seat = (n: number) => Math.min(QUOTES.length, Math.max(0, Math.floor(n) + 1));
+      k = Math.max(seat(at), Math.min(k, seat(at + 0.1)));   // a hair of slack, so a trembling finger does not flip it
+      const goal = REST(k);
+      if (t < 0) { t = goal; was = y; }
+      const from = t;
+      for (let i = 0; i < 4; i++) { v += (SPRING * SPRING * (goal - t) - 2 * SPRING * v) * (dt / 4); t += v * (dt / 4); }
       sx += (px - sx) * 0.05; sy += (py - sy) * 0.05;
-      let speed = 0.12;                                 // the stars race while you travel, idle while you read
 
-      voices.forEach((v, k) => {
-        const u = t - v.from, final = k === voices.length - 1;
-        const g = k ? clamp(u / GATHER) : 1, l = final ? 0 : k ? clamp((u - GATHER - HOLD) / LEAVE) : clamp((t - 0.12) / 0.5);
+      voices.forEach((v, n) => {
+        const u = t - v.from, final = n === voices.length - 1;
+        const g = n ? clamp(u / GATHER) : 1, l = final ? 0 : n ? clamp((u - GATHER - HOLD) / LEAVE) : clamp((t - 0.12) / 0.5);
         const show = u > 0 && l < 1;
         v.box.style.visibility = show ? "visible" : "hidden"; v.box.classList.toggle("flying", show);
         if (!show) return;
-        if (g < 1 || l > 0) speed = 1;
         for (const w of v.words) {
           const e = out(clamp((g - w.lag * 0.25) / 0.75)), q = clamp((l - w.lag * 0.3) / 0.7);
           const d = w.oz * (1 - e) - VIEW * 0.86 * q * q;
@@ -196,55 +162,43 @@ function Flight({ onHeard }: { onHeard: () => void }) {
           w.el.style.opacity = (clamp(g * 8) * (0.4 + 0.6 * e) * (1 - clamp((q - 0.35) / 0.5))).toFixed(3);
         }
         const r = clamp((g - 0.8) / 0.2) * (1 - clamp(l / 0.25));
-        for (const n of v.rest) { n.style.opacity = r.toFixed(3); n.style.transform = `translate3d(0,${((1 - r) * 24 * (l > 0 ? -1 : 1)).toFixed(1)}px,0)`; }
+        for (const e of v.rest) { e.style.opacity = r.toFixed(3); e.style.transform = `translate3d(0,${((1 - r) * 24 * (l > 0 ? -1 : 1)).toFixed(1)}px,0)`; }
       });
 
-      const moved = (goal - t) * 900 * speed + 0.7;
+      const moved = (t - from) * 1500 + Math.max(-30, Math.min(30, (y - was) * 0.12)) + 0.7;   // the stars race while you travel, idle while you read
+      was = y;
       cam += moved;
       paintStars(c, vw, vh, cam, moved, sx, sy);
       raf = requestAnimationFrame(frame);
     };
     const move = (e: PointerEvent) => { px = (e.clientX / vw - 0.5) * 2; py = (e.clientY / vh - 0.5) * 2; };
     window.addEventListener("pointermove", move, { passive: true });
-    // gone by after really hearing it: once the page rests, swap the long flight for the short view,
-    // and move the scroll by exactly what the page lost, so nothing on screen shifts
+    // gone by: swap the long flight for the window with all of them while it is out of sight, and move
+    // the scroll by exactly what the page lost, so nothing on screen shifts
     const swap = () => {
-      if (on) return;
-      const box = el.getBoundingClientRect(), past = box.bottom <= 0;
-      // a jump straight over it does not count as heard
-      if (past ? spent < 400 : spent < 1200 || t < FIRST + GATHER - 0.02) {
-        if (box.top > 0) { t = -1; most = 0; peak = 0; below = false; }   // left by the top: ready to start again
-        return;
-      }
-      heard = true;
+      clearTimeout(idle);
+      if (heard || el.getBoundingClientRect().bottom > 2) return;
+      heard = true; on = false;
       const root = document.documentElement, next = el.nextElementSibling as HTMLElement;
       root.style.overflowAnchor = "none";
       const before = next.getBoundingClientRect().top;
       flushSync(onHeard);
-      if (past) window.scrollBy({ top: next.getBoundingClientRect().top - before, behavior: "instant" });
+      window.scrollBy({ top: next.getBoundingClientRect().top - before, behavior: "instant" });
       requestAnimationFrame(() => { root.style.overflowAnchor = ""; });
     };
-    // turned back in the middle: the same window, now with everybody in it
-    const join = () => {
-      heard = true; on = false;
-      const top = el.getBoundingClientRect().top + window.scrollY, root = document.documentElement;
-      root.style.overflowAnchor = "none";
-      flushSync(onHeard);
-      window.scrollTo({ top, behavior: "instant" });
-      requestAnimationFrame(() => { root.style.overflowAnchor = ""; });
-    };
-    const touch = (e: TouchEvent) => { touching = e.touches.length > 0; };
-    const touches = ["touchstart", "touchend", "touchcancel"] as const;
-    touches.forEach((n) => window.addEventListener(n, touch, { passive: true }));
-    const rest = () => { clearTimeout(idle); if (!on) idle = window.setTimeout(swap, 140); };
+    // as soon as the page rests, or at the first sign of turning back, whichever comes first
+    const rest = () => { clearTimeout(idle); if (!on) idle = window.setTimeout(swap, 90); };
+    const turn = (e: Event) => { if (!on && !(e instanceof WheelEvent && e.deltaY >= 0)) swap(); };
+    const signs = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
+    signs.forEach((n) => window.addEventListener(n, turn, { passive: true, capture: true }));
     window.addEventListener("scroll", rest, { passive: true });
-    const io = new IntersectionObserver(([en]) => { on = en.isIntersecting; last = 0; if (on && !raf) raf = requestAnimationFrame(frame); else rest(); });
+    const io = new IntersectionObserver(([en]) => { on = en.isIntersecting; last = 0; if (!on) { t = -1; v = 0; k = 0; } if (on && !raf) raf = requestAnimationFrame(frame); else rest(); });
     io.observe(el);
-    return () => { on = false; cancelAnimationFrame(raf); clearTimeout(idle); window.removeEventListener("scroll", rest); touches.forEach((n) => window.removeEventListener(n, touch)); io.disconnect(); ro.disconnect(); window.removeEventListener("pointermove", move); };
+    return () => { on = false; cancelAnimationFrame(raf); clearTimeout(idle); window.removeEventListener("scroll", rest); signs.forEach((n) => window.removeEventListener(n, turn, { capture: true })); io.disconnect(); ro.disconnect(); window.removeEventListener("pointermove", move); };
   }, []);
 
   return (
-    <section ref={track} className="voices" id="voices" style={{ height: `${Math.round(END * (PHONE ? 42 : 50) + 100)}vh` }}>
+    <section ref={track} className="voices" id="voices" style={{ height: `${TITLE + EACH * QUOTES.length + 100}vh` }}>
       <div className="voices-stage">
         <canvas className="voices-sky" ref={sky} aria-hidden="true" />
         <div className="voice"><h2 className="voice-big"><Words text="Step into what people say." hit="say." /></h2></div>
