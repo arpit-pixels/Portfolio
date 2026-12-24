@@ -2,7 +2,7 @@
 .hdr { position: fixed; inset: 0 0 auto; z-index: 50; transition: background 0.3s var(--ease), border-color 0.3s var(--ease); border-bottom: 1px solid transparent; }
 .hdr.is-solid { background: rgb(var(--bg-rgb) / 0.92); border-bottom-color: var(--line); }   /* a fill, not a backdrop blur */
 .hdr-in { height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.hdr-logo { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 max(1.0625rem, 13.5px)/1 var(--font); letter-spacing: -0.02em; }
+.hdr-logo { display: inline-flex; align-items: center; gap: 0.5rem; font: 600 max(1.0625rem, 13.5px)/1 var(--font); letter-spacing: -0.02em; white-space: nowrap; }
 .hdr-logo svg { width: 1.25rem; height: 1.25rem; color: var(--accent); transition: transform 0.6s var(--ease); }
 .hdr-logo:hover svg { transform: rotate(90deg); }
 .hdr-nav { display: flex; gap: 0.25rem; }
@@ -113,3 +113,15 @@
 .mail-in { display: grid; gap: 0.75rem; padding: 2rem 1.75rem 1.75rem; }
 .mail p { margin-bottom: 0.75rem; text-align: center; font: 500 min(1.375rem, 5.4vw)/1.2 var(--display); overflow-wrap: anywhere; user-select: all; }
 .mail-ways { display: flex; gap: 0.75rem; } .mail .btn { width: 100%; font-size: max(0.9375rem, 13px); margin: 0; } .mail-ways .btn { flex: 1 1 0; min-width: 0; padding: 0 0.5rem; }
+
+/* the two places that ask for something, the hero and the last card: buttons that hold their own under a big title */
+@media (min-width: 761px) {
+  .hdr-cta { height: 2.75em; padding: 0 1.25em; font-size: clamp(13px, 1.0625rem, 15px); white-space: nowrap; }
+  :is(.hero-actions, .closing-actions) { gap: 1rem; }
+  :is(.hero-actions, .closing-actions) .btn { height: 3.25em; padding: 0 1.55em; border-radius: 0.65em; font-size: clamp(16px, 1.375rem, 17px); font-weight: 600; }
+  :is(.hero-actions, .closing-actions) .btn svg { width: 1.25em; height: 1.25em; }
+  .closing-actions { margin-top: 1.25rem; } .closing-card { padding-inline: 2rem; } .closing-title { max-width: none; font-size: clamp(2rem, 4.9vw, 4.5rem); text-wrap: balance; }
+}
+:is(.hero-actions, .closing-actions) .btn-ghost { background: var(--surface-2); border-color: rgba(255, 255, 255, 0.26); }
+:is(.hero-actions, .closing-actions) .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.45); }
+@media (min-width: 761px) and (max-width: 900px) { .hdr-in { gap: 0.75rem; } .hdr-nav a { padding-inline: 0.5rem; } }
