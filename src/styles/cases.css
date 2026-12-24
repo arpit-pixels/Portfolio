@@ -1,7 +1,7 @@
 /* scenes that belong to one project's story */
 
 /* Utsav Kamboj: the brick house */
-.front-u { --fw: min(108vw, max((100svh - 7rem) * 2.3, 60rem)); position: relative; left: 50%; display: flex; width: var(--fw); margin-top: calc(var(--fw) * -0.035); translate: -50% 0; overflow: hidden; }
+.front-u { --fw: min(108vw, max((100svh - 7rem) * 2.3, 60rem)); position: relative; left: 50%; display: flex; width: var(--fw); margin-top: 3rem; translate: -50% 0; overflow: hidden; }
 .front-half { position: relative; flex: 1; } .front-half > img { width: calc(100% + 1px); max-width: none; height: auto; }
 .front-u::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(var(--bg), rgb(var(--bg-rgb) / 0) 26%), linear-gradient(0deg, var(--bg), rgb(var(--bg-rgb) / 0) 18%), linear-gradient(90deg, var(--bg), rgb(var(--bg-rgb) / 0) 9%, rgb(var(--bg-rgb) / 0) 91%, var(--bg)); }
 .win-u { position: absolute; z-index: 2; top: 26.96%; height: 43.96%; perspective: 60rem; }
@@ -33,7 +33,7 @@
 .wall-u div { display: flex; width: max-content; animation: slide 90s linear infinite; } .wall-u div:nth-child(2) { animation-direction: reverse; } .wall-u img { width: var(--ww, 104vw); height: auto; max-width: none; }
 
 @media (max-width: 760px) and (orientation: portrait) {
-  .front-u { --fw: 100vw; left: 0; translate: none; flex-direction: column; margin-top: 0; } .front-half { overflow: hidden; } .front-half + .front-half { margin-top: -3%; }
+  .front-u { --fw: 100vw; left: 0; translate: none; flex-direction: column; margin-top: 2rem; } .front-half { overflow: hidden; } .front-half + .front-half { margin-top: -3%; }
   .front-u::before { background: linear-gradient(var(--bg), rgb(var(--bg-rgb) / 0) 10%), linear-gradient(0deg, var(--bg), rgb(var(--bg-rgb) / 0) 8%); } .win-u b { font-size: 11vw; }
   .studio-room { width: 100vw; overflow: hidden; } .studio-room > img { width: 190vw; max-width: none; margin-left: -45vw; } .studio-screen { left: 14.5vw; width: 71.4vw; }
   .studio-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; margin-top: 1rem; } .studio-pick button { text-align: left; }
