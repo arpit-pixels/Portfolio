@@ -193,7 +193,7 @@ export function Film({ src, poster, style, className, fly, led }: { src: string;
 /** The first screen: the thing you can play with, a title over it, one hint. */
 export type Out = [string, string];
 /** The main way out of a page, big and where the eye already is; the second one stands beside it. */
-export const Leave = ({ link, more }: { link?: Out; more?: Out }) => (link || more ? <div className="open-go">{link && <a className="btn btn-volt btn-live" href={link[1]} target="_blank" rel="noreferrer">{link[0]} <Arrow /></a>}{more && <a className="btn btn-ghost" href={more[1]} target="_blank" rel="noreferrer">{more[0]}</a>}</div> : null);
+export const Leave = ({ link, more }: { link?: Out; more?: Out }) => (link || more ? <div className="open-go">{link && (link[1][0] === "#" ? <Go className="btn btn-volt btn-live" to={link[1]}>{link[0]} <Arrow to="down" /></Go> : <a className="btn btn-volt btn-live" href={link[1]} target="_blank" rel="noreferrer">{link[0]} <Arrow /></a>)}{more && <a className="btn btn-ghost" href={more[1]} target="_blank" rel="noreferrer">{more[0]}</a>}</div> : null);
 
 export function Open({ title, hint, children, className = "", stage, link, more }: { title: ReactNode; hint: string; children: ReactNode; className?: string; stage?: RefObject<HTMLElement | null>; link?: Out; more?: Out }) {
   return (

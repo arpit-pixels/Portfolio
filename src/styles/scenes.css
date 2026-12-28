@@ -130,12 +130,8 @@
 .typed p i { display: inline-block; width: 0.08em; height: 0.85em; margin-left: 0.06em; vertical-align: -0.1em; background: var(--accent); }
 .typed img { position: absolute; left: 50%; top: 50%; width: min(16rem, 26vw); aspect-ratio: 9 / 16; object-fit: cover; border-radius: 1rem; }
 
-/* BlueStacks */
-.seam .fill { cursor: ew-resize; } .seam img { max-width: none; }
-.seam .fill > img { position: absolute; left: 0; top: 0; }
-.seam-old { position: absolute; inset: 0; overflow: hidden; } .seam-old, .seam-old div, .seam img, .seam-line { will-change: transform; } .seam-old img { position: absolute; left: 0; top: 0; }
-.seam-line { position: absolute; left: -2px; top: 0; bottom: 0; width: 4px; background: var(--accent); }
-.seam-line i { position: absolute; top: 1.5rem; padding: 0.4rem 0.875rem; font: 600 max(0.9375rem, 13px)/1 var(--font); background: var(--accent); color: var(--on-accent); } .seam-line i:first-child { right: 4px; border-radius: 2rem 0 0 2rem; } .seam-line i + i { left: 4px; border-radius: 0 2rem 2rem 0; }
+/* BlueStacks: the picture fills what is left of the first screen */
+.seam { position: relative; height: 100svh; min-height: 34rem; } .seam-win .cmp { height: 100%; aspect-ratio: auto !important; border: 0; border-radius: inherit; }
 
 /* Breakdown */
 .slam p { position: absolute; left: 50%; top: 50%; width: 92vw; text-align: center; font-size: clamp(3rem, 10vw, 10rem); } .slam p:nth-child(even) { color: var(--accent); }

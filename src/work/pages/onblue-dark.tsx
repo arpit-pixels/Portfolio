@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import "../../styles/pages/onblue-dark.css";
 import { Shell } from "../Shell";
-import { clamp, mix, seg, smooth, usePointer, Dots, Pin, End } from "../kit";
+import { clamp, mix, seg, smooth, usePointer, Dots, Pin, End, Leave, type Out } from "../kit";
 import { Intro, Part, Pic, Grid, Wide, Compare, Quote } from "../story";
 import { Arrow, Go } from "../../router";
 import { Names } from "./onblue-dark-parts";
@@ -30,12 +30,13 @@ void main() {
 // square grains with soft edges, so they drift smoothly instead of jumping from pixel to pixel
 const FRAG = `in vec4 col; in float dotSize; void main() { vec2 e = clamp(dotSize * 0.5 + 0.5 - abs(gl_PointCoord - 0.5) * (dotSize + 1.0), 0.0, 1.0); float k = col.a * e.x * e.y; o = vec4(col.rgb * k, k); }`;
 
+const LIVE: Out = ["See it live", "https://blueai-screen-library.vercel.app/experiments/onblue-dark-v1/index.html"];
 function Hands() {
   const box = useRef<HTMLDivElement>(null), ptr = usePointer(box), prog = useRef(0);
   return (
     <Pin h={230} draw={(p, s) => {
       prog.current = p;
-      s.querySelector<HTMLElement>(".hands-a")!.style.opacity = String(1 - seg(p, 0.12, 0.3));
+      const a = s.querySelector<HTMLElement>(".hands-a")!, left = 1 - seg(p, 0.12, 0.3); a.style.opacity = String(left); a.style.visibility = left ? "" : "hidden";
       s.querySelector<HTMLElement>(".hands-b")!.style.opacity = String(seg(p, 0.72, 0.86));
     }}>
       <div className="fill" ref={box}>
@@ -51,7 +52,7 @@ function Hands() {
           return { p: [p.x, p.y], on: p.inside ? 1 : 0, gap: mix(0.24, -0.004, smooth(seg(prog.current, 0.05, 0.7))) * w, sz: Math.max(w * 1.05, h * 1.2), touch: seg(prog.current, 0.66, 0.74), cy: h * 0.46 };
         }} />
       </div>
-      <div className="open-copy hands-a"><h1>Close the <span className="tone">gap.</span></h1><p>onBlue Dark, a concept for a site where people hire AI workers. Scroll slowly.</p></div>
+      <div className="open-copy hands-a"><h1>Close the <span className="tone">gap.</span></h1><p>onBlue Dark, a concept for a site where people hire AI workers. Scroll slowly.</p><Leave link={LIVE} /></div>
       <p className="big hands-b">Work, for both of us.</p>
     </Pin>
   );
@@ -86,7 +87,7 @@ export default function Page() {
       <Part side title={<>The idea <span className="tone">lives on.</span></>} text={<>Open bluestacks.ai today and the first thing you read is this headline: the work economy for digital and physical AI. <Go className="btn btn-ghost go-on" to="/work/blueai">See what it became <Arrow to="next" /></Go></>}>
         <Pic n="blueai/home" full kind="site" r="16 / 10" /></Part>
       <Quote who="Rosen Sharma, CEO, BlueStacks, about onBlue Dark, now the BlueAI website">“The onBlue website is the best design I have seen in the past <span className="tone">15 years</span> of BlueStacks. It's exceptional work.”</Quote>
-      <End id="onblue-dark" role="Concept, art direction and build, 2026." link={["Visit bluestacks.ai", "https://bluestacks.ai"]} />
+      <End id="onblue-dark" role="Concept, art direction and build, 2026." link={LIVE} more={["Visit bluestacks.ai", "https://bluestacks.ai"]} />
     </Shell>
   );
 }

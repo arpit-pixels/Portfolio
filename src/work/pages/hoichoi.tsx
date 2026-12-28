@@ -3,7 +3,7 @@
 import { lite, PHONE } from "../../phone";
 import { useRef, useState, type CSSProperties } from "react";
 import { Shell } from "../Shell";
-import { mix, seg, smooth, useFrame, usePointer, Pin, Open, End } from "../kit";
+import { mix, seg, smooth, useFrame, usePointer, Pin, Open, End, type Out } from "../kit";
 import { Intro, Part, Pic, Grid, Wide, Compare, List, Proof } from "../story";
 import { Tries } from "../tries";
 import { Doors, Monday } from "./hoichoi-parts";
@@ -52,14 +52,17 @@ function Stage() {
   );
 }
 
+// the demo is drawn for a computer, so a phone gets the recording of it, further down this page
+const PLANS: Out = PHONE ? ["Watch the new plans", "#plans"] : ["Try the new plans", "https://hoichoi-beta.vercel.app/plans/"];
+
 export default function Page() {
   return (
     <Shell>
-      <Open title={<>The case of the<br /><span className="tone">locked door.</span></>} hint="Redesigning how hoichoi sells a subscription. Take the torch, three clues are hiding." link={["Try the new plans", "https://hoichoi-beta.vercel.app/plans/"]} more={["Try the new home", "https://hoichoi-beta.vercel.app/home/"]}><Dark /></Open>
+      <Open title={<>The case of the<br /><span className="tone">locked door.</span></>} hint="Redesigning how hoichoi sells a subscription. Take the torch, three clues are hiding." link={PLANS}><Dark /></Open>
       <Intro facts={[["Design challenge", "How do more people subscribe?"], ["2026", "Research, redesign, demo, film"], ["4.2 stars", "Their app, from 238K ratings"], ["₹83 a month", "The best price, never shown that way"]]}>
         hoichoi is the home of Bengali films and series. People love the shows and trip over the door: some pay and are still asked to subscribe, and the page never says how good the best price is. So I designed a better door.
       </Intro>
-      <Part side title={<>Not a content problem. <span className="tone nb">A door problem.</span></>} text="I expected a hated app. I found a loved one. So I read what people wrote after they tried to pay.">
+      <Part side className="hc-heard" title={<>Not a content problem. <span className="tone nb">A door problem.</span></>} text="I expected a hated app. I found a loved one. So I read what people wrote after they tried to pay.">
         <List items={[["“There must be a monthly subscription”", "Play Store, May 2026"], ["“you cannot cancel ur subscription from the app. you need to call them”", "Play Store, May 2026"], ["“Wasted 15 minutes trying to register. OTP never came.”", "Play Store, June 2026"]]} />
       </Part>
       <Proof items={[["230", "Reddit posts gathered and read"], ["0", "monthly plans, and no free trial"], ["1", "free shelf, behind an icon that hides its name"]]} />
@@ -84,13 +87,13 @@ export default function Page() {
         ]} />
       </Part>
       <Stage />
-      <Wide film="/hero/hoichoi-plans.mp4" note="The working demo: free, or one monthly price." />
+      <div id="plans" className="hc-film"><Wide film="/hero/hoichoi-plans.mp4" note="The working demo: free, or one monthly price." /></div>
       <Part title={<>I told it as a <span className="tone">detective film.</span></>} text="Nine minutes, with my own script and a narrator. This is a silent cut of under a minute." />
       <Wide film="/hero/hoichoi-film.mp4" r="16 / 9" />
       <Part side title={<>Three numbers to <span className="tone">watch.</span></>} text="A redesign should show up in the numbers. These three would say it first.">
         <List items={[["Price page to paid.", "Do more people who see the plans finish?"], ["Free to paid in three months.", "Does the free shelf grow into customers?"], ["Cancels saved.", "Does an honest exit make people stay?"]]} />
       </Part>
-      <End id="hoichoi" role="A design challenge: research, redesign, working demo and a narrated film, 2026." link={["Walk through the demo", "https://hoichoi-beta.vercel.app/plans/"]} />
+      <End id="hoichoi" role="A design challenge: research, redesign, working demo and a narrated film, 2026." link={PLANS} />
     </Shell>
   );
 }

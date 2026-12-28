@@ -9,6 +9,10 @@
 .doors figcaption { margin-top: clamp(1rem, 1.5vw, 2.25rem); color: var(--ink-2); font-size: var(--body); line-height: 1.5; }
 .doors figcaption b { display: block; margin-bottom: 0.4em; font: 500 clamp(1.25rem, 1.8vw, 2.9rem)/1.15 var(--display); letter-spacing: -0.03em; color: var(--ink-1); } .doors figcaption em { display: block; margin-top: 0.5em; font-style: normal; color: var(--accent); }
 
+/* what people wrote: the quote gets the room, where it was said stands small beside it */
+@media (min-width: 761px) { .hc-heard.part--side .says li { grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); } .hc-heard .says p { font-size: var(--small); } }
+.hc-film { scroll-margin-top: 6rem; }
+
 /* effort and impact */
 .monday { position: relative; aspect-ratio: 16 / 10; margin: 0 0 2.5rem 0; border: solid var(--line-2); border-width: 0 0 1px 1px; background: repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 25%), repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), var(--line) calc(25% - 1px) 25%); }
 .monday > span { position: absolute; color: var(--ink-3); font-size: var(--small); } .monday-y { left: 1rem; top: 0.25rem; } .monday-x { right: 0; top: calc(100% + 0.75rem); }

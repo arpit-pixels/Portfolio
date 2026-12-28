@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
   {
     id: "onblue-dark", group: "blue", name: "onBlue Dark", kind: "Landing page", year: "2026", size: "tall",
     line: "Two hands, one human and one machine, drawn in particles. The work economy for digital and physical AI.",
-    video: "/hero/blueai.mp4", image: "/hero/blueai.jpg",
+    video: "/hero/blueai.mp4", image: "/hero/blueai.jpg", href: "https://blueai-screen-library.vercel.app/experiments/onblue-dark-v1/index.html",
     stat: ["Best in 15 years", "the CEO's words"],
   },
   {

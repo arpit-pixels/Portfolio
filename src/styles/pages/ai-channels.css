@@ -3,8 +3,8 @@
 .ch-fix figure { margin: 0; } .ch-fix h3 { margin-top: clamp(1rem, 1.4vw, 2.1rem); font: 500 clamp(1.25rem, 1.8vw, 2.9rem)/1.15 var(--display); letter-spacing: -0.03em; } .ch-fix p { margin-top: 0.6em; color: var(--ink-2); font-size: var(--body); line-height: 1.5; }
 .ch-art { display: grid; align-content: center; height: clamp(13rem, 17vw, 27rem); padding: clamp(1.25rem, 1.8vw, 2.75rem); border: 1px solid var(--line-2); border-radius: clamp(0.875rem, 1.1vw, 1.75rem); background: var(--surface); font-size: var(--small); line-height: 1.4; }
 .ch-card b { font: 500 clamp(1.125rem, 1.45vw, 2.3rem)/1.2 var(--display); letter-spacing: -0.02em; margin-bottom: 0.8em; } .ch-card span { position: relative; padding: 0.7em 0 0.7em 2em; border-top: 1px solid var(--line-2); color: var(--ink-2); } .ch-card span::before { content: ""; position: absolute; left: 0.25em; top: 0.95em; width: 0.8em; height: 0.4em; border: solid var(--accent); border-width: 0 0 0.18em 0.18em; rotate: -45deg; }
-.ch-tiles { grid-template-columns: repeat(6, auto); justify-content: center; gap: clamp(0.4rem, 0.55vw, 0.9rem); } .ch-tiles i { height: clamp(4rem, 5.6vw, 9rem); aspect-ratio: 9 / 16; border-radius: 0.4rem; background: var(--accent); } .ch-tiles .is-held { background: var(--surface-2); border: 1px solid var(--line-2); }
+.ch-tiles { grid-template-columns: repeat(6, minmax(0, 4rem)); justify-content: center; gap: clamp(0.4rem, 0.55vw, 0.9rem); } .ch-tiles i { width: 100%; aspect-ratio: 9 / 16; border-radius: 0.4rem; background: var(--accent); } .ch-tiles .is-held { background: var(--surface-2); border: 1px solid var(--line-2); }
 .ch-clip { gap: 0.9em; color: var(--ink-3); } .ch-clip div { display: flex; height: clamp(3rem, 4vw, 6.5rem); overflow: hidden; border-radius: 0.5rem; background: var(--surface-2); } .ch-clip div i { width: 7%; background: var(--accent); }
 @media (max-width: 760px) {
-  .ch-fix { grid-template-columns: 1fr; gap: 2.25rem; } .ch-art { height: 13rem; }
+  .ch-fix { grid-template-columns: 1fr; gap: 2.25rem; } .ch-art { height: 13rem; } .ch-tiles { grid-template-columns: repeat(6, minmax(0, 2.5rem)); }
 }

@@ -1,39 +1,23 @@
-// BlueStacks: old and new site on top of each other; the pointer is the seam.
-import { useRef } from "react";
+// BlueStacks: the old and the new front page under one handle. Nothing moves until you drag it.
 import "../../styles/pages/bluestacks.css";
 import { Shell } from "../Shell";
-import { seg, smooth, usePointer, Pin, End, Leave } from "../kit";
+import { End, Leave } from "../kit";
 import { PHONE } from "../../phone";
 import { Intro, Part, Pic, Grid, Glide, Compare, List } from "../story";
 import { Clicks } from "./bluestacks-parts";
 
-const S = "/c/bluestacks/", LINK: [string, string] = ["Visit bluestacks.com", "https://www.bluestacks.com"];
-function Seam({ a, b, h = 420 }: { a: string; b: string; h?: number }) {
-  const box = useRef<HTMLDivElement>(null), ptr = usePointer(box), x = useRef(0.3);
-  return (
-    <Pin h={h} className="seam" draw={(p, st, t) => {
-      const w = box.current!.clientWidth, h = box.current!.clientHeight, g = ptr.current.inside ? ptr.current.x / w : (PHONE ? 0.44 : 0.3) + Math.sin(t / 1500) * 0.1;
-      x.current += (g - x.current) * 0.1;
-      const cut = x.current * w, over = st.querySelector<HTMLElement>(".seam-old")!, back = over.firstElementChild as HTMLElement;
-      // the old site slides under a window that slides the other way: nothing is laid out or painted again
-      over.style.transform = `translate3d(${cut - w}px,0,0)`; back.style.transform = `translate3d(${w - cut}px,0,0)`; st.querySelector<HTMLElement>(".seam-line")!.style.transform = `translate3d(${cut}px,0,0)`;
-      const ims = [...st.querySelectorAll<HTMLImageElement>("img")]; ims.forEach((im) => { im.style.width = `${w}px`; });
-      const tall = ims.map((im) => im.offsetHeight); ims.forEach((im, i) => { im.style.transform = `translate3d(0,${-smooth(seg(p, 0.06, 1)) * Math.max(0, tall[i] - h)}px,0)`; });
-    }}>
-      <div className="seam-top"><h1>From a machine<br />to a <span className="tone">game.</span></h1><Leave link={LINK} /></div>
-      <div className="seam-win"><div className="fill" ref={box}>
-        <img src={S + b} alt="The redesigned bluestacks.com" />
-        <div className="seam-old"><div className="fill"><img src={S + a} alt="The old bluestacks.com" /></div></div>
-        <div className="seam-line"><i>Before</i><i>After</i></div>
-      </div></div>
-    </Pin>
-  );
-}
+const LINK: [string, string] = ["Visit bluestacks.com", "https://www.bluestacks.com"];
+const Seam = () => (
+  <section className="seam">
+    <div className="seam-top"><h1>From a machine<br />to a <span className="tone">game.</span></h1><Leave link={LINK} /></div>
+    <div className="seam-win"><Compare a="bluestacks/home-before" b="bluestacks/home-after" /></div>
+  </section>
+);
 
 export default function Page() {
   return (
     <Shell>
-      <Seam a={PHONE ? "home-before-s.webp" : "home-before.webp"} b={PHONE ? "home-after-s.webp" : "home-after.webp"} />
+      <Seam />
       <Intro facts={[["Product designer", "Homepage, game pages, feature pages"], ["2020 to 2021", "Shipped"], ["500M+ users", "And 1B+ downloads, platform wide"], ["About 18%", "More clicks on download"]]}>
         BlueStacks lets you play phone games on a computer. The site sold it like a machine: speed, memory, Android versions. But nobody wakes up wanting an emulator. They want the game.
       </Intro>

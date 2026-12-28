@@ -55,7 +55,7 @@ function Tile({ p, i }: { p: Project; i: number }) {
 // on a phone the grid is one row to swipe, one group at a time; wider screens show the three, one after the other
 let kept = "blue";   // coming back from a project lands on the same half
 const GROUPS = [
-  { id: "blue", tab: "Blue AI", title: "Blue AI,", tone: "end to end.", note: "The platform, the website and the desktop app, in one design language." },
+  { id: "blue", tab: "AI products", title: "AI products,", tone: "end to end.", note: "onBlue and BlueAI: the platform, the websites and the desktop app, in one design language." },
   { id: "products", tab: "Products", title: "Products I", tone: "designed.", note: "Products and websites, live and clickable. Step into any of them." },
   { id: "agents", tab: "AI agents", title: "Agents I", tone: "built.", note: "They design, write, edit and post. Some of them while I sleep." },
 ];

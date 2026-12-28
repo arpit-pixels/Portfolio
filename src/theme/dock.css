@@ -39,7 +39,6 @@
 .snd.is-open .vol, .snd:has(:focus-visible) .vol { opacity: 1; visibility: visible; }
 @media (hover: hover) { .theme:hover .theme-name { opacity: 1; } .theme:hover .theme-head img { transform: translateX(-50%) scale(1.1); } .snd:hover .vol { opacity: 1; visibility: visible; } }
 
-@media (min-width: 1400px) { .hdr-play { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; } }
 @media (max-width: 1399px) {
   /* less room: your world and the sound sit side by side; a press on your world drops the others under it */
   .hdr-play { --d: 2.5rem; margin-left: -0.75rem; }

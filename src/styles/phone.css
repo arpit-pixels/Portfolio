@@ -96,7 +96,7 @@
   .cv-in { gap: 1rem; }
 
   /* ---- project pages ---- */
-  .tone-play, .seam .fill { touch-action: pan-y; }
+  .tone-play { touch-action: pan-y; }
   .pin .open-copy { bottom: calc(var(--under) + 2rem); }
   /* words keep a margin and stay in a comfortable size; pictures stand inside the same margins */
   .big, .say p { font-size: clamp(1.75rem, 8.4vw, 3rem); line-height: 1.08; text-wrap: balance; }

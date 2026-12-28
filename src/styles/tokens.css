@@ -27,7 +27,8 @@
   --r-xl: 1.75rem;
   --r-pill: 62rem;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --wrap: 82rem;
+  --wrap: 104rem;   /* one grid: the homepage, every project page and the header share it */
+  --title: clamp(2.25rem, 3.6vw, 4.5rem);   /* one size for every section title */
   --pad: clamp(1.25rem, 4vw, 3rem);
   --rim: linear-gradient(90deg, rgb(var(--accent-rgb) / 0), var(--accent) 30%, var(--accent-deep) 50%, var(--accent) 70%, rgb(var(--accent-rgb) / 0));
   /* the halftone keyword: paper at the top, dots thinning out, volt below */

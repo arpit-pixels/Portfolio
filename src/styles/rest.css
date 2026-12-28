@@ -2,7 +2,7 @@
 .films { padding-bottom: clamp(3rem, 7vw, 6rem); }
 .film-bento {
   --g: 0.875rem;
-  max-width: 112rem; margin: 0 auto; padding: 0 var(--pad);
+  max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad);
   display: grid; gap: var(--g);
   grid-template-columns: repeat(6, 1fr);
   grid-template-rows: auto auto;

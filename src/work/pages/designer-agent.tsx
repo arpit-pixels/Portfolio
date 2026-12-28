@@ -25,7 +25,7 @@ export default function Page() {
         say(st.querySelector(".marks-n")!, String(left));
       }}>
         <img src={PHONE ? "/m/shots/wsup/profile.webp" : "/shots/wsup/profile-desktop.webp"} alt="" />
-        {[...Array(22)].map((_, i) => <i key={i} className="mark" style={{ left: `${14 + rnd(i) * 72}%`, top: `${PHONE ? 12 + rnd(i + 40) * 74 : 18 + rnd(i + 40) * 64}%` }} />)}
+        {[...Array(22)].map((_, i) => <i key={i} className="mark" style={{ left: PHONE ? `${14 + rnd(i) * 72}%` : `calc(50% + ${(rnd(i) - 0.5).toFixed(3)} * 0.9 * min(var(--cols), 140vh))`, top: `${PHONE ? 12 + rnd(i + 40) * 74 : 18 + rnd(i + 40) * 64}%` }} />)}
         <p className="big da-count"><span><b className="marks-n">22</b> corrections</span><small>One screen, over four sessions.</small></p>
       </Pin>
       <Part title={<>What it drew, once it <span className="tone">knew.</span></>} text="Real screens of a real product, in code, from the same parts a person would use.">
