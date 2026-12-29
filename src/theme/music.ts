@@ -8,6 +8,8 @@ import { onTheme, theme, type ThemeId } from "./theme";
 
 // beats a minute and bars in the loop. Each file has PRE seconds of itself before and after the loop (tools/music/loops.py; Batman: batman/cut_solo.py)
 const TRACK: Record<ThemeId, [bpm: number, bars: number]> = { volt: [112, 24], temple: [96, 18], rain: [76, 24], xmas: [120, 24] };
+/** raise it whenever a song file changes, so no phone or browser plays the copy it saved before */
+const CUT = 2;
 const PRE = 0.2, KEY = "sound", VOL = "volume";
 type Voice = { id: ThemeId; src: AudioBufferSourceNode; gain: GainNode; t0: number };
 /** want: they have not switched it off. on: it can be heard. */
@@ -37,7 +39,7 @@ const open = () => {
 const load = (id: ThemeId) => {
   let b = kept.get(id);
   if (!b) {
-    b = fetch(`/music/${id}.mp3`).then((r) => { if (!r.ok) throw new Error("music " + r.status); return r.arrayBuffer(); }).then((a) => open().decodeAudioData(a));
+    b = fetch(`/music/${id}.mp3?v=${CUT}`).then((r) => { if (!r.ok) throw new Error("music " + r.status); return r.arrayBuffer(); }).then((a) => open().decodeAudioData(a));
     b.catch(() => kept.delete(id)); kept.set(id, b);
   }
   return b;
