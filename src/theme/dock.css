@@ -39,13 +39,7 @@
 .snd.is-open .vol, .snd:has(:focus-visible) .vol { opacity: 1; visibility: visible; }
 @media (hover: hover) { .theme:hover .theme-name { opacity: 1; } .theme:hover .theme-head img { transform: translateX(-50%) scale(1.1); } .snd:hover .vol { opacity: 1; visibility: visible; } }
 
-/* wide windows: the themes and the sound stand outside the grid, at the edge of the window (Appy, 30 Dec: put back after 28 Dec had pulled them in).
-   The mail button keeps the grid's end where there is room for both, else it makes way */
-@media (min-width: 1400px) {
-  .hdr-play { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; }
-  .hdr-in { padding-right: max(var(--pad), calc(20.5rem - (100vw - var(--wrap)) / 2)); }
-}
-@media (max-width: 1399px) {
+@media (max-width: 1719px) {
   /* less room: your world and the sound sit side by side; a press on your world drops the others under it */
   .hdr-play { --d: 2.5rem; margin-left: -0.75rem; }
   .dock { gap: 0.75rem; }
@@ -59,6 +53,17 @@
   .is-open .theme:not([aria-pressed="true"]) .theme-name { opacity: 1; }
   .theme[aria-pressed="true"] .theme-name { display: none; }
 }
+/* Logo, menu and mail button stand on the grid. The themes and the sound never do: they are the window's, not the
+   menu's, and keep a clear gap from the mail button (Appy, 30 Dec). Five circles where the margin holds them, two
+   where it is smaller, two under each other at the edge where it is smaller still. */
+@media (min-width: 1200px) {
+  .hdr-play { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; margin: 0; --d: 2.625rem; }
+}
+@media (min-width: 1200px) and (max-width: 1719px) { .hdr-play { right: 1.125rem; } }
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .hdr-play { right: 0.5rem; top: calc(100% + 0.875rem); translate: none; } .dock { flex-direction: column-reverse; gap: 1rem; }
+}
+@media (min-width: 761px) and (max-width: 1199px) { .hdr-play { margin-left: 1.25rem; } }
 @media (max-width: 760px) { .hdr-cta { margin-left: auto; } .hdr-in { gap: 1rem; } .hdr-play { margin-left: 0; --d: 2.375rem; } .dock { gap: 0.625rem; } }
 @media (max-width: 420px) { .hdr-cta { padding: 0 0.75rem; } .hdr-in { gap: 0.75rem; } }
 
