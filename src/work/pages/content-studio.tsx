@@ -1,6 +1,5 @@
 // Content Studio: a headline goes in, a post comes out, then the deck folds into a film.
 // After that, what went wrong: a headline that was too good and a picture that said nothing.
-import "../../styles/pages/content-studio.css";
 import { Shell } from "../Shell";
 import { mix, seg, smooth, Pin, Film, Open, End } from "../kit";
 import { Drift, Img, Intro, Part, Pic, Row, List } from "../story";

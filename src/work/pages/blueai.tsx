@@ -6,7 +6,6 @@ import { Shell } from "../Shell";
 import { seg, smooth, usePointer, Dots, Pin, Open, End } from "../kit";
 import { Tries } from "../tries";
 import { Intro, Part, Pic, Grid, Img, Phones, List, Proof, Row, Quote } from "../story";
-import "../../styles/pages/blueai.css";
 
 // every sign is one point: the picture of all the signs goes to the graphics chip once, and the
 // chip picks, colours and moves them. a: column, row, brightness. b: colour of the photo there.

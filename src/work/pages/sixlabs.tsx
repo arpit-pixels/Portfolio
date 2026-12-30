@@ -1,7 +1,6 @@
 // 6labs: a floor of players. Touch one and it becomes its model; click and a
 // wave converts the whole floor.
 import { useRef, type CSSProperties } from "react";
-import "../../styles/pages/sixlabs.css";
 import { Shell } from "../Shell";
 import { clamp, seg, smooth, usePointer, Draw, Pin, Open, End } from "../kit";
 import { Tries } from "../tries";

@@ -1,7 +1,6 @@
 // onBlue Dark: two hands in particles. Scroll closes the gap; the pointer
 // scatters them; at the touch, a spark.
 import { useRef } from "react";
-import "../../styles/pages/onblue-dark.css";
 import { Shell } from "../Shell";
 import { clamp, mix, seg, smooth, usePointer, Dots, Pin, End, Leave, type Out } from "../kit";
 import { Intro, Part, Pic, Grid, Wide, Compare, Quote } from "../story";

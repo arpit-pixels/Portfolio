@@ -1,6 +1,5 @@
 // Four AI channels: one stage, four worlds.
 import { type CSSProperties } from "react";
-import "../../styles/pages/ai-channels.css";
 import { Shell } from "../Shell";
 import { seg, smooth, Pin, Film, Open, End } from "../kit";
 import { Intro, Part, Grid, List, Proof, Drift } from "../story";

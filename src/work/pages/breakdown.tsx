@@ -1,6 +1,5 @@
 // Trailer Breakdown Generator: a real film on its editing desk, then the day it was wrong.
 import { useRef, type CSSProperties } from "react";
-import "../../styles/pages/breakdown.css";
 import { Shell } from "../Shell";
 import { clamp, calm, Draw, Open, End } from "../kit";
 import { Intro, Part, Pic, Grid, List, Compare } from "../story";

@@ -1,6 +1,5 @@
 // BlueAI desktop app: one window, drawn four times. The hero builds the pile up from the first look to Blue Node.
 import { useEffect, useRef, useState } from "react";
-import "../../styles/pages/blueai-app.css";
 import { Shell } from "../Shell";
 import { calm, Open, End } from "../kit";
 import { Intro, Part, Pic, Grid, Img, List, Proof, Compare } from "../story";

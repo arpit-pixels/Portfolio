@@ -7,7 +7,6 @@ import { mix, seg, smooth, useFrame, usePointer, Pin, Open, End, type Out } from
 import { Intro, Part, Pic, Grid, Wide, Compare, List, Proof } from "../story";
 import { Tries } from "../tries";
 import { Doors, Monday } from "./hoichoi-parts";
-import "../../styles/pages/hoichoi.css";
 
 const CLUES: [string, number, number][] = [["“I have subscription till June 30 2026 but still your app is asking to subscribe.”", 17, 30], ["Loved: 4.2 stars, 238K ratings", 71, 22], ["Best price ₹83 a month. The page never says so.", 63, 66]];
 function Dark() {

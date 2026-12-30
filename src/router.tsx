@@ -5,16 +5,11 @@ import { flushSync } from "react-dom";
 import { visit } from "./visit";
 
 type Page = ComponentType;
-const files = import.meta.glob<{ default: Page }>("./work/pages/*.tsx");
-const cache = new Map<string, Page>();
+// All pages come with the site itself (about 65 KB more). They used to be fetched one by one, and a phone that asked for
+// one at the wrong moment, or from a tab older than the last update, landed on the hero. Twice. Never fetch them apart again.
+const files = import.meta.glob<{ default: Page }>("./work/pages/*.tsx", { eager: true });
+const cache = new Map(Object.entries(files).filter(([, m]) => m.default).map(([f, m]) => [f.slice(13, -4), m.default] as const));
 const idOf = (path: string) => /^\/work\/([\w-]+)/.exec(path)?.[1] ?? "";
-async function load(id: string) {
-  if (!id || cache.has(id)) return;
-  const f = files[`./work/pages/${id}.tsx`];
-  // a tab left open while the site was updated asks for files that are gone: `show` then loads the page afresh
-  if (f) await f().then((m) => { cache.set(id, m.default); }, () => {});
-}
-const lost = (id: string) => !!id && !cache.has(id) && `./work/pages/${id}.tsx` in files;
 
 const Ctx = createContext<(to: string) => void>(() => {});
 let homeY = 0, here = "";   // here: the page on screen
@@ -24,19 +19,15 @@ export function Router({ home: Home }: { home: Page }) {
   useEffect(() => {
     history.scrollRestoration = "manual";
     const first = idOf(location.pathname);
-    load(first).then(() => { here = first; setId(cache.has(first) ? first : ""); visit(location.pathname); });
+    here = first; setId(cache.has(first) ? first : ""); visit(location.pathname);
     // a plain #link on this page fires popstate too: the browser is already scrolling there, so leave it alone
     const back = () => { if (idOf(location.pathname) !== here) show(location.pathname, "", true); };
     window.addEventListener("popstate", back);
-    // every page is a few KB: fetch them all at once, ahead of the films, so a click never waits
-    const all = setTimeout(() => { Object.keys(files).forEach((f) => load(f.slice(13, -4))); }, 300);
-    return () => { window.removeEventListener("popstate", back); clearTimeout(all); };
+    return () => window.removeEventListener("popstate", back);
   }, []);
 
-  async function show(path: string, hash: string, back = false) {
+  function show(path: string, hash: string, back = false) {
     const next = idOf(path);
-    await load(next);
-    if (lost(next)) { location.reload(); return; }
     here = next; visit(path);
     const set = () => {
       flushSync(() => setId(cache.has(next) ? next : ""));
@@ -46,13 +37,9 @@ export function Router({ home: Home }: { home: Page }) {
     };
     if (document.startViewTransition) document.startViewTransition(set); else set();
   }
-  const go = async (to: string) => {
+  const go = (to: string) => {
     const u = new URL(to, location.href);
     if (u.pathname === location.pathname) { document.querySelector(u.hash || "body")?.scrollIntoView({ behavior: "smooth" }); return; }
-    const next = idOf(u.pathname);
-    await load(next);
-    if (lost(next)) { location.href = u.href; return; }
-    if (u.pathname === location.pathname) return;   // a second click while the first was loading
     if (!idOf(location.pathname)) homeY = window.scrollY;
     history.pushState(null, "", u.pathname + u.hash);
     show(u.pathname, u.hash);
@@ -62,11 +49,10 @@ export function Router({ home: Home }: { home: Page }) {
   return <Ctx.Provider value={go}><Page key={id} /></Ctx.Provider>;
 }
 
-/** An internal link. Hovering it starts loading the page behind it. */
+/** An internal link. */
 export function Go({ to, ...rest }: { to: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
   const go = useContext(Ctx);
   return <a {...rest} href={to}
-    onPointerEnter={() => { load(idOf(to)); }}
     onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); go(to); }} />;
 }
 

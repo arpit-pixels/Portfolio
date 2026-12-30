@@ -1,5 +1,4 @@
 // BlueStacks: the old and the new front page under one handle. Nothing moves until you drag it.
-import "../../styles/pages/bluestacks.css";
 import { Shell } from "../Shell";
 import { End, Leave } from "../kit";
 import { PHONE } from "../../phone";

@@ -1,6 +1,5 @@
 // Reddit Growth Agent: a storm of upvotes, then one comment's trip through
 // the gates that keep the agent honest, and the replies that taught it.
-import "../../styles/pages/reddit-agent.css";
 import { useEffect, useRef } from "react";
 import { Shell } from "../Shell";
 import { clamp, seg, smooth, rnd, say, usePointer, Draw, Pin, End } from "../kit";

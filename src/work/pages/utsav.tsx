@@ -9,7 +9,6 @@ import { PHONE, rests, TOUCH } from "../../phone";
 import { Wall } from "../heroes/Wall";
 import { Tries } from "../tries";
 import { Bricks, Speeds, Turn } from "./utsav-parts";
-import "../../styles/pages/utsav.css";
 
 function Build() {
   const prog = useRef(0);

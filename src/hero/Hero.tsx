@@ -2,7 +2,7 @@ import { Arrow } from "../router";
 import { useEffect, useRef } from "react";
 import { mountRing, type Slide } from "./ring";
 import { mountPortrait } from "./portrait";
-import { facing, useTheme } from "../theme/theme";
+import { facing, useTheme, type ThemeId } from "../theme/theme";
 import { Cats } from "./Cats";
 import { Wave } from "./Wave";
 import { Resume } from "../sections/Resume";
@@ -19,6 +19,13 @@ const SLIDES: Slide[] = [
   { name: "onBlue Dark", url: "concept", poster: "/hero/blueai.jpg", video: "/hero/blueai.mp4", hold: 4200 },
 ].map((s) => ({ ...s, poster: lite(s.poster), video: lite(s.video) }));
 
+// where the visitor is standing, and what else there is to see
+const HERE: Record<ThemeId, string> = {
+  xmas: "It’s snowing in here right now. Try Hyrule, Gotham or my usual look too.",
+  volt: "This is my usual look. Try Hyrule, Gotham or the snowy one too.",
+  temple: "You’re in Hyrule right now. Try Gotham, the snow or my usual look too.",
+  rain: "You’re in Gotham right now. Try Hyrule, the snow or my usual look too.",
+};
 
 export function Hero() {
   const stage = useRef<HTMLDivElement>(null);
@@ -49,12 +56,11 @@ export function Hero() {
 
       <div className="hero-copy wrap">
         <h1 className="hero-h1">
-          <span className="hero-line">5 rounds of layoffs in 5 years.</span>
-          <span className="hero-line">I’m the designer <span className="tone">they kept.</span></span>
+          <span className="hero-line">One portfolio.</span>
+          <span className="hero-line">Four <span className="tone">worlds.</span></span>
         </h1>
         <p className="hero-lede">
-          <strong>I’m Arpit Yadav, Lead Product Designer at BlueStacks.</strong> 36 designers became one, so I design
-          the products, build the AI agents, ship the websites and make the videos.
+          <strong>I’m Arpit Yadav, Lead Product Designer at BlueStacks.</strong> <span className="hero-here">{HERE[th.id]}</span>
         </p>
         <div className="hero-actions">
           <a className="btn btn-volt" href="#work">See the work <Arrow to="down" /></a>

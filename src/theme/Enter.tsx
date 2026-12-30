@@ -33,7 +33,7 @@ export function Enter() {
       <div className="enter-in">
         <div className="enter-say">
           <h2 id="enter-name">Hi, I'm <span className="tone">Arpit.</span></h2>
-          <p>Lead Product Designer at BlueStacks, still here after <strong>five rounds of layoffs.</strong> Right now I design onBlue, a UGC marketing platform, and build the AI agents that help me ship it.</p>
+          <p><strong>Lead Product Designer at BlueStacks.</strong> Right now I design onBlue, a UGC marketing platform, and build the AI agents that help me ship it.</p>
           <dl>{FACTS.map(([n, what]) => <div key={n}><dt>{n}</dt><dd>{what}</dd></div>)}</dl>
           <Faces />
           <div className="enter-go">

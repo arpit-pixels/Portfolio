@@ -1,7 +1,6 @@
 // Blue AI Shorts Maker: a slot machine of films. Type a brand and pull.
 import { useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { Shell } from "../Shell";
-import "../../styles/pages/shorts-maker.css";
 import { clamp, seg, smooth, calm, rnd, useFrame, Draw, Pin, Film, Open, End } from "../kit";
 import { Intro, Part, Grid, List } from "../story";
 import { theme } from "../../theme/theme";

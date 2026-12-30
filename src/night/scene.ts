@@ -95,7 +95,7 @@ export function createScene(cv: HTMLCanvasElement, base: HTMLImageElement, poses
     const talk = pose !== p || !line || tick - saidAt >= 18;
     landed = tick; pose = p; until = tick + hold; mood = Math.max(0, Math.min(6, mood + by)); end = "";
     if (by) { moved = tick; by6 = by > 0 ? mood - 1 : mood; }   // the heart that came or went
-    if (mood === 0) { line = "Five layoffs couldn't do it. You did."; leaving = true; live = []; again = false; until = tick + 22; }
+    if (mood === 0) { line = "Nine years couldn't do it. You did."; leaving = true; live = []; again = false; until = tick + 22; }
     else if (mood === 6) { end = "win"; pose = "proud"; until = tick + 44; if (by || talk) { line = pick("win"); saidAt = tick; } if (!by) cheer = tick; }
     else if (talk) { line = pick(say); saidAt = tick; }
     publish();

@@ -16,5 +16,6 @@ import App from "./App";
 import "./styles/phone.css";   // after the pages, so it wins
 import "./styles/heroes.css";
 import "./styles/tries.css"; // its own phone rules are inside
+import "./styles/pages.css";   // last
 
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);

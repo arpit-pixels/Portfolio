@@ -1,0 +1,15 @@
+/* the project pages' own rules: always the last styles to load, so a page can change what the site says */
+@import "./pages/ai-channels.css";
+@import "./pages/blueai-app.css";
+@import "./pages/blueai.css";
+@import "./pages/bluestacks.css";
+@import "./pages/breakdown.css";
+@import "./pages/content-studio.css";
+@import "./pages/designer-agent.css";
+@import "./pages/hoichoi.css";
+@import "./pages/nowgg.css";
+@import "./pages/onblue-dark.css";
+@import "./pages/reddit-agent.css";
+@import "./pages/shorts-maker.css";
+@import "./pages/sixlabs.css";
+@import "./pages/utsav.css";

@@ -1,7 +1,6 @@
 // now.gg: an endless field of games. Drag to wander; tap one and you are
 // already playing.
 import { useEffect, useRef, useState } from "react";
-import "../../styles/pages/nowgg.css";
 import { Shell } from "../Shell";
 import { clamp, mix, seg, smooth, usePointer, Draw, Pin, Open, End } from "../kit";
 import { Intro, Part, Pic, Grid, List, Compare, Proof } from "../story";

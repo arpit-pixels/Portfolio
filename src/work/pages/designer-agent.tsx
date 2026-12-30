@@ -1,6 +1,5 @@
 // Designer Agent: watch it build a screen, get corrected and remember. Then the second half:
 // it broke its own rules, so the rules became checks, and one brain learned three products.
-import "../../styles/pages/designer-agent.css";
 import { Shell } from "../Shell";
 import { seg, rnd, say, Pin, Open, End } from "../kit";
 import { Intro, Part, Pic, Grid, Proof, List, Compare } from "../story";
