@@ -1,4 +1,4 @@
-<a href="https://appyships.pages.dev"><img src="https://raw.githubusercontent.com/arpityadav-bst/arpityadav-bst/main/art/profile.webp" width="100%" alt="Arpit Yadav. Five rounds of layoffs. 36 designers became one." /></a>
+<a href="https://appyships.pages.dev"><img src="https://raw.githubusercontent.com/arpityadav-bst/arpityadav-bst/main/art/profile.webp" width="100%" alt="Arpit Yadav. One portfolio. Four worlds." /></a>
 
 **[Open the site](https://appyships.pages.dev)** &nbsp; **[Resume](https://appyships.pages.dev/arpit-yadav-resume.pdf)** &nbsp; **[LinkedIn](https://linkedin.com/in/arpit-yadav-1185ba135)**
 
