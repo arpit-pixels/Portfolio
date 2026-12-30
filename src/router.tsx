@@ -2,6 +2,7 @@
 // switch, so one screen fades into the next with nothing blank in between.
 import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes, type ComponentType } from "react";
 import { flushSync } from "react-dom";
+import { visit } from "./visit";
 
 type Page = ComponentType;
 const files = import.meta.glob<{ default: Page }>("./work/pages/*.tsx");
@@ -23,7 +24,7 @@ export function Router({ home: Home }: { home: Page }) {
   useEffect(() => {
     history.scrollRestoration = "manual";
     const first = idOf(location.pathname);
-    load(first).then(() => { here = first; setId(cache.has(first) ? first : ""); });
+    load(first).then(() => { here = first; setId(cache.has(first) ? first : ""); visit(location.pathname); });
     // a plain #link on this page fires popstate too: the browser is already scrolling there, so leave it alone
     const back = () => { if (idOf(location.pathname) !== here) show(location.pathname, "", true); };
     window.addEventListener("popstate", back);
@@ -36,7 +37,7 @@ export function Router({ home: Home }: { home: Page }) {
     const next = idOf(path);
     await load(next);
     if (lost(next)) { location.reload(); return; }
-    here = next;
+    here = next; visit(path);
     const set = () => {
       flushSync(() => setId(cache.has(next) ? next : ""));
       const el = hash ? document.querySelector<HTMLElement>(hash) : null;

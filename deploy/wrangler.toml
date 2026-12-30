@@ -1,0 +1,9 @@
+# The site's settings on Cloudflare. Publish from this folder: npx wrangler@4.40.0 pages deploy --branch main --commit-dirty=true
+name = "appyships"
+pages_build_output_dir = "../dist"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "appyships-visits"
+database_id = "5bce7eb6-208d-425d-8bfc-550da7d40734"
