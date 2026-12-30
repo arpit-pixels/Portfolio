@@ -32,14 +32,14 @@ const DANCE: [cat: number, at: Place][][] = [
 ];
 const STAY = 8;
 // said in a new order each visit, none twice until all have been said; every third time they only dance
-const ANY = ["Hire him!", "My song!", "Paws up!", "Do the paw!", "One more time!", "He designs. I nap.", "Encore!", "Meow means yes.", "Feel that beat?", "I taught him this.", "Tail check. Good."];
+const ANY = ["That is my human!", "My song!", "Paws up!", "Do the paw!", "One more time!", "He designs. I nap.", "Encore!", "Meow means yes.", "Feel that beat?", "I taught him this.", "Tail check. Good."];
 const SAY: Record<ThemeId, string[]> = {
   volt: ["Psst.", "Good human.", "Turn it up!", "Ship it!", "Pixel perfect. Purr.", ...ANY],
-  temple: ["Found him.", "Worth the quest.", "Hey! Over here!", "Secret found.", "Play it again!", "Legend says yes.", "Main quest: hire him.", "I know this tune.", "Hire him!", "Encore!", "Tail check. Good."],
-  rain: ["He is the one.", "Case closed.", "I own the night.", "Trust the cat.", "I am watching.", "Hire him. Now.", "Good. Hire him.", "Nine lives. One pick.", "I work nights.", "...", "Hire him.", "Approved.", "Shh."],
+  temple: ["Found him.", "Worth the quest.", "Hey! Over here!", "Secret found.", "Play it again!", "Legend says yes.", "Main quest: look around.", "I know this tune.", "Follow him!", "Encore!", "Tail check. Good."],
+  rain: ["He is the one.", "Case closed.", "I own the night.", "Trust the cat.", "I am watching.", "Look closer. Now.", "Good. Very good.", "Nine lives. One pick.", "I work nights.", "...", "Stay a while.", "Approved.", "Shh."],
   xmas: ["Ho ho ho.", "Best gift.", "Jingle that!", "Top of the list.", "All I want: him.", "Snow? I said fish.", "Unwrap him.", ...ANY],
 };
-const SIGN = ["Hire him", "This one", "Pick him", "Say yes"], SHORT = ["Him.", "Yes.", "Hire."];   // his collar in the night theme leaves room for one word
+const SIGN = ["Hi there", "This one", "Meow", "Say hi"], SHORT = ["Him.", "Yes.", "Hi."];   // his collar in the night theme leaves room for one word
 const mix = (a: string[]) => { const o = [...a]; for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } return o; };
 
 // the dances, each from the beat alone: sideways and up as a share of the cat, lean in degrees, height, and turn of the picture

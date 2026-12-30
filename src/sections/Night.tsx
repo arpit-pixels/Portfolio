@@ -72,7 +72,7 @@ export function Night() {
       <div className="night-bar">
         {/* one line of one height, so nothing under it moves while he is being clicked at */}
         <div className="night-say">
-          {s.end === "win" ? <Mail className="night-hire">You won him over. Hire him</Mail> : <p>{s.end === "quit" ? "He walked out. Press anything to bring him back." : "He is working late. Cheer him up, or make it worse."}</p>}
+          {s.end === "win" ? <Mail className="night-hire">You won him over. Say hello</Mail> : <p>{s.end === "quit" ? "He walked out. Press anything to bring him back." : "He is working late. Cheer him up, or make it worse."}</p>}
         </div>
         <div ref={rests} className={"night-tools" + (met && !played ? " is-calling" : "")}>
           {TOOLS.map(([k, name, map]) => (

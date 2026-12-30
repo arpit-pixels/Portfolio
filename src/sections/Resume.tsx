@@ -4,7 +4,7 @@ import { Close } from "./Look";
 
 const SHEETS = [
   { href: "/arpit-yadav-resume-volt.pdf", img: "/img/resume-volt.webp", name: "The dark one", note: "Five pages, for people" },
-  { href: "/arpit-yadav-resume.pdf", img: "/img/resume-simple.webp", name: "The simple one", note: "Two pages, for print and hiring systems" },
+  { href: "/arpit-yadav-resume.pdf", img: "/img/resume-simple.webp", name: "The simple one", note: "Two pages, made to print" },
 ];
 
 export function Resume({ className, children = "Resume" }: { className?: string; children?: string }) {

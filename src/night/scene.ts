@@ -20,7 +20,7 @@ const SAY: Record<string, string[]> = {
   paper: ["Nice throw. Wrong bin.", "Was that the brief?", "I recycle, you know."],
   dark: ["Dark mode. Finally."],
   light: ["Light mode? Really?"],
-  win: ["So, when do I start?", "Where do I sign?", "Monday works for me."],
+  win: ["Best shift ever.", "One more pixel, then.", "Coffee is on me."],
   poke: ["Yes?", "Busy. Shipping.", "Still here."],
 };
 const SCREEN = { tl: [327, 83], tr: [342, 74], bl: [317, 141], br: [331, 145] };
