@@ -5,8 +5,7 @@
   max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad);
   display: grid; gap: var(--g);
   grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: auto auto;
-  grid-template-areas: "p1 p2 wide wide p3 p4" "p1 p2 s1 s2 p3 p4";
+  grid-template-areas: "p1 p2 wide wide p3 p4" "p1 p2 s1 s2 p3 p4" "w2 w2 p5 p6 sum sum" "s3 s4 p5 p6 sum sum";
 }
 .film {
   position: relative; overflow: hidden; margin: 0;
@@ -16,17 +15,22 @@
 .film:hover { border-color: rgb(var(--accent-rgb) / 0.6); }
 .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .film:hover video { transform: scale(1.04); }
-.film--p1 { grid-area: p1; } .film--p2 { grid-area: p2; } .film--p3 { grid-area: p3; } .film--p4 { grid-area: p4; }
+.film--p1 { grid-area: p1; } .film--p2 { grid-area: p2; } .film--p3 { grid-area: p3; } .film--p4 { grid-area: p4; } .film--p5 { grid-area: p5; } .film--p6 { grid-area: p6; }
 .film--wide { grid-area: wide; aspect-ratio: 16 / 9.4; } .film--s1 { grid-area: s1; aspect-ratio: 16 / 10.5; } .film--s2 { grid-area: s2; aspect-ratio: 16 / 10.5; }
+.film--w2 { grid-area: w2; aspect-ratio: 16 / 9.4; } .film--s3 { grid-area: s3; aspect-ratio: 16 / 10.5; } .film--s4 { grid-area: s4; aspect-ratio: 16 / 10.5; }
+/* what they earned, in the corner */
+.film-sum { grid-area: sum; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: clamp(1.25rem, 1.8vw, 2.25rem); border-radius: var(--r-lg); background: var(--accent); color: var(--on-accent); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.film-sum strong { font: 500 clamp(4rem, 9.4vw, 11rem)/0.95 var(--display); letter-spacing: -0.06em; margin-left: -0.04em; }
+.film-sum p { margin: 0; max-width: 24em; font-size: max(1.0625rem, 14px); line-height: 1.4; } .film-sum b { display: block; font: 500 clamp(1.5rem, 2vw, 2.25rem)/1.15 var(--display); letter-spacing: -0.03em; margin-bottom: 0.35em; }
 .film::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(180deg, rgb(var(--bg-rgb) / 0) 0%, rgb(var(--bg-rgb) / 0.9) 58%, rgb(var(--bg-rgb) / 0.98) 100%); pointer-events: none; }
 .film figcaption { position: absolute; left: 1rem; right: 1rem; bottom: 0.875rem; z-index: 1; display: flex; flex-direction: column; gap: 0.125rem; }
 .film figcaption strong { font: 550 max(1.0625rem, 13.5px)/1.2 var(--font); letter-spacing: -0.015em; }
 .film figcaption span { color: var(--ink-2); font-size: max(0.8125rem, 12px); line-height: 1.35; }
-.film--wide figcaption strong { font-size: 1.5rem; }
-.film--s1 figcaption span, .film--s2 figcaption span { display: none; }
+.film--wide figcaption strong, .film--w2 figcaption strong { font-size: 1.5rem; }
+.film:is(.film--s1, .film--s2, .film--s3, .film--s4) figcaption span { display: none; }
 @media (max-width: 1100px) {
-  .film-bento { grid-template-columns: repeat(4, 1fr); grid-template-areas: "wide wide wide wide" "s1 s1 s2 s2" "p1 p1 p2 p2" "p3 p3 p4 p4"; }
-  .film--p1, .film--p2, .film--p3, .film--p4 { aspect-ratio: 9 / 14; }
+  .film-bento { grid-template-columns: repeat(4, 1fr); grid-template-areas: "wide wide wide wide" "s1 s1 s2 s2" "p1 p2 p3 p4" "w2 w2 w2 w2" "s3 s3 s4 s4" "p5 p6 sum sum"; }
+  .film--p1, .film--p2, .film--p3, .film--p4, .film--p5, .film--p6 { aspect-ratio: 9 / 14; }
 }
 
 /* ---- certificates: three papers fanned on a dark desk ---- */

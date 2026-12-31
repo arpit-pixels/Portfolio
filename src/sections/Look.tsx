@@ -12,7 +12,7 @@ export const Close = () => (
 
 export function Look({ of, done }: { of: Seen | null; done: () => void }) {
   const box = useRef<HTMLDialogElement>(null);
-  useEffect(() => { if (of) box.current?.showModal(); }, [of]);
+  useEffect(() => { if (!of) return; box.current?.showModal(); box.current?.querySelector("video")?.play().catch(() => {}); }, [of]);
   return (
     <dialog ref={box} className="cv look" aria-label={of?.name} onClose={done} onClick={() => box.current?.close()}>
       {of && (
