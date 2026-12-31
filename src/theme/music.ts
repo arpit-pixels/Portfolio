@@ -29,11 +29,14 @@ page.__music = () => { gone.abort(); s = { ...s, want: false, on: false }; turn+
 const tabs = "BroadcastChannel" in window ? new BroadcastChannel("music") : undefined;
 if (tabs) tabs.onmessage = () => { if (ctx?.state === "running") void ctx.suspend(); };
 
+/** they pressed for music. Until then the door stands and nothing plays, also in a browser that would allow it. */
+let asked = false;
+const can = "AudioContext" in window;   // an iPhone in Lockdown Mode has none
 const open = () => {
   if (ctx) return ctx;
   ctx = new AudioContext(); out = ctx.createGain(); out.gain.value = s.volume; out.connect(ctx.destination);
   ear = ctx.createAnalyser(); ear.fftSize = 512; ear.smoothingTimeConstant = 0.6; bins = new Uint8Array(ear.frequencyBinCount);
-  ctx.onstatechange = () => { if (ctx!.state !== "running") return; if (!s.want || document.hidden) void ctx!.suspend(); else { tabs?.postMessage(1); play(); } };
+  ctx.onstatechange = () => { if (ctx!.state !== "running") return; if (!s.want || document.hidden || (door() && !asked)) void ctx!.suspend(); else { tabs?.postMessage(1); play(); } };
   return ctx;
 };
 const load = (id: ThemeId) => {
@@ -60,7 +63,7 @@ async function start(id: ThemeId) {
   } catch { if (mine === turn) set({ on: false }); }
 }
 const play = () => { if (s.on || !s.want) return; set({ on: true }); void start(theme().id); };
-const go = () => { write(KEY, "on"); set({ want: true }); if (open().state === "running") play(); else void ctx!.resume(); };
+const go = () => { if (!can) return; asked = true; write(KEY, "on"); set({ want: true }); if (open().state === "running") play(); else void ctx!.resume(); };
 const stop = () => { write(KEY, "off"); turn++; set({ want: false, on: false }); if (!ctx) return; hush(0.25); setTimeout(() => { if (!s.want) void ctx!.suspend(); }, 350); };
 /** a press while it only waits for its first touch starts it; it never switches off what nobody has heard */
 export const toggleMusic = () => { if (s.on) stop(); else go(); };
@@ -72,6 +75,7 @@ export const quiet = () => stop();
 export const held = () => s.want && !s.on;
 export const setVolume = (v: number) => {
   if (v <= 0) { stop(); return; }
+  if (!can) return;
   write(VOL, String(v)); set({ volume: v }); open();
   out.gain.setTargetAtTime(v, ctx!.currentTime, 0.03);
   if (!s.on) go();
@@ -81,9 +85,9 @@ const at = { signal: gone.signal };
 // while the door stands, only its two buttons decide
 const door = () => document.documentElement.classList.contains("is-waiting");
 // the first real touch of the page starts it, unless that touch is on the sound itself
-const wake = (e: Event) => { if (s.want && !s.on && !door() && !(e.target as Element | null)?.closest?.(".snd, .cat")) void open().resume(); };
+const wake = (e: Event) => { if (s.want && !s.on && can && !door() && !(e.target as Element | null)?.closest?.(".snd, .cat")) void open().resume(); };
 ["pointerdown", "pointerup", "click", "keydown"].forEach((w) => addEventListener(w, wake, { capture: true, ...at }));
-if (s.want) {
+if (s.want && can) {
   open();
   // fetched once the page itself is in, so it can start the moment it may
   const get = () => setTimeout(() => { if (s.want) void load(theme().id).catch(() => {}); }, 800);
